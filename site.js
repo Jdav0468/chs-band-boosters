@@ -129,6 +129,18 @@
         if (href) a.href = href;
       });
     }
+
+    var extra = document.getElementById("extra-notes");
+    if (extra) {
+      var notes = data.notes || [];
+      if (!notes.length) extra.hidden = true;
+      else {
+        extra.hidden = false;
+        extra.innerHTML = notes.map(function (item) {
+          return "<h2>" + esc(item.title) + "</h2>" + paragraphs(item.text) + linkHtml(item);
+        }).join("");
+      }
+    }
   }
 
   fetch("updates.json", { cache: "no-store" })
