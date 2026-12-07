@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CHS Band Boosters</title>
   <meta name="description" content="News, dates, and pictures for the CHS Band Boosters at Central High School in St. Joseph, Missouri.">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <link rel="icon" href="images/mark.png">
 </head>
 <body>
@@ -30,7 +30,7 @@
     <div class="grid two">
       <section>
         <h2>Next up</h2>
-        <div class="grid cards">
+        <div class="grid cards" id="home-cards">
           <article class="card">
             <p class="kicker">Monday, December 7</p>
             <h3><a href="news.html#meeting">Booster meeting</a></h3>
@@ -55,7 +55,7 @@
       </section>
       <section>
         <h2>News</h2>
-        <div class="news-list">
+        <div class="news-list" id="home-news">
           <a href="news.html#meeting">
             <span>December 7, 2026</span>
             <strong>Booster meeting, 5:30 PM</strong>
@@ -85,21 +85,7 @@
       </section>
     </div>
     <section class="section">
-      <h2>December</h2>
-      <div class="cal" aria-label="December 2026">
-        <div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
-        <div class="day empty"></div><div class="day empty"></div>
-        <div class="day"><b>1</b></div><div class="day"><b>2</b></div><div class="day"><b>3</b></div><div class="day"><b>4</b></div><div class="day"><b>5</b></div>
-        <div class="day"><b>6</b></div>
-        <a class="day mark" href="news.html#meeting"><b>7</b><span>Meeting 5:30</span></a>
-        <div class="day"><b>8</b></div><div class="day"><b>9</b></div><div class="day"><b>10</b></div><div class="day"><b>11</b></div>
-        <a class="day mark" href="news.html#district"><b>12</b><span>All-District</span></a>
-        <div class="day"><b>13</b></div><div class="day"><b>14</b></div>
-        <a class="day mark" href="news.html#winter"><b>15</b><span>Winter Concert</span></a>
-        <div class="day"><b>16</b></div><div class="day"><b>17</b></div><div class="day"><b>18</b></div><div class="day"><b>19</b></div>
-        <div class="day"><b>20</b></div><div class="day"><b>21</b></div><div class="day"><b>22</b></div><div class="day"><b>23</b></div><div class="day"><b>24</b></div><div class="day"><b>25</b></div><div class="day"><b>26</b></div>
-        <div class="day"><b>27</b></div><div class="day"><b>28</b></div><div class="day"><b>29</b></div><div class="day"><b>30</b></div><div class="day"><b>31</b></div>
-      </div>
+      <div id="home-cal"></div>
       <p class="more"><a href="calendar.html">Full calendar</a></p>
       <p class="more"><a href="https://drive.google.com/file/d/1czCVv3fUxLzAjoUHKW3lJJp9LDQj2P4-/view">Band calendar file</a></p>
     </section>
@@ -108,9 +94,11 @@
     <div class="wrap">
       <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
       <p><a href="https://www.facebook.com/groups/1483247485289853">Band Facebook page</a></p>
-      <p><a href="https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments">Sign up to help</a></p>
+      <p><a class="help-link" href="https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments">Sign up to help</a></p>
+      <p><a href="update.html">Update the site</a></p>
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
+<script src="site.js?v=7"></script>
 </body>
 </html>
