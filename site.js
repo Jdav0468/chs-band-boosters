@@ -1,0 +1,138 @@
+(function () {
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function safeLink(url) {
+    var u = String(url || "").trim();
+    if (/^https:\/\//i.test(u) || /^mailto:/i.test(u)) return u;
+    return "";
+  }
+
+  function paragraphs(text) {
+    return String(text || "").split(/\n\n+/).filter(Boolean).map(function (p) {
+      return "<p>" + esc(p) + "</p>";
+    }).join("");
+  }
+
+  function linkHtml(item) {
+    var href = safeLink(item.link);
+    if (!href) return "";
+    var label = item.linkLabel || href;
+    return '<p><a href="' + esc(href) + '">' + esc(label) + "</a></p>";
+  }
+
+  function card(item, href) {
+    var title = href
+      ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
+      : "<h3>" + esc(item.title) + "</h3>";
+    return '<article class="card" id="' + esc(item.id) + '">' +
+      '<p class="kicker">' + esc(item.when) + "</p>" + title +
+      paragraphs(item.text) + linkHtml(item) + "</article>";
+  }
+
+  function marks(data) {
+    var out = {};
+    function add(item, page) {
+      if (!item.cal) return;
+      out[item.cal] = {
+        href: page + ".html#" + item.id,
+        label: item.calLabel || item.title
+      };
+    }
+    (data.news || []).forEach(function (item) { add(item, "news"); });
+    (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
+    return out;
+  }
+
+  function monthBlock(year, month, marked) {
+    var first = new Date(year, month - 1, 1).getDay();
+    var count = new Date(year, month, 0).getDate();
+    var cells = "";
+    var names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    for (var i = 0; i < 7; i++) cells += '<div class="dow">' + names[i] + "</div>";
+    for (var b = 0; b < first; b++) cells += '<div class="day empty"></div>';
+    for (var d = 1; d <= count; d++) {
+      var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      var mark = marked[key];
+      if (mark) {
+        cells += '<a class="day mark" href="' + esc(mark.href) + '"><b>' + d + "</b><span>" + esc(mark.label) + "</span></a>";
+      } else {
+        cells += '<div class="day"><b>' + d + "</b></div>";
+      }
+    }
+    return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + "</h2>" +
+      '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div></section>";
+  }
+
+  function paint(data) {
+    var news = data.news || [];
+    var funds = data.fundraisers || [];
+    var marked = marks(data);
+
+    var newsList = document.getElementById("news-list");
+    if (newsList) newsList.innerHTML = news.map(function (item) { return card(item); }).join("");
+
+    var fundList = document.getElementById("fund-list");
+    if (fundList) fundList.innerHTML = funds.map(function (item) { return card(item); }).join("");
+
+    var homeCards = document.getElementById("home-cards");
+    if (homeCards) {
+      var cards = [];
+      news.filter(function (item) { return item.onHome; }).forEach(function (item) {
+        cards.push('<article class="card"><p class="kicker">' + esc(item.when) + "</p><h3><a href=\"news.html#" +
+          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>");
+      });
+      funds.filter(function (item) { return item.onHome; }).forEach(function (item) {
+        cards.push('<article class="card"><p class="kicker">' + esc(item.when) + "</p><h3><a href=\"fundraising.html#" +
+          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>");
+      });
+      homeCards.innerHTML = cards.join("");
+    }
+
+    var homeNews = document.getElementById("home-news");
+    if (homeNews) {
+      var rows = [];
+      news.forEach(function (item) {
+        rows.push('<a href="news.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
+      });
+      funds.forEach(function (item) {
+        rows.push('<a href="fundraising.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
+      });
+      homeNews.innerHTML = rows.join("");
+    }
+
+    var homeCal = document.getElementById("home-cal");
+    if (homeCal) homeCal.innerHTML = monthBlock(2026, 12, marked);
+
+    var calMonths = document.getElementById("cal-months");
+    if (calMonths) {
+      calMonths.innerHTML = monthBlock(2026, 12, marked) + monthBlock(2027, 1, marked) + monthBlock(2027, 2, marked);
+    }
+
+    var monthBox = document.getElementById("this-month");
+    if (monthBox) {
+      var lines = news.concat(funds).filter(function (item) { return item.cal; }).map(function (item) {
+        var page = news.indexOf(item) >= 0 ? "news.html#" : "fundraising.html#";
+        return "<p><a href=\"" + page + esc(item.id) + "\">" + esc(item.when) + "</a>. " + esc(item.homeText || item.title) + "</p>";
+      });
+      monthBox.innerHTML = lines.join("");
+    }
+
+    if (data.helpUrl) {
+      document.querySelectorAll("a.help-link").forEach(function (a) {
+        var href = safeLink(data.helpUrl);
+        if (href) a.href = href;
+      });
+    }
+  }
+
+  fetch("updates.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(paint)
+    .catch(function () {});
+})();
