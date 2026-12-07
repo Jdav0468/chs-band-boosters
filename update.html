@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update the site · CHS Band Boosters</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="icon" href="images/mark.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="index.html"><img src="images/mark.png" alt="">CHS Band Boosters</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="parents.html">Parents</a>
+        <a href="fundraising.html">Fundraising</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="photos.html">Photos</a>
+        <a href="contact.html">Contact</a>
+        <a class="store" href="https://www.zeffy.com/en-US/ticketing/chs-band-store">Band store</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap page">
+    <h1>Update the site</h1>
+    <p class="lede">Change a date or add news here. You do not have to edit the code.</p>
+    <section class="key-box" id="key-setup">
+      <h2>First time on this computer</h2>
+      <p>1. Click Make a key. If GitHub asks you to sign in, choose Google and the boosters Gmail.</p>
+      <p>2. Scroll down and click Generate token.</p>
+      <p>3. Copy that token, paste it here, and click Save the key.</p>
+      <p>The key stays on this computer. Do not email it.</p>
+      <p><a href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website">Make a key</a></p>
+      <label>Paste the key<input id="token" type="password" autocomplete="off"></label>
+      <button class="gold-btn" id="save-key" type="button">Save the key</button>
+    </section>
+    <section class="key-box" id="key-ready" hidden>
+      <p>This computer can update the site. <button class="text-btn" id="forget" type="button">Sign out of this computer</button></p>
+    </section>
+    <p id="status" class="status"></p>
+    <div id="editor">
+      <label>Sign-up link<input id="help-url" type="url"></label>
+      <h2>News</h2>
+      <div id="news-edit"></div>
+      <button class="text-btn" id="add-news" type="button">Add news</button>
+      <h2>Fundraisers</h2>
+      <div id="fund-edit"></div>
+      <button class="text-btn" id="add-fund" type="button">Add a fundraiser</button>
+      <p><button class="gold-btn" id="save" type="button">Put this on the website</button></p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
+      <p><a href="update.html">Update the site</a></p>
+      <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
+    </div>
+  </footer>
+  <script src="update.js?v=7"></script>
+</body>
+</html>
