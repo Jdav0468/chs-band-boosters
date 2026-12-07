@@ -56,6 +56,14 @@ img { max-width: 100%; display: block; }
   height: 56px;
   object-fit: contain;
 }
+.brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.brand small {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
 nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 nav a {
   color: var(--navy);
