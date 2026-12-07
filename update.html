@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Update the site · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <title>Change the website · CHS Band Boosters</title>
+  <link rel="stylesheet" href="styles.css?v=8">
   <link rel="icon" href="images/mark.png">
 </head>
-<body>
+<body class="easy">
   <a class="skip" href="#main">Skip to the page</a>
   <header class="bar">
     <div class="bar-inner">
@@ -25,40 +25,77 @@
     </div>
   </header>
   <main id="main" class="wrap page">
-    <h1>Update the site</h1>
-    <p class="lede">Change a date or add news here. You do not have to edit the code.</p>
+    <h1>Change the website</h1>
+    <p class="lede">Fill in the boxes. Then click the gold button.</p>
+
     <section class="key-box" id="key-setup">
-      <h2>First time on this computer</h2>
-      <p>1. Click Make a key. If GitHub asks you to sign in, choose Google and the boosters Gmail.</p>
-      <p>2. Scroll down and click Generate token.</p>
-      <p>3. Copy that token, paste it here, and click Save the key.</p>
-      <p>The key stays on this computer. Do not email it.</p>
-      <p><a href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website">Make a key</a></p>
-      <label>Paste the key<input id="token" type="password" autocomplete="off"></label>
-      <button class="gold-btn" id="save-key" type="button">Save the key</button>
+      <h2>Do this one time</h2>
+      <p>You only do these steps on a new computer. Ask another officer to sit with you if you want.</p>
+      <ol class="steps">
+        <li>Click the gold button that says <b>Open the sign-in page</b>. Leave this page open.</li>
+        <li>If you see Sign in, click <b>Continue with Google</b>. Then click <b>boosterscentralband@gmail.com</b>.</li>
+        <li>Scroll all the way to the bottom of that page.</li>
+        <li>Click the green button that says <b>Generate token</b>.</li>
+        <li>A long line of letters appears. Click the small copy button next to it. It looks like two squares.</li>
+        <li>Come back to this page. Click in the empty box. Right-click and choose <b>Paste</b>.</li>
+        <li>Click <b>Save on this computer</b>.</li>
+      </ol>
+      <p>Do not email that line of letters. If you get stuck, email <a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>.</p>
+      <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website">Open the sign-in page</a></p>
+      <label>Paste the letters here
+        <input id="token" type="password" autocomplete="off">
+      </label>
+      <button class="gold-btn" id="save-key" type="button">Save on this computer</button>
     </section>
-    <section class="key-box" id="key-ready" hidden>
-      <p>This computer can update the site. <button class="text-btn" id="forget" type="button">Sign out of this computer</button></p>
+
+    <section id="ready" hidden>
+      <p class="ready-line">This computer is ready. <button class="text-btn" id="forget" type="button">Start over on this computer</button></p>
+      <section class="key-box">
+        <h2>Add something</h2>
+        <label>What kind is it?
+          <select id="kind">
+            <option value="news">News</option>
+            <option value="fund">Fundraiser</option>
+          </select>
+        </label>
+        <label>What day is it?
+          <input id="when" type="text" placeholder="Tuesday, December 15">
+        </label>
+        <label>What is it called?
+          <input id="title" type="text" placeholder="Winter Concert">
+        </label>
+        <label>What should parents read?
+          <textarea id="text" rows="4" placeholder="7:00 PM in the CHS Auditorium."></textarea>
+        </label>
+        <label class="check"><input id="on-home" type="checkbox" checked> Show this on the home page</label>
+        <label class="check"><input id="on-cal" type="checkbox"> Also mark it on the calendar</label>
+        <div id="cal-fields" hidden>
+          <label>Calendar day
+            <input id="cal" type="date">
+          </label>
+          <label>Short words for the calendar square
+            <input id="cal-label" type="text" placeholder="Winter Concert">
+          </label>
+        </div>
+        <button class="gold-btn" id="save" type="button">Put this on the website</button>
+        <p id="status" class="status"></p>
+      </section>
+      <p><button class="text-btn" id="show-old" type="button">Change something that is already there</button></p>
+      <section class="key-box" id="old" hidden>
+        <label>Pick one
+          <select id="old-list"></select>
+        </label>
+        <p>Change the boxes above, then click <b>Put this on the website</b>.</p>
+      </section>
     </section>
-    <p id="status" class="status"></p>
-    <div id="editor">
-      <label>Sign-up link<input id="help-url" type="url"></label>
-      <h2>News</h2>
-      <div id="news-edit"></div>
-      <button class="text-btn" id="add-news" type="button">Add news</button>
-      <h2>Fundraisers</h2>
-      <div id="fund-edit"></div>
-      <button class="text-btn" id="add-fund" type="button">Add a fundraiser</button>
-      <p><button class="gold-btn" id="save" type="button">Put this on the website</button></p>
-    </div>
   </main>
   <footer>
     <div class="wrap">
       <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
-      <p><a href="update.html">Update the site</a></p>
+      <p><a href="update.html">Change the website</a></p>
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="update.js?v=7"></script>
+  <script src="update.js?v=8"></script>
 </body>
 </html>
