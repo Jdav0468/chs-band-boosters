@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Change the website · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <link rel="icon" href="images/mark.png">
 </head>
 <body class="easy">
@@ -26,7 +26,7 @@
   </header>
   <main id="main" class="wrap page">
     <h1>Change the website</h1>
-    <p class="lede">Fill in the boxes. Then click the gold button.</p>
+    <p class="lede">Click the part you want to change. This page is laid out like the website.</p>
 
     <section class="key-box" id="key-setup">
       <h2>Do this one time</h2>
@@ -49,44 +49,15 @@
     </section>
 
     <section id="ready" hidden>
-      <p class="ready-line">This computer is ready. <button class="text-btn" id="forget" type="button">Start over on this computer</button></p>
-      <section class="key-box">
-        <h2>Add something</h2>
-        <label>What kind is it?
-          <select id="kind">
-            <option value="news">News</option>
-            <option value="fund">Fundraiser</option>
-          </select>
-        </label>
-        <label>What day is it?
-          <input id="when" type="text" placeholder="Tuesday, December 15">
-        </label>
-        <label>What is it called?
-          <input id="title" type="text" placeholder="Winter Concert">
-        </label>
-        <label>What should parents read?
-          <textarea id="text" rows="4" placeholder="7:00 PM in the CHS Auditorium."></textarea>
-        </label>
-        <label class="check"><input id="on-home" type="checkbox" checked> Show this on the home page</label>
-        <label class="check"><input id="on-cal" type="checkbox"> Also mark it on the calendar</label>
-        <div id="cal-fields" hidden>
-          <label>Calendar day
-            <input id="cal" type="date">
-          </label>
-          <label>Short words for the calendar square
-            <input id="cal-label" type="text" placeholder="Winter Concert">
-          </label>
-        </div>
-        <button class="gold-btn" id="save" type="button">Put this on the website</button>
-        <p id="status" class="status"></p>
-      </section>
-      <p><button class="text-btn" id="show-old" type="button">Change something that is already there</button></p>
-      <section class="key-box" id="old" hidden>
-        <label>Pick one
-          <select id="old-list"></select>
-        </label>
-        <p>Change the boxes above, then click <b>Put this on the website</b>.</p>
-      </section>
+      <p class="ready-line">Click a box to change it. <button class="text-btn" id="forget" type="button">Start over on this computer</button></p>
+      <div class="edit-nav">
+        <button type="button" data-view="home" class="on">Home</button>
+        <button type="button" data-view="news">News</button>
+        <button type="button" data-view="fund">Fundraising</button>
+        <button type="button" data-view="cal">Calendar</button>
+      </div>
+      <div id="preview"></div>
+      <p id="status" class="status"></p>
     </section>
   </main>
   <footer>
@@ -96,6 +67,6 @@
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="update.js?v=8"></script>
+  <script src="update.js?v=9"></script>
 </body>
 </html>
