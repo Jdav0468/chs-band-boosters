@@ -2,7 +2,8 @@
   var REPO = "Jdav0468/chs-band-boosters";
   var KEY = "chsband-site-key";
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var data = { helpUrl: "", news: [], fundraisers: [] };
+  var PASS = "8f5a0e5308a0fa997c3bccd07e1a4db9c5bf16fd85d0b993cb1ec5c0d8e12067";
+  var data = { helpUrl: "", news: [], fundraisers: [], notes: [] };
   var view = "home";
 
   function esc(s) {
@@ -24,20 +25,25 @@
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
-      var name = kind === "fund" ? "fundraisers" : "news";
+      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : "news";
+      if (!data[name]) data[name] = [];
       var when = plain(card.querySelector(".kicker"));
       var title = plain(card.querySelector("h3"));
       var text = plain(card.querySelector(".body"));
+      var linkEl = card.querySelector(".f-link");
+      var link = linkEl ? linkEl.value.trim() : "";
+      var homeEl = card.querySelector(".f-home");
+      var onHome = homeEl ? homeEl.checked : false;
       if (id === "new") {
         if (!title && !text) return;
         var made = {
-          id: "item-" + Date.now(),
+          id: "item-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
-          link: "",
-          linkLabel: "",
-          onHome: true,
+          link: link,
+          linkLabel: link ? "Open the link" : "",
+          onHome: onHome,
           homeText: (text || title).split("\n")[0],
           cal: "",
           calLabel: ""
@@ -52,6 +58,9 @@
       item.when = when;
       item.title = title;
       item.text = text;
+      item.link = link;
+      item.linkLabel = link ? (item.linkLabel || "Open the link") : "";
+      item.onHome = onHome;
       item.homeText = (text || title).split("\n")[0];
       if (item.cal) item.calLabel = title;
     });
@@ -69,13 +78,17 @@
       '<p class="kicker" contenteditable="true">' + esc(item.when) + "</p>" +
       "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" +
       '<p class="body" contenteditable="true">' + esc(item.text) + "</p>" +
+      (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"' + (item.onHome ? " checked" : "") + "> Show this on the home page</label>") +
+      '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
       '<p class="mini"><button type="button" class="text-btn remove">Take this off</button></p></article>';
   }
   function blankCard(kind) {
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
       '<p class="kicker" contenteditable="true">Type the day</p>' +
       "<h3 contenteditable=\"true\">Type the name</h3>" +
-      '<p class="body" contenteditable="true">Type what parents should read</p></article>';
+      '<p class="body" contenteditable="true">Type what parents should read</p>' +
+      (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"> Show this on the home page</label>') +
+      '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
   function monthGrid(year, month) {
     var first = new Date(year, month - 1, 1).getDay();
@@ -112,12 +125,14 @@
     var funds = (data.fundraisers || []).filter(function (item) { return !shown[item.id]; }).map(function (item) {
       return liveCard(item, "fund");
     }).join("") + blankCard("fund");
+    var notes = (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note");
     box.innerHTML =
       '<section><h2>Next up</h2><div class="grid cards">' + home.join("") + "</div></section>" +
-      '<section class="section"><h2>News</h2><div class="grid cards">' + news + "</div></section>" +
+      '<section class="section"><h2>News</h2><p class="preview-note">Type in the empty box to add news. Click Take this off to remove it.</p><div class="grid cards">' + news + "</div></section>" +
       '<section class="section"><h2>Fundraising</h2><div class="grid cards">' + funds + "</div></section>" +
+      '<section class="section"><h2>Other notes</h2><p class="preview-note">These show on the Parents page.</p><div class="grid cards">' + notes + "</div></section>" +
       '<section class="section"><h2>Calendar</h2>' + monthGrid(2026, 12) + monthGrid(2027, 1) + monthGrid(2027, 2) +
-      '<p class="preview-note">On the calendar, click the words in a gold square and type.</p></section>';
+      '<p class="preview-note">On the calendar, click the words in a blue square and type.</p></section>';
   }
   async function putData() {
     var token = localStorage.getItem(KEY);
@@ -168,7 +183,7 @@
     var card = event.target.closest("article");
     var kind = card.getAttribute("data-kind");
     var id = card.getAttribute("data-id");
-    var name = kind === "fund" ? "fundraisers" : "news";
+    var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : "news";
     if (id !== "new") data[name] = data[name].filter(function (item) { return item.id !== id; });
     harvest();
     draw();
@@ -185,8 +200,33 @@
     sel.removeAllRanges();
     sel.addRange(range);
   });
+  function hex(buf) {
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function unlock() {
+    document.getElementById("gate").hidden = true;
+    document.getElementById("ready").hidden = false;
+    localStorage.setItem("chsband-edit-ok", "1");
+    if (data.news) draw();
+  }
+  document.getElementById("gate-go").addEventListener("click", function () {
+    var pw = document.getElementById("gate-pw").value;
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
+      if (hex(buf) === PASS) unlock();
+      else {
+        var el = document.getElementById("gate-status");
+        el.textContent = "That password is not right. Look on the Logins sheet.";
+        el.className = "status bad";
+      }
+    });
+  });
+  document.getElementById("gate-pw").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") document.getElementById("gate-go").click();
+  });
+  if (localStorage.getItem("chsband-edit-ok")) unlock();
   fetch("updates.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
     data = json;
-    draw();
+    if (!data.notes) data.notes = [];
+    if (!document.getElementById("ready").hidden) draw();
   }).catch(function () { say("The page did not load. Refresh and try again.", true); });
 })();
