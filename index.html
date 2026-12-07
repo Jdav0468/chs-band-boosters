@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHS Band Boosters</title>
+  <meta name="description" content="CHS Band Boosters. Central High School, St. Joseph, Missouri. Chipotle on January 8, 2027, and Country cookie in February.">
+  <style>
+    :root {
+      --navy: #10243f;
+      --navy-2: #1b365d;
+      --cream: #f7f4ee;
+      --paper: #fffdf8;
+      --ink: #1c1a16;
+      --muted: #5c564c;
+      --line: #e4dccf;
+      --gold: #9a7b3c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { width: min(880px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      background: var(--navy);
+      color: #f7f4ee;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      padding: 28px 0 26px;
+    }
+    .mark {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d9c48a;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 0.95;
+      font-weight: normal;
+      margin: 0;
+    }
+    .school {
+      margin: 10px 0 0;
+      color: #d7deea;
+      font-size: 18px;
+    }
+    nav { display: flex; gap: 18px; padding-bottom: 4px; }
+    nav a {
+      color: #f7f4ee;
+      text-decoration: none;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover { border-bottom-color: #d9c48a; }
+    main { padding: 34px 0 18px; }
+    .intro {
+      font-size: 22px;
+      max-width: 38rem;
+      margin: 0 0 28px;
+    }
+    h2 {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: normal;
+      margin: 0 0 12px;
+    }
+    .events { display: grid; gap: 14px; }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      padding: 18px 18px 16px;
+    }
+    article h3 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: normal;
+    }
+    .when {
+      margin: 4px 0 8px;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      color: var(--navy-2);
+    }
+    article p { margin: 0; color: var(--ink); }
+    .store {
+      margin-top: 28px;
+      background: var(--navy);
+      color: #f7f4ee;
+      padding: 22px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+    .store h2 { color: #d9c48a; }
+    .store p { margin: 0; max-width: 36rem; }
+    .button {
+      display: inline-block;
+      background: #f7f4ee;
+      color: var(--navy);
+      text-decoration: none;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      padding: 12px 16px;
+      white-space: nowrap;
+    }
+    .button:hover { background: #fff; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+    }
+    footer a { color: var(--navy); }
+    footer p { margin: 0 0 6px; }
+    @media (max-width: 640px) {
+      .top, .store { flex-direction: column; align-items: flex-start; }
+      nav { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <p class="mark">Central High School</p>
+        <h1>CHS Band Boosters</h1>
+        <p class="school">St. Joseph, Missouri</p>
+      </div>
+      <nav>
+        <a href="#coming">Coming up</a>
+        <a href="#store">Band store</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="intro">News and fundraisers for the Central High School band.</p>
+    <section id="coming">
+      <h2>Coming up</h2>
+      <div class="events">
+        <article>
+          <h3>Chipotle</h3>
+          <p class="when">Friday, January 8, 2027, 4:00 PM to 8:00 PM</p>
+          <p>Come eat and say you are with the CHS Band Boosters.</p>
+        </article>
+        <article>
+          <h3>Country cookie</h3>
+          <p class="when">February</p>
+          <p>We will do Country cookie again in February. The date is not set yet.</p>
+        </article>
+      </div>
+    </section>
+    <section class="store" id="store">
+      <div>
+        <h2>Band store</h2>
+        <p>Dues, shirts, and other band payments are on the Central Band Store.</p>
+      </div>
+      <a class="button" href="https://www.zeffy.com/en-US/ticketing/chs-band-store">Open the band store</a>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
+      <p>2602 Edmond Street, Saint Joseph, MO 64501</p>
+    </div>
+  </footer>
+</body>
+</html>
