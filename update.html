@@ -26,9 +26,19 @@
   </header>
   <main id="main" class="wrap page">
     <h1>Change the website</h1>
-    <p class="lede">Click the words and type. Then click the gold Save button. It stays at the bottom of the screen.</p>
+    <p class="lede">Officers can add, change, or take something off. Type the password from the Logins sheet.</p>
 
-    <section id="ready">
+    <section class="key-box" id="gate">
+      <h2>Website password</h2>
+      <p>Any officer with the password can use this page. It is on the Logins sheet. Do not post it on Facebook.</p>
+      <label>Password
+        <input id="gate-pw" type="password" autocomplete="current-password">
+      </label>
+      <button class="gold-btn" id="gate-go" type="button">Open the page</button>
+      <p id="gate-status" class="status"></p>
+    </section>
+
+    <section id="ready" hidden>
       <div id="preview"></div>
       <div class="save-bar">
         <button class="gold-btn" id="save-all" type="button">Save</button>
@@ -58,6 +68,6 @@
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="update.js?v=11"></script>
+  <script src="update.js?v=12"></script>
 </body>
 </html>
