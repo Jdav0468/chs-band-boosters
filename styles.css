@@ -1,13 +1,13 @@
 :root {
-  --navy: #071833;
-  --navy-2: #10243f;
-  --cream: #f6f3ec;
-  --paper: #fffdf9;
-  --ink: #1a1814;
-  --muted: #5e584e;
-  --line: #e3dacb;
-  --silver: #d7dbe3;
-  --gold: #c6a15a;
+  --navy: #0033a0;
+  --navy-2: #00256e;
+  --cream: #ffffff;
+  --paper: #ffffff;
+  --ink: #102033;
+  --muted: #3d5275;
+  --line: #d5deee;
+  --silver: #d7e2f2;
+  --gold: #0033a0;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -29,9 +29,9 @@ img { max-width: 100%; display: block; }
 }
 .skip:focus { top: 12px; }
 .bar {
-  background: var(--cream);
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
+  background: var(--navy);
+  color: #fff;
+  border-bottom: none;
 }
 .bar-inner {
   width: min(1080px, calc(100% - 32px));
@@ -62,23 +62,23 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
   font-weight: normal;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: #d6e4ff;
 }
 nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 nav a {
-  color: var(--navy);
+  color: #fff;
   text-decoration: none;
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 14px;
 }
-nav a[aria-current="page"] { color: var(--navy); box-shadow: inset 0 -2px 0 var(--gold); }
+nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #fff; }
 nav a.store {
-  background: var(--gold);
+  background: #fff;
   color: var(--navy);
   padding: 7px 10px;
   text-decoration: none;
 }
-nav a.store:hover { background: #e2c27a; }
+nav a.store:hover { background: #e8eef8; }
 .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
 .hero {
   background: var(--navy);
@@ -166,8 +166,8 @@ h3 { margin: 0; font-size: 28px; font-weight: normal; }
 }
 .day.empty { background: transparent; border-color: transparent; }
 .note {
-  background: #fff8e8;
-  border: 1px solid #ead7a4;
+  background: #eef3fb;
+  border: 1px solid #c5d4ee;
   padding: 12px 14px;
   margin: 0 0 16px;
 }
@@ -232,8 +232,8 @@ footer p { margin: 0 0 4px; }
   cursor: pointer;
 }
 .gold-btn {
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--navy);
+  color: #fff;
   border: 0;
   padding: 10px 14px;
 }
@@ -258,8 +258,8 @@ footer p { margin: 0 0 4px; }
 .change, .add-card button {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 15px;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--navy);
+  color: #fff;
   border: 0;
   padding: 8px 12px;
   margin-top: 12px;
@@ -277,11 +277,11 @@ footer p { margin: 0 0 4px; }
 [contenteditable="true"] {
   outline: none;
   border-radius: 4px;
-  background: #fffdf8;
-  box-shadow: inset 0 0 0 1px #e2c27a;
+  background: #f4f7fd;
+  box-shadow: inset 0 0 0 1px #8aaddd;
   min-height: 1.2em;
 }
-[contenteditable="true"]:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--gold); }
+[contenteditable="true"]:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--navy); }
 .save-bar {
   position: sticky;
   bottom: 0;
