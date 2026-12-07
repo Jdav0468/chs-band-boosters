@@ -1,0 +1,103 @@
+{
+  "helpUrl": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
+  "news": [
+    {
+      "id": "meeting",
+      "when": "Monday, December 7, 2026",
+      "title": "Booster meeting tonight",
+      "text": "5:30 PM in the band room. Please note the time.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": true,
+      "homeText": "Tonight, 5:30 PM, in the band room.",
+      "cal": "2026-12-07",
+      "calLabel": "Meeting 5:30"
+    },
+    {
+      "id": "district",
+      "when": "Saturday, December 12, 2026",
+      "title": "All-District concert bands",
+      "text": "Clinic and concert at Platte County High School. Students named to the concert band or honor band meet in the CHS band room at 7:30 AM. The day is casual. Change into concert blacks for the concert. Bring money for dinner. Pizza lunch will be ordered. Students turn lunch money in at the band room.\n\nThe concert is free. It starts at 5:30 PM with the junior high band, then the high school concert band, then the high school honor band. The high school concerts are expected around 6:00 PM.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": true,
+      "homeText": "Platte County High School. Free. Concerts start at 5:30 PM.",
+      "cal": "2026-12-12",
+      "calLabel": "All-District"
+    },
+    {
+      "id": "winter",
+      "when": "Tuesday, December 15, 2026",
+      "title": "Central Bands Winter Concert",
+      "text": "7:00 PM in the CHS Auditorium. This concert is required. Sign up to help with refreshments.",
+      "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
+      "linkLabel": "Open the sign-up",
+      "onHome": true,
+      "homeText": "7:00 PM in the CHS Auditorium.",
+      "cal": "2026-12-15",
+      "calLabel": "Winter Concert"
+    },
+    {
+      "id": "attire",
+      "when": "Concert attire",
+      "title": "Ordered concert attire is in",
+      "text": "If you ordered concert attire, it has arrived and can be picked up.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "",
+      "cal": "",
+      "calLabel": ""
+    },
+    {
+      "id": "site",
+      "when": "December 7, 2026",
+      "title": "This website is open",
+      "text": "The boosters page is centralbandboosters.org. Dues, shirts, and other band payments are on the Central Band Store.",
+      "link": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
+      "linkLabel": "Central Band Store",
+      "onHome": false,
+      "homeText": "",
+      "cal": "",
+      "calLabel": ""
+    },
+    {
+      "id": "pictures",
+      "when": "Pictures",
+      "title": "Send a picture",
+      "text": "Email a picture to info@centralbandboosters.org and it can be added to the photos page.",
+      "link": "mailto:info@centralbandboosters.org",
+      "linkLabel": "info@centralbandboosters.org",
+      "onHome": false,
+      "homeText": "",
+      "cal": "",
+      "calLabel": ""
+    }
+  ],
+  "fundraisers": [
+    {
+      "id": "chipotle",
+      "when": "Friday, January 8, 2027",
+      "title": "Chipotle",
+      "text": "4:00 PM to 8:00 PM. Come eat and say you are with the CHS Band Boosters.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": true,
+      "homeText": "4:00 PM to 8:00 PM. Come eat and say you are with the CHS Band Boosters.",
+      "cal": "2027-01-08",
+      "calLabel": "Chipotle 4–8"
+    },
+    {
+      "id": "cookie",
+      "when": "February",
+      "title": "Country cookie",
+      "text": "We will do Country cookie again in February. The date is not set yet.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "",
+      "cal": "",
+      "calLabel": ""
+    }
+  ]
+}
