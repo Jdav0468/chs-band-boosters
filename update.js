@@ -2,74 +2,7 @@
   var REPO = "Jdav0468/chs-band-boosters";
   var KEY = "chsband-site-key";
   var data = { helpUrl: "", news: [], fundraisers: [] };
-
-  function blank() {
-    return { id: "item-" + Date.now(), when: "", title: "", text: "", link: "", linkLabel: "", onHome: false, homeText: "", cal: "", calLabel: "" };
-  }
-
-  function field(label, value, kind) {
-    var tag = kind === "area" ? "textarea" : "input";
-    var type = kind === "date" ? "date" : kind === "check" ? "checkbox" : "text";
-    if (kind === "area") return '<label>' + label + '<textarea rows="4">' + escapeHtml(value) + "</textarea></label>";
-    if (kind === "check") return '<label class="check"><input type="checkbox"' + (value ? " checked" : "") + "> " + label + "</label>";
-    return '<label>' + label + '<input type="' + type + '" value="' + escapeHtml(value) + '"></label>';
-  }
-
-  function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function card(item) {
-    return '<article class="edit-card">' +
-      field("Date line", item.when) +
-      field("Title", item.title) +
-      field("Details", item.text, "area") +
-      field("Short line for the home page", item.homeText) +
-      field("Link, if there is one", item.link) +
-      field("Link words", item.linkLabel) +
-      field("Calendar day", item.cal, "date") +
-      field("Words on that calendar day", item.calLabel) +
-      field("Show on the home page", item.onHome, "check") +
-      '<button type="button" class="text-btn remove">Remove</button></article>';
-  }
-
-  function readCard(node) {
-    var inputs = node.querySelectorAll("input, textarea");
-    return {
-      id: node.dataset.id,
-      when: inputs[0].value.trim(),
-      title: inputs[1].value.trim(),
-      text: inputs[2].value.trim(),
-      homeText: inputs[3].value.trim(),
-      link: inputs[4].value.trim(),
-      linkLabel: inputs[5].value.trim(),
-      cal: inputs[6].value,
-      calLabel: inputs[7].value.trim(),
-      onHome: inputs[8].checked
-    };
-  }
-
-  function draw() {
-    document.getElementById("help-url").value = data.helpUrl || "";
-    document.getElementById("news-edit").innerHTML = data.news.map(card).join("");
-    document.getElementById("fund-edit").innerHTML = data.fundraisers.map(card).join("");
-    document.querySelectorAll("#news-edit .edit-card").forEach(function (node, i) { node.dataset.id = data.news[i].id; });
-    document.querySelectorAll("#fund-edit .edit-card").forEach(function (node, i) { node.dataset.id = data.fundraisers[i].id; });
-  }
-
-  function collect() {
-    data.helpUrl = document.getElementById("help-url").value.trim();
-    data.news = Array.prototype.map.call(document.querySelectorAll("#news-edit .edit-card"), readCard).filter(function (item) { return item.title; });
-    data.fundraisers = Array.prototype.map.call(document.querySelectorAll("#fund-edit .edit-card"), readCard).filter(function (item) { return item.title; });
-  }
-
-  function showKeyState() {
-    var has = !!localStorage.getItem(KEY);
-    document.getElementById("key-setup").hidden = has;
-    document.getElementById("key-ready").hidden = !has;
-  }
+  var editing = null;
 
   function say(text, bad) {
     var el = document.getElementById("status");
@@ -77,24 +10,53 @@
     el.className = bad ? "status bad" : "status";
   }
 
-  async function save() {
+  function showReady() {
+    var has = !!localStorage.getItem(KEY);
+    document.getElementById("key-setup").hidden = has;
+    document.getElementById("ready").hidden = !has;
+  }
+
+  function fillOldList() {
+    var select = document.getElementById("old-list");
+    var html = '<option value="">Choose one</option>';
+    (data.news || []).forEach(function (item, i) {
+      html += '<option value="news:' + i + '">News: ' + item.title + "</option>";
+    });
+    (data.fundraisers || []).forEach(function (item, i) {
+      html += '<option value="fund:' + i + '">Fundraiser: ' + item.title + "</option>";
+    });
+    select.innerHTML = html;
+  }
+
+  function loadItem(item, kind) {
+    editing = { kind: kind, id: item.id };
+    document.getElementById("kind").value = kind;
+    document.getElementById("when").value = item.when || "";
+    document.getElementById("title").value = item.title || "";
+    document.getElementById("text").value = item.text || "";
+    document.getElementById("on-home").checked = !!item.onHome;
+    document.getElementById("on-cal").checked = !!item.cal;
+    document.getElementById("cal-fields").hidden = !item.cal;
+    document.getElementById("cal").value = item.cal || "";
+    document.getElementById("cal-label").value = item.calLabel || "";
+    document.getElementById("old").hidden = false;
+  }
+
+  async function putData() {
     var token = localStorage.getItem(KEY);
     if (!token) {
-      say("Save the key first. That is the one-time step at the top.", true);
+      say("Do the one-time steps at the top first.", true);
       return;
     }
-    collect();
-    if (!data.news.length && !data.fundraisers.length) {
-      say("Add a title before saving.", true);
-      return;
-    }
-    say("Saving…");
+    say("Saving. Please wait.");
     var body = JSON.stringify(data, null, 2) + "\n";
     var content = btoa(unescape(encodeURIComponent(body)));
     var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
     var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", { headers: headers });
     if (!current.ok) {
-      say("That key did not work. Make a new one and paste it again.", true);
+      say("Those letters did not work. Do the one-time steps again.", true);
+      localStorage.removeItem(KEY);
+      showReady();
       return;
     }
     var sha = (await current.json()).sha;
@@ -104,44 +66,90 @@
       body: JSON.stringify({ message: "Update the band site", content: content, sha: sha })
     });
     if (!put.ok) {
-      say("The save did not go through. Try again in a minute.", true);
+      say("It did not save. Wait a minute and click the gold button again.", true);
       return;
     }
-    say("Saved. The website will show it in about a minute.");
+    say("Saved. Look at the website in about a minute.");
+    editing = null;
+    fillOldList();
   }
 
   document.getElementById("save-key").addEventListener("click", function () {
     var value = document.getElementById("token").value.trim();
-    if (!value) return;
+    if (!value) {
+      say("Paste the letters into the box first.", true);
+      return;
+    }
     localStorage.setItem(KEY, value);
     document.getElementById("token").value = "";
-    showKeyState();
-    say("This computer can update the site now.");
+    showReady();
+    say("This computer is ready. Fill in the boxes below.");
   });
+
   document.getElementById("forget").addEventListener("click", function () {
     localStorage.removeItem(KEY);
-    showKeyState();
-    say("This computer is signed out.");
+    showReady();
   });
-  document.getElementById("add-news").addEventListener("click", function () {
-    collect();
-    data.news.unshift(blank());
-    draw();
-  });
-  document.getElementById("add-fund").addEventListener("click", function () {
-    collect();
-    data.fundraisers.unshift(blank());
-    draw();
-  });
-  document.getElementById("editor").addEventListener("click", function (event) {
-    if (!event.target.classList.contains("remove")) return;
-    event.target.closest(".edit-card").remove();
-  });
-  document.getElementById("save").addEventListener("click", save);
 
-  showKeyState();
+  document.getElementById("on-cal").addEventListener("change", function () {
+    document.getElementById("cal-fields").hidden = !document.getElementById("on-cal").checked;
+  });
+
+  document.getElementById("show-old").addEventListener("click", function () {
+    document.getElementById("old").hidden = false;
+  });
+
+  document.getElementById("old-list").addEventListener("change", function () {
+    var value = document.getElementById("old-list").value;
+    if (!value) return;
+    var parts = value.split(":");
+    var list = parts[0] === "news" ? data.news : data.fundraisers;
+    loadItem(list[Number(parts[1])], parts[0]);
+  });
+
+  document.getElementById("save").addEventListener("click", function () {
+    var title = document.getElementById("title").value.trim();
+    var text = document.getElementById("text").value.trim();
+    if (!title || !text) {
+      say("Fill in what it is called and what parents should read.", true);
+      return;
+    }
+    var onCal = document.getElementById("on-cal").checked;
+    var item = {
+      id: editing ? editing.id : "item-" + Date.now(),
+      when: document.getElementById("when").value.trim(),
+      title: title,
+      text: text,
+      link: "",
+      linkLabel: "",
+      onHome: document.getElementById("on-home").checked,
+      homeText: text.split("\n")[0],
+      cal: onCal ? document.getElementById("cal").value : "",
+      calLabel: onCal ? (document.getElementById("cal-label").value.trim() || title) : ""
+    };
+    var kind = document.getElementById("kind").value;
+    var listName = kind === "news" ? "news" : "fundraisers";
+    var list = data[listName];
+    if (editing && editing.kind === kind) {
+      var index = list.findIndex(function (row) { return row.id === editing.id; });
+      if (index >= 0) list[index] = Object.assign({}, list[index], item);
+      else list.unshift(item);
+    } else if (editing) {
+      var oldName = editing.kind === "news" ? "news" : "fundraisers";
+      data[oldName] = data[oldName].filter(function (row) { return row.id !== editing.id; });
+      list.unshift(item);
+    } else {
+      list.unshift(item);
+    }
+    putData();
+  });
+
+  showReady();
   fetch("updates.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
-    .then(function (json) { data = json; draw(); })
-    .catch(function () { say("The current page did not load. Refresh and try again.", true); });
+    .then(function (json) {
+      data = json;
+      fillOldList();
+    })
+    .catch(function () { say("The page did not load. Refresh and try again.", true); });
 })();
