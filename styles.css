@@ -29,8 +29,9 @@ img { max-width: 100%; display: block; }
 }
 .skip:focus { top: 12px; }
 .bar {
-  background: var(--navy);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .bar-inner {
   width: min(1080px, calc(100% - 32px));
@@ -51,20 +52,18 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  background: #fff;
-  border-radius: 50%;
 }
 nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 nav a {
-  color: var(--silver);
+  color: var(--navy);
   text-decoration: none;
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 14px;
 }
-nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
+nav a[aria-current="page"] { color: var(--navy); box-shadow: inset 0 -2px 0 var(--gold); }
 nav a.store {
   background: var(--gold);
   color: var(--navy);
@@ -173,9 +172,9 @@ h3 { margin: 0; font-size: 28px; font-weight: normal; }
   grid-template-columns: 180px 1fr;
   gap: 18px;
   align-items: center;
-  background: #050d18;
-  color: var(--cream);
-  padding: 18px;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0;
   margin-top: 14px;
 }
 .logo-row img { width: 160px; margin: 0 auto; }
