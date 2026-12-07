@@ -16,7 +16,7 @@
     el.className = bad ? "status bad" : "status";
   }
   function plain(el) {
-    var t = (el && el.innerText || "").replace(/\s+/g, " ").trim();
+    var t = (el && el.innerText || "").replace(/\u00a0/g, " ").trim();
     if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read") return "";
     return t;
   }
@@ -55,6 +55,14 @@
       item.homeText = (text || title).split("\n")[0];
       if (item.cal) item.calLabel = title;
     });
+    document.querySelectorAll(".day.mark[data-id] span").forEach(function (span) {
+      var id = span.parentNode.getAttribute("data-id");
+      var label = plain(span);
+      ["news", "fundraisers"].forEach(function (name) {
+        var index = data[name].findIndex(function (row) { return row.id === id; });
+        if (index >= 0 && label) data[name][index].calLabel = label;
+      });
+    });
   }
   function liveCard(item, kind) {
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
@@ -79,35 +87,37 @@
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var hit = null;
       (data.news || []).concat(data.fundraisers || []).forEach(function (item) { if (item.cal === key) hit = item; });
-      if (hit) cells += '<div class="day mark"><b>' + d + "</b><span>" + esc(hit.calLabel || hit.title) + "</span></div>";
+      if (hit) cells += '<div class="day mark" data-id="' + esc(hit.id) + '"><b>' + d + '</b><span contenteditable="true">' + esc(hit.calLabel || hit.title) + "</span></div>";
       else cells += '<div class="day"><b>' + d + "</b></div>";
     }
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
   function draw() {
     var box = document.getElementById("preview");
-    document.querySelectorAll(".edit-nav button").forEach(function (btn) {
-      btn.classList.toggle("on", btn.getAttribute("data-view") === view);
+    var shown = {};
+    var home = [];
+    (data.news || []).forEach(function (item) {
+      if (!item.onHome) return;
+      shown[item.id] = true;
+      home.push(liveCard(item, "news"));
     });
-    var html = "";
-    if (view === "home") {
-      var cards = [];
-      (data.news || []).forEach(function (item) { if (item.onHome) cards.push(liveCard(item, "news")); });
-      (data.fundraisers || []).forEach(function (item) { if (item.onHome) cards.push(liveCard(item, "fund")); });
-      cards.push(blankCard("news"));
-      var rows = (data.news || []).map(function (item) {
-        return "<div><span>" + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></div>";
-      }).join("");
-      html = '<div class="grid two"><section><h2>Next up</h2><div class="grid cards">' + cards.join("") +
-        '</div></section><section><h2>News</h2><div class="news-list">' + rows + "</div></section></div>" + monthGrid(2026, 12);
-    } else if (view === "news") {
-      html = "<h2>News</h2><div class=\"grid cards\">" + (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
-    } else if (view === "fund") {
-      html = "<h2>Fundraising</h2><div class=\"grid cards\">" + (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
-    } else {
-      html = monthGrid(2026, 12) + monthGrid(2027, 1) + monthGrid(2027, 2);
-    }
-    box.innerHTML = html;
+    (data.fundraisers || []).forEach(function (item) {
+      if (!item.onHome) return;
+      shown[item.id] = true;
+      home.push(liveCard(item, "fund"));
+    });
+    var news = (data.news || []).filter(function (item) { return !shown[item.id]; }).map(function (item) {
+      return liveCard(item, "news");
+    }).join("") + blankCard("news");
+    var funds = (data.fundraisers || []).filter(function (item) { return !shown[item.id]; }).map(function (item) {
+      return liveCard(item, "fund");
+    }).join("") + blankCard("fund");
+    box.innerHTML =
+      '<section><h2>Next up</h2><div class="grid cards">' + home.join("") + "</div></section>" +
+      '<section class="section"><h2>News</h2><div class="grid cards">' + news + "</div></section>" +
+      '<section class="section"><h2>Fundraising</h2><div class="grid cards">' + funds + "</div></section>" +
+      '<section class="section"><h2>Calendar</h2>' + monthGrid(2026, 12) + monthGrid(2027, 1) + monthGrid(2027, 2) +
+      '<p class="preview-note">On the calendar, click the words in a gold square and type.</p></section>';
   }
   async function putData() {
     var token = localStorage.getItem(KEY);
@@ -119,7 +129,7 @@
     if (!current.ok) {
       localStorage.removeItem(KEY);
       document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps under the button, then click Save the website again.", true);
+      say("Those letters did not work. Do the steps under the button, then click Save again.", true);
       return;
     }
     var sha = (await current.json()).sha;
@@ -128,7 +138,7 @@
       headers: headers,
       body: JSON.stringify({ message: "Update the band site", content: content, sha: sha })
     });
-    if (!put.ok) { say("It did not save. Wait a minute and click Save the website again.", true); return; }
+    if (!put.ok) { say("It did not save. Wait a minute and click Save again.", true); return; }
     document.getElementById("key-setup").hidden = true;
     say("Saved. The website will show it in about a minute.");
     draw();
@@ -141,7 +151,7 @@
     }
     if (!localStorage.getItem(KEY)) {
       document.getElementById("key-setup").hidden = false;
-      say("One time on this computer: follow the steps, paste the letters, then click Save the website again.", true);
+      say("One time on this computer: follow the steps, paste the letters, then click Save again.", true);
       document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -151,15 +161,7 @@
   document.getElementById("forget").addEventListener("click", function () {
     localStorage.removeItem(KEY);
     document.getElementById("key-setup").hidden = false;
-    say("This computer was reset. Click Save the website and follow the steps.");
-  });
-  document.querySelector(".edit-nav").addEventListener("click", function (event) {
-    var btn = event.target.closest("button");
-    if (!btn) return;
-    harvest();
-    view = btn.getAttribute("data-view");
-    say("");
-    draw();
+    say("This computer was reset. Click Save and follow the steps.");
   });
   document.getElementById("preview").addEventListener("click", function (event) {
     if (!event.target.classList.contains("remove")) return;
@@ -170,7 +172,7 @@
     if (id !== "new") data[name] = data[name].filter(function (item) { return item.id !== id; });
     harvest();
     draw();
-    say("Taken off. Click Save the website.");
+    say("Taken off. Click Save.");
   });
   document.getElementById("preview").addEventListener("focusin", function (event) {
     var t = event.target;
