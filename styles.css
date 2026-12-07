@@ -236,7 +236,51 @@ footer p { margin: 0 0 4px; }
 .easy .steps li { margin: 12px 0; }
 .easy .gold-btn { display: inline-block; font-size: 18px; margin-top: 14px; text-decoration: none; }
 .easy select, .easy input, .easy textarea { font-size: 18px; }
-.ready-line { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.edit-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 18px; }
+.edit-nav button {
+  background: none;
+  border: 0;
+  color: var(--navy);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.edit-nav button.on { box-shadow: inset 0 -2px 0 var(--gold); }
+.change, .add-card button {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  padding: 8px 12px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.add-card {
+  border: 2px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+.day.can-edit { cursor: pointer; }
+.preview-note { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; color: var(--muted); }
+button.day { font: inherit; color: inherit; width: 100%; }
+.news-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.news-list button strong { display: block; font-size: 22px; font-weight: normal; }
+.news-list button span { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
 .status.bad { color: #8a2a2a; }
 .section { margin-top: 28px; }
 @media (max-width: 760px) {
