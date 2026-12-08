@@ -107,7 +107,7 @@
     if (kind === "photo") {
       return '<article class="card live" data-kind="photo" data-id="' + esc(item.id) + '">' +
         '<img src="' + esc(item.src) + '" alt="">' +
-        '<p class="body" contenteditable="true">' + esc(item.caption || "Type the caption") + "</p>" +
+        '<label>Caption<p class="body" contenteditable="true">' + esc(item.caption || "") + "</p></label>" +
         moves() + "</article>";
     }
     if (kind === "person") {
@@ -130,11 +130,13 @@
       moves() + "</article>";
   }
   function blankCard(kind) {
+    var day = kind === "note" || kind === "panel" ? "" : '<label>Day<p class="kicker" contenteditable="true">Type the day</p></label>';
+    var home = kind === "note" || kind === "panel" ? "" : '<label class="check"><input class="f-home" type="checkbox"> Show this on the home page</label>';
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
-      '<p class="kicker" contenteditable="true">Type the day</p>' +
-      "<h3 contenteditable=\"true\">Type the name</h3>" +
-      '<p class="body" contenteditable="true">Type what parents should read</p>' +
-      (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"> Show this on the home page</label>') +
+      '<p class="preview-note">Add something new</p>' + day +
+      '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
+      '<label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label>' +
+      home +
       '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
   function monthGrid(year, month) {
@@ -193,12 +195,12 @@
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
-        (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") +
-        (data.panels || []).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") + "</div>";
+        (data.panels || []).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
+        (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
       body = '<p class="preview-note">These names are on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
-        '<article class="card live add-card" data-kind="person" data-id="new"><h3 contenteditable="true">Type the name</h3><p class="body" contenteditable="true">Type the job</p></article></div>';
+        '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>';
     } else if (view === "photos") {
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
