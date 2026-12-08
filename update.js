@@ -198,7 +198,7 @@
         (data.panels || []).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
-      body = '<p class="preview-note">These names are on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">These names are under Board and committees on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>';
     } else if (view === "photos") {
