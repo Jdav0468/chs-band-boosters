@@ -473,5 +473,17 @@
     "winter",
     "jazz",
     "chipotle"
+  ],
+  "photos": [
+    {
+      "id": "banner",
+      "src": "images/banner.jpg",
+      "caption": "Blue and White Regiment"
+    },
+    {
+      "id": "mark",
+      "src": "images/mark.png",
+      "caption": "Central High School"
+    }
   ]
 }
