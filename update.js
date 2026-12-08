@@ -99,9 +99,16 @@
     for (var d = 1; d <= count; d++) {
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var hit = null;
+      var extra = [];
+      (data.dates || []).forEach(function (item) {
+        if (item.date === key) extra.push(item.label);
+      });
       (data.news || []).concat(data.fundraisers || []).forEach(function (item) { if (item.cal === key) hit = item; });
-      if (hit) cells += '<div class="day mark" data-id="' + esc(hit.id) + '"><b>' + d + '</b><span contenteditable="true">' + esc(hit.calLabel || hit.title) + "</span></div>";
-      else cells += '<div class="day"><b>' + d + "</b></div>";
+      if (hit) {
+        cells += '<div class="day mark" data-id="' + esc(hit.id) + '"><b>' + d + '</b><span contenteditable="true">' + esc(hit.calLabel || hit.title) + "</span></div>";
+      } else if (extra.length) {
+        cells += '<div class="day mark"><b>' + d + "</b><span>" + esc(extra.join(" · ")) + "</span></div>";
+      } else cells += '<div class="day"><b>' + d + "</b></div>";
     }
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
@@ -131,7 +138,8 @@
       '<section class="section"><h2>News</h2><p class="preview-note">Type in the empty box to add news. Click Take this off to remove it.</p><div class="grid cards">' + news + "</div></section>" +
       '<section class="section"><h2>Fundraising</h2><div class="grid cards">' + funds + "</div></section>" +
       '<section class="section"><h2>Other notes</h2><p class="preview-note">These show on the Parents page.</p><div class="grid cards">' + notes + "</div></section>" +
-      '<section class="section"><h2>Calendar</h2>' + monthGrid(2026, 12) + monthGrid(2027, 1) + monthGrid(2027, 2) +
+      '<section class="section"><h2>Calendar</h2>' +
+      [[2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2026,12],[2027,1],[2027,2],[2027,3],[2027,4],[2027,5]].map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("") +
       '<p class="preview-note">On the calendar, click the words in a blue square and type.</p></section>';
   }
   async function putData() {
