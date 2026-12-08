@@ -18,14 +18,14 @@
   }
   function plain(el) {
     var t = (el && el.innerText || "").replace(/\u00a0/g, " ").trim();
-    if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the job") return "";
+    if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the job" || t === "Type the caption") return "";
     return t;
   }
   function harvest() {
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
-      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
+      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
       if (!data[name]) data[name] = [];
       var when = plain(card.querySelector(".kicker"));
       var title = plain(card.querySelector("h3"));
@@ -74,6 +74,10 @@
         if (item.id === "help") data.helpUrl = link;
         return;
       }
+      if (kind === "photo") {
+        item.caption = text;
+        return;
+      }
       item.when = when;
       item.title = title;
       item.text = text;
@@ -100,6 +104,12 @@
     return '<p class="mini"><button type="button" class="text-btn up">Move up</button> <button type="button" class="text-btn down">Move down</button> <button type="button" class="text-btn remove">Take this off</button></p>';
   }
   function liveCard(item, kind) {
+    if (kind === "photo") {
+      return '<article class="card live" data-kind="photo" data-id="' + esc(item.id) + '">' +
+        '<img src="' + esc(item.src) + '" alt="">' +
+        '<p class="body" contenteditable="true">' + esc(item.caption || "Type the caption") + "</p>" +
+        moves() + "</article>";
+    }
     if (kind === "person") {
       return '<article class="card live" data-kind="person" data-id="' + esc(item.id) + '">' +
         "<h3 contenteditable=\"true\">" + esc(item.name) + "</h3>" +
@@ -150,7 +160,7 @@
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["news", "News"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contact"], ["calendar", "Calendar"]];
+    var names = [["home", "Home"], ["news", "News"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contact"], ["photos", "Photos"], ["calendar", "Calendar"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -189,18 +199,75 @@
       body = '<p class="preview-note">These names are on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><h3 contenteditable="true">Type the name</h3><p class="body" contenteditable="true">Type the job</p></article></div>';
+    } else if (view === "photos") {
+      body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
+        (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
       body = '<p class="preview-note">On the calendar, click the words in a blue square and type.</p>' +
         [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]].map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;
   }
+  function shrinkPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1400;
+        var w = img.width;
+        var h = img.height;
+        if (w > max || h > max) {
+          if (w > h) { h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        canvas.toBlob(function (blob) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            resolve({ url: URL.createObjectURL(blob), b64: String(reader.result).split(",")[1] });
+          };
+          reader.readAsDataURL(blob);
+        }, "image/jpeg", 0.82);
+      };
+      img.onerror = function () { reject(); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
   async function putData() {
     var token = localStorage.getItem(KEY);
-    say("Saving. Please wait.");
-    var body = JSON.stringify(data, null, 2) + "\n";
-    var content = btoa(unescape(encodeURIComponent(body)));
     var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+    var photos = data.photos || [];
+    for (var i = 0; i < photos.length; i++) {
+      var photo = photos[i];
+      if (!photo.pending || !photo.fileData) continue;
+      say("Sending a photo. Please wait.");
+      var sent = await fetch("https://api.github.com/repos/" + REPO + "/contents/images/" + photo.id + ".jpg", {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify({ message: "Add a band photo", content: photo.fileData })
+      });
+      if (!sent.ok) {
+        if (sent.status === 401) {
+          localStorage.removeItem(KEY);
+          document.getElementById("key-setup").hidden = false;
+          say("Those letters did not work. Do the steps under the button, then click Save again.", true);
+        } else {
+          say("The photo did not send. Click Save again.", true);
+        }
+        return;
+      }
+      photo.src = "images/" + photo.id + ".jpg";
+      delete photo.pending;
+      delete photo.fileData;
+    }
+    say("Saving. Please wait.");
+    var body = JSON.stringify(data, function (key, value) {
+      if (key === "fileData" || key === "pending") return undefined;
+      return value;
+    }, 2) + "\n";
+    var content = btoa(unescape(encodeURIComponent(body)));
     var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", { headers: headers });
     if (!current.ok) {
       localStorage.removeItem(KEY);
@@ -247,6 +314,10 @@
       draw();
       return;
     }
+    if (event.target.id === "add-photo") {
+      document.getElementById("photo-file").click();
+      return;
+    }
     var card = event.target.closest("article");
     if (!card) return;
     var kind = card.getAttribute("data-kind");
@@ -264,7 +335,7 @@
         ids[j] = swap;
         data.homeOrder = ids;
       } else {
-        var listName = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
+        var listName = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
         var arr = data[listName] || [];
         var i2 = arr.findIndex(function (row) { return row.id === id; });
         var j2 = i2 + dir;
@@ -290,15 +361,35 @@
       say("Taken off the home page. It is still on its own page. Click Save.");
       return;
     }
-    var listName2 = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
+    var listName2 = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
     data[listName2] = (data[listName2] || []).filter(function (item) { return item.id !== id; });
     draw();
     say("Taken off. Click Save.");
   });
+  document.getElementById("photo-file").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    shrinkPhoto(file).then(function (result) {
+      data.photos = data.photos || [];
+      data.photos.push({
+        id: "photo-" + Date.now(),
+        src: result.url,
+        caption: "",
+        pending: true,
+        fileData: result.b64
+      });
+      view = "photos";
+      draw();
+      say("Photo added. Type a caption, then click Save.");
+    }).catch(function () {
+      say("That picture did not open. Try a different one.", true);
+    });
+  });
   document.getElementById("preview").addEventListener("focusin", function (event) {
     var t = event.target;
     if (!t || t.getAttribute("contenteditable") !== "true") return;
-    var words = ["Type the day", "Type the name", "Type what parents should read", "Type the job"];
+    var words = ["Type the day", "Type the name", "Type what parents should read", "Type the job", "Type the caption"];
     if (words.indexOf((t.innerText || "").trim()) < 0) return;
     var range = document.createRange();
     range.selectNodeContents(t);
