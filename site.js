@@ -94,16 +94,24 @@
 
     var homeCards = document.getElementById("home-cards");
     if (homeCards) {
-      var cards = [];
+      var order = data.homeOrder || [];
+      function rank(id) {
+        var i = order.indexOf(id);
+        return i < 0 ? 999 : i;
+      }
+      var homeItems = [];
       news.filter(function (item) { return item.onHome; }).forEach(function (item) {
-        cards.push('<article class="card"><p class="kicker">' + esc(item.when) + "</p><h3><a href=\"news.html#" +
-          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>");
+        homeItems.push({ item: item, page: "news.html#" });
       });
       funds.filter(function (item) { return item.onHome; }).forEach(function (item) {
-        cards.push('<article class="card"><p class="kicker">' + esc(item.when) + "</p><h3><a href=\"fundraising.html#" +
-          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>");
+        homeItems.push({ item: item, page: "fundraising.html#" });
       });
-      homeCards.innerHTML = cards.join("");
+      homeItems.sort(function (a, b) { return rank(a.item.id) - rank(b.item.id); });
+      homeCards.innerHTML = homeItems.map(function (row) {
+        var item = row.item;
+        return '<article class="card"><p class="kicker">' + esc(item.when) + '</p><h3><a href="' + row.page +
+          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>";
+      }).join("");
     }
 
     var homeNews = document.getElementById("home-news");
@@ -127,6 +135,21 @@
       calMonths.innerHTML = months.map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
     }
 
+    var panels = document.getElementById("parent-panels");
+    if (panels && data.panels && data.panels.length) {
+      var notes = data.notes || [];
+      var noteHtml = notes.map(function (item) {
+        return '<section class="panel"><h2>' + esc(item.title) + "</h2>" + paragraphs(item.text) + linkHtml(item) + "</section>";
+      }).join("");
+      panels.innerHTML = noteHtml + data.panels.map(function (item) {
+        if (item.id === "month") {
+          return '<section class="panel"><h2>' + esc(item.title) + '</h2><div id="this-month"></div></section>';
+        }
+        return '<section class="panel" id="' + esc(item.id) + '"><h2>' + esc(item.title) + "</h2>" +
+          paragraphs(item.text) + linkHtml(item) + "</section>";
+      }).join("");
+    }
+
     var monthBox = document.getElementById("this-month");
     if (monthBox) {
       var lines = news.concat(funds).filter(function (item) { return item.cal; }).map(function (item) {
@@ -136,23 +159,18 @@
       monthBox.innerHTML = lines.join("");
     }
 
+    var people = document.getElementById("people");
+    if (people && data.people && data.people.length) {
+      people.innerHTML = data.people.map(function (item) {
+        return "<div><b>" + esc(item.name) + "</b><span>" + esc(item.role) + "</span></div>";
+      }).join("");
+    }
+
     if (data.helpUrl) {
       document.querySelectorAll("a.help-link").forEach(function (a) {
         var href = safeLink(data.helpUrl);
         if (href) a.href = href;
       });
-    }
-
-    var extra = document.getElementById("extra-notes");
-    if (extra) {
-      var notes = data.notes || [];
-      if (!notes.length) extra.hidden = true;
-      else {
-        extra.hidden = false;
-        extra.innerHTML = notes.map(function (item) {
-          return "<h2>" + esc(item.title) + "</h2>" + paragraphs(item.text) + linkHtml(item);
-        }).join("");
-      }
     }
   }
 
