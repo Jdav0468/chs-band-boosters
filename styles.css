@@ -307,11 +307,36 @@ footer p { margin: 0 0 6px; }
 }
 .add-card {
   border: 2px dashed var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 140px;
+  display: block;
 }
+.card.live label {
+  display: block;
+  margin-top: 12px;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+}
+.card.live label.check { display: flex; gap: 8px; align-items: center; }
+.card.live label.check input { width: auto; margin-top: 0; }
+.card.live input.f-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 16px;
+}
+.card.live [contenteditable="true"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 10px;
+}
+.card.live .body[contenteditable="true"] { min-height: 72px; }
+.card.live .mini { display: flex; flex-wrap: wrap; gap: 14px; }
+.card.live .mini .text-btn { font-size: 16px; }
 .day.can-edit { cursor: pointer; }
 .preview-note { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; color: var(--muted); }
 [contenteditable="true"] {
