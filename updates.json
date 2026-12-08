@@ -4,12 +4,12 @@
     {
       "id": "meeting",
       "when": "Monday, December 7, 2026",
-      "title": "Booster meeting tonight",
-      "text": "5:30 PM in the band room. Please note the time.",
+      "title": "Booster meeting",
+      "text": "The meeting was Monday, December 7, at 5:30 PM in the band room.",
       "link": "",
       "linkLabel": "",
-      "onHome": true,
-      "homeText": "Tonight, 5:30 PM, in the band room.",
+      "onHome": false,
+      "homeText": "It was 5:30 PM in the band room.",
       "cal": "2026-12-07",
       "calLabel": "Meeting 5:30"
     },
@@ -480,7 +480,6 @@
     }
   ],
   "homeOrder": [
-    "meeting",
     "district",
     "winter",
     "jazz",
