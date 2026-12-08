@@ -19,6 +19,12 @@
     #papers th, #papers td { border: 1px solid #c5d0e4; padding: 6px 8px; text-align: left; vertical-align: top; }
     #papers .bylaws { white-space: pre-wrap; }
     #papers article[hidden] { display: none; }
+    @media print {
+      .bar, footer, .no-print, .sheet-nav { display: none !important; }
+      body { background: #fff; }
+      .wrap { width: auto; margin: 0; }
+      #papers article[hidden] { display: none !important; }
+    }
   </style>
 </head>
 <body class="easy">
@@ -49,6 +55,7 @@
       <p id="gate-status" class="status"></p>
     </section>
     <div id="papers" hidden></div>
+    <p class="no-print" id="print-row" hidden><button class="gold-btn" id="print-papers" type="button">Print this paper</button></p>
   </main>
   <footer>
     <div class="wrap">
@@ -69,6 +76,7 @@
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
+      document.getElementById("print-row").hidden = false;
       box.innerHTML = html;
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
@@ -100,6 +108,7 @@
         status.className = "status bad";
       }
     }
+    document.getElementById("print-papers").addEventListener("click", function () { window.print(); });
     document.getElementById("gate-go").addEventListener("click", openPapers);
     document.getElementById("gate-pw").addEventListener("keydown", function (event) {
       if (event.key === "Enter") openPapers();
