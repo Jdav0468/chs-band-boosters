@@ -166,6 +166,15 @@
       }).join("");
     }
 
+    var photoList = document.getElementById("photo-list");
+    if (photoList && data.photos && data.photos.length) {
+      photoList.innerHTML = data.photos.filter(function (item) {
+        return item.src && item.src.indexOf("blob:") !== 0;
+      }).map(function (item) {
+        return '<figure class="shot"><img src="' + esc(item.src) + '" alt="' + esc(item.caption) + '"><figcaption>' + esc(item.caption) + "</figcaption></figure>";
+      }).join("");
+    }
+
     if (data.helpUrl) {
       document.querySelectorAll("a.help-link").forEach(function (a) {
         var href = safeLink(data.helpUrl);
