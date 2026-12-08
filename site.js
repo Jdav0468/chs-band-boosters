@@ -32,6 +32,7 @@
   }
 
   function current(item) {
+    if (item.past) return false;
     if (!item.cal) return true;
     return item.cal >= todayKey();
   }
@@ -106,7 +107,13 @@
     }
 
     var fundList = document.getElementById("fund-list");
-    if (fundList) fundList.innerHTML = funds.map(function (item) { return card(item); }).join("");
+    if (fundList) {
+      var fundSoon = funds.filter(current);
+      var fundPast = funds.filter(function (item) { return !current(item); });
+      var fundHtml = fundSoon.map(function (item) { return card(item); }).join("");
+      if (fundPast.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundPast.map(function (item) { return card(item); }).join("");
+      fundList.innerHTML = fundHtml;
+    }
 
     var homeCards = document.getElementById("home-cards");
     if (homeCards) {
