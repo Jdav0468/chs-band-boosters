@@ -352,6 +352,17 @@ footer p { margin: 0 0 6px; }
 .news-list div strong { display: block; font-size: 22px; font-weight: normal; }
 .news-list div span { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
 .status.bad { color: #8a2a2a; }
+.page-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.page-picks button {
+  border: 1px solid #c5d4ee;
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.page-picks button.on { background: var(--navy); color: #fff; }
 .section { margin-top: 28px; }
 @media (max-width: 760px) {
   .bar-inner, .two, .cards, .logo-row, .people { display: grid; grid-template-columns: 1fr; }
