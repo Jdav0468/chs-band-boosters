@@ -185,13 +185,13 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">Move up and Move down change the order on the home page.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Write the date. Do not write tonight. After that date, it leaves the home page by itself.</p><div class="grid cards">' +
         homeItems().map(function (row) { return liveCard(row.item, row.kind); }).join("") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Move up and Move down change the order. Type in the empty box to add one.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Write the date, not tonight. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Move up and Move down change the order. Type in the empty box to add one.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Write the date, not tonight. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
