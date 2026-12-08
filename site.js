@@ -134,6 +134,7 @@
         homeItems.push({ item: item, page: "fundraising.html#" });
       });
       homeItems.sort(function (a, b) { return rank(a.item.id) - rank(b.item.id); });
+      homeItems = homeItems.slice(0, 3);
       homeCards.innerHTML = homeItems.map(function (row) {
         var item = row.item;
         return '<article class="card"><p class="kicker">' + esc(item.when) + '</p><h3><a href="' + row.page +
