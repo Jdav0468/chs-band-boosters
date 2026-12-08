@@ -53,11 +53,10 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  background: #fff;
-  border-radius: 8px;
+  background: transparent;
 }
 .brand span { display: flex; flex-direction: column; line-height: 1.15; }
 .brand small {
@@ -131,6 +130,9 @@ h2 {
 .welcome h1 { color: #fff; font-size: 26px; margin: 0; }
 .welcome p { margin: 2px 0 0; color: #d6e4ff; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.store-card { display: block; width: min(240px, 100%); margin: 0 0 20px; border-radius: 16px; overflow: hidden; }
+.store-card img { width: 100%; height: auto; }
+.card img.flyer { width: 100%; max-width: 420px; height: auto; margin-top: 10px; }
 .action {
   background: #fff;
   border: 1px solid #c5d4ee;
