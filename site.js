@@ -176,6 +176,15 @@
         homeItems.push({ item: item, page: "fundraising.html#" });
       });
       homeItems.sort(function (a, b) { return rank(a.item.id) - rank(b.item.id); });
+      var nextMeeting = news.filter(function (item) {
+        return current(item) && (item.id + " " + item.title).toLowerCase().indexOf("meeting") !== -1;
+      }).sort(bySoonest)[0];
+      if (nextMeeting) {
+        homeItems = homeItems.filter(function (row) { return row.item.id !== nextMeeting.id; });
+        homeItems.unshift({ item: nextMeeting, page: "news.html#" });
+      }
+      var meetingLine = document.getElementById("meeting-line");
+      if (meetingLine && nextMeeting) meetingLine.hidden = true;
       homeItems = homeItems.slice(0, 3);
       homeCards.innerHTML = homeItems.map(function (row) {
         var item = row.item;
