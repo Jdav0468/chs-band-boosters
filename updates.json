@@ -88,6 +88,18 @@
   ],
   "fundraisers": [
     {
+      "id": "raiseright",
+      "when": "Ongoing",
+      "title": "RaiseRight",
+      "text": "This does not end. Buy gift cards through RaiseRight and part of what you spend comes back to the band. It runs all year.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": true,
+      "homeText": "Ongoing. It does not end. Part of each gift card purchase comes back to the band.",
+      "cal": "",
+      "calLabel": ""
+    },
+    {
       "id": "chipotle",
       "when": "Friday, January 8, 2027",
       "title": "Chipotle",
@@ -639,7 +651,8 @@
     "district",
     "winter",
     "jazz",
-    "chipotle"
+    "chipotle",
+    "raiseright"
   ],
   "photos": [
     {
@@ -651,6 +664,11 @@
       "id": "mark",
       "src": "images/mark.png",
       "caption": "Central High School"
+    },
+    {
+      "id": "regiment",
+      "src": "images/regiment.png",
+      "caption": "Blue and White Regiment logo"
     }
   ]
 }
