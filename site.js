@@ -26,6 +26,16 @@
     return '<p><a href="' + esc(href) + '">' + esc(label) + "</a></p>";
   }
 
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function current(item) {
+    if (!item.cal) return true;
+    return item.cal >= todayKey();
+  }
+
   function card(item, href) {
     var title = href
       ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
@@ -87,7 +97,13 @@
     var marked = marks(data);
 
     var newsList = document.getElementById("news-list");
-    if (newsList) newsList.innerHTML = news.map(function (item) { return card(item); }).join("");
+    if (newsList) {
+      var soon = news.filter(current);
+      var past = news.filter(function (item) { return !current(item); });
+      var html = soon.map(function (item) { return card(item); }).join("");
+      if (past.length) html += '<h2 class="section">Already happened</h2>' + past.map(function (item) { return card(item); }).join("");
+      newsList.innerHTML = html;
+    }
 
     var fundList = document.getElementById("fund-list");
     if (fundList) fundList.innerHTML = funds.map(function (item) { return card(item); }).join("");
@@ -100,10 +116,10 @@
         return i < 0 ? 999 : i;
       }
       var homeItems = [];
-      news.filter(function (item) { return item.onHome; }).forEach(function (item) {
+      news.filter(function (item) { return item.onHome && current(item); }).forEach(function (item) {
         homeItems.push({ item: item, page: "news.html#" });
       });
-      funds.filter(function (item) { return item.onHome; }).forEach(function (item) {
+      funds.filter(function (item) { return item.onHome && current(item); }).forEach(function (item) {
         homeItems.push({ item: item, page: "fundraising.html#" });
       });
       homeItems.sort(function (a, b) { return rank(a.item.id) - rank(b.item.id); });
@@ -117,10 +133,10 @@
     var homeNews = document.getElementById("home-news");
     if (homeNews) {
       var rows = [];
-      news.forEach(function (item) {
+      news.filter(current).forEach(function (item) {
         rows.push('<a href="news.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
       });
-      funds.forEach(function (item) {
+      funds.filter(current).forEach(function (item) {
         rows.push('<a href="fundraising.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
       });
       homeNews.innerHTML = rows.join("");
@@ -152,7 +168,7 @@
 
     var monthBox = document.getElementById("this-month");
     if (monthBox) {
-      var lines = news.concat(funds).filter(function (item) { return item.cal; }).map(function (item) {
+      var lines = news.concat(funds).filter(function (item) { return item.cal && current(item); }).map(function (item) {
         var page = news.indexOf(item) >= 0 ? "news.html#" : "fundraising.html#";
         return "<p><a href=\"" + page + esc(item.id) + "\">" + esc(item.when) + "</a>. " + esc(item.homeText || item.title) + "</p>";
       });
