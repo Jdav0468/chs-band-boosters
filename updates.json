@@ -50,18 +50,6 @@
       "calLabel": ""
     },
     {
-      "id": "site",
-      "when": "December 7, 2026",
-      "title": "This website is open",
-      "text": "The boosters page is centralbandboosters.org. Dues, shirts, and other band payments are on the Central Band Store.",
-      "link": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
-      "linkLabel": "Central Band Store",
-      "onHome": false,
-      "homeText": "",
-      "cal": "",
-      "calLabel": ""
-    },
-    {
       "id": "pictures",
       "when": "Pictures",
       "title": "Send a picture",
