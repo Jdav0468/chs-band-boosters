@@ -31,10 +31,54 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
+  function dateOf(item) {
+    if (item.cal && /^\d{4}-\d{2}-\d{2}$/.test(item.cal)) return item.cal;
+    var w = String(item.when || "");
+    var names = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+    var m = w.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})/i);
+    if (!m) return "";
+    var month = names.indexOf(m[1].toLowerCase()) + 1;
+    return m[3] + "-" + String(month).padStart(2, "0") + "-" + String(m[2]).padStart(2, "0");
+  }
+
+  function happened(item) {
+    if (item.past) return true;
+    var d = dateOf(item);
+    return Boolean(d) && d < todayKey();
+  }
+
   function current(item) {
-    if (item.past) return false;
-    if (!item.cal) return true;
-    return item.cal >= todayKey();
+    return !happened(item);
+  }
+
+  function bySoonest(a, b) {
+    var da = dateOf(a);
+    var db = dateOf(b);
+    if (da && db) return da < db ? -1 : da > db ? 1 : 0;
+    if (da) return -1;
+    if (db) return 1;
+    return 0;
+  }
+
+  function byLatest(a, b) {
+    var da = dateOf(a);
+    var db = dateOf(b);
+    if (da && db) return da > db ? -1 : da < db ? 1 : 0;
+    if (da) return -1;
+    if (db) return 1;
+    return 0;
+  }
+
+  function splitByDate(list) {
+    var soon = [];
+    var past = [];
+    list.forEach(function (item) {
+      if (happened(item)) past.push(item);
+      else soon.push(item);
+    });
+    soon.sort(bySoonest);
+    past.sort(byLatest);
+    return { soon: soon, past: past };
   }
 
   function card(item, href) {
@@ -103,19 +147,17 @@
 
     var newsList = document.getElementById("news-list");
     if (newsList) {
-      var soon = news.filter(current);
-      var past = news.filter(function (item) { return !current(item); });
-      var html = soon.map(function (item) { return card(item); }).join("");
-      if (past.length) html += '<h2 class="section">Already happened</h2>' + past.map(function (item) { return card(item); }).join("");
+      var newsSplit = splitByDate(news);
+      var html = newsSplit.soon.map(function (item) { return card(item); }).join("");
+      if (newsSplit.past.length) html += '<h2 class="section">Already happened</h2>' + newsSplit.past.map(function (item) { return card(item); }).join("");
       newsList.innerHTML = html;
     }
 
     var fundList = document.getElementById("fund-list");
     if (fundList) {
-      var fundSoon = funds.filter(current);
-      var fundPast = funds.filter(function (item) { return !current(item); });
-      var fundHtml = fundSoon.map(function (item) { return card(item); }).join("");
-      if (fundPast.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundPast.map(function (item) { return card(item); }).join("");
+      var fundSplit = splitByDate(funds);
+      var fundHtml = fundSplit.soon.map(function (item) { return card(item); }).join("");
+      if (fundSplit.past.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundSplit.past.map(function (item) { return card(item); }).join("");
       fundList.innerHTML = fundHtml;
     }
 
