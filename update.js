@@ -18,14 +18,14 @@
   }
   function plain(el) {
     var t = (el && el.innerText || "").replace(/\u00a0/g, " ").trim();
-    if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read") return "";
+    if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the job") return "";
     return t;
   }
   function harvest() {
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
-      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : "news";
+      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
       if (!data[name]) data[name] = [];
       var when = plain(card.querySelector(".kicker"));
       var title = plain(card.querySelector("h3"));
@@ -37,7 +37,7 @@
       if (id === "new") {
         if (!title && !text) return;
         var made = {
-          id: "item-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          id: (kind === "person" ? "person-" : kind === "panel" ? "panel-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
@@ -46,21 +46,44 @@
           onHome: onHome,
           homeText: (text || title).split("\n")[0],
           cal: "",
-          calLabel: ""
+          calLabel: "",
+          name: title || "New person",
+          role: text
         };
-        data[name].unshift(made);
+        data[name].push(made);
+        if (kind !== "person" && kind !== "panel" && onHome) {
+          data.homeOrder = data.homeOrder || [];
+          data.homeOrder.push(made.id);
+        }
         card.setAttribute("data-id", made.id);
         return;
       }
       var index = data[name].findIndex(function (row) { return row.id === id; });
       if (index < 0) return;
       var item = data[name][index];
+      if (kind === "person") {
+        item.name = title || item.name;
+        item.role = text;
+        return;
+      }
+      if (kind === "panel") {
+        item.title = title || item.title;
+        item.text = text;
+        item.link = link;
+        item.linkLabel = link ? (item.linkLabel || "Open the link") : "";
+        if (item.id === "help") data.helpUrl = link;
+        return;
+      }
       item.when = when;
       item.title = title;
       item.text = text;
       item.link = link;
       item.linkLabel = link ? (item.linkLabel || "Open the link") : "";
       item.onHome = onHome;
+      data.homeOrder = data.homeOrder || [];
+      var spot = data.homeOrder.indexOf(item.id);
+      if (onHome && spot < 0) data.homeOrder.push(item.id);
+      if (!onHome && spot >= 0) data.homeOrder.splice(spot, 1);
       item.homeText = (text || title).split("\n")[0];
       if (item.cal) item.calLabel = title;
     });
@@ -73,14 +96,28 @@
       });
     });
   }
+  function moves() {
+    return '<p class="mini"><button type="button" class="text-btn up">Move up</button> <button type="button" class="text-btn down">Move down</button> <button type="button" class="text-btn remove">Take this off</button></p>';
+  }
   function liveCard(item, kind) {
+    if (kind === "person") {
+      return '<article class="card live" data-kind="person" data-id="' + esc(item.id) + '">' +
+        "<h3 contenteditable=\"true\">" + esc(item.name) + "</h3>" +
+        '<p class="body" contenteditable="true">' + esc(item.role) + "</p>" + moves() + "</article>";
+    }
+    if (kind === "panel") {
+      var link = item.id === "month" ? "" : '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>';
+      var body = item.id === "month" ? '<p class="preview-note">This box fills itself with the dates.</p>' : '<p class="body" contenteditable="true">' + esc(item.text) + "</p>";
+      return '<article class="card live" data-kind="panel" data-id="' + esc(item.id) + '">' +
+        "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" + body + link + moves() + "</article>";
+    }
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
       '<p class="kicker" contenteditable="true">' + esc(item.when) + "</p>" +
       "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" +
       '<p class="body" contenteditable="true">' + esc(item.text) + "</p>" +
       (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"' + (item.onHome ? " checked" : "") + "> Show this on the home page</label>") +
       '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
-      '<p class="mini"><button type="button" class="text-btn remove">Take this off</button></p></article>';
+      moves() + "</article>";
   }
   function blankCard(kind) {
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
@@ -112,35 +149,51 @@
     }
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
+  function tabs() {
+    var names = [["home", "Home"], ["news", "News"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contact"], ["calendar", "Calendar"]];
+    return '<div class="page-picks">' + names.map(function (pair) {
+      return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function homeItems() {
+    var items = [];
+    (data.news || []).forEach(function (item) { if (item.onHome) items.push({ kind: "news", item: item }); });
+    (data.fundraisers || []).forEach(function (item) { if (item.onHome) items.push({ kind: "fund", item: item }); });
+    var order = data.homeOrder || [];
+    items.sort(function (a, b) {
+      var ia = order.indexOf(a.item.id);
+      var ib = order.indexOf(b.item.id);
+      if (ia < 0) ia = 999;
+      if (ib < 0) ib = 999;
+      return ia - ib;
+    });
+    return items;
+  }
   function draw() {
     var box = document.getElementById("preview");
-    var shown = {};
-    var home = [];
-    (data.news || []).forEach(function (item) {
-      if (!item.onHome) return;
-      shown[item.id] = true;
-      home.push(liveCard(item, "news"));
-    });
-    (data.fundraisers || []).forEach(function (item) {
-      if (!item.onHome) return;
-      shown[item.id] = true;
-      home.push(liveCard(item, "fund"));
-    });
-    var news = (data.news || []).filter(function (item) { return !shown[item.id]; }).map(function (item) {
-      return liveCard(item, "news");
-    }).join("") + blankCard("news");
-    var funds = (data.fundraisers || []).filter(function (item) { return !shown[item.id]; }).map(function (item) {
-      return liveCard(item, "fund");
-    }).join("") + blankCard("fund");
-    var notes = (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note");
-    box.innerHTML =
-      '<section><h2>Next up</h2><div class="grid cards">' + home.join("") + "</div></section>" +
-      '<section class="section"><h2>News</h2><p class="preview-note">Type in the empty box to add news. Click Take this off to remove it.</p><div class="grid cards">' + news + "</div></section>" +
-      '<section class="section"><h2>Fundraising</h2><div class="grid cards">' + funds + "</div></section>" +
-      '<section class="section"><h2>Other notes</h2><p class="preview-note">These show on the Parents page.</p><div class="grid cards">' + notes + "</div></section>" +
-      '<section class="section"><h2>Calendar</h2>' +
-      [[2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2026,12],[2027,1],[2027,2],[2027,3],[2027,4],[2027,5]].map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("") +
-      '<p class="preview-note">On the calendar, click the words in a blue square and type.</p></section>';
+    var body = "";
+    if (view === "home") {
+      body = '<p class="preview-note">Move up and Move down change the order on the home page.</p><div class="grid cards">' +
+        homeItems().map(function (row) { return liveCard(row.item, row.kind); }).join("") + "</div>";
+    } else if (view === "news") {
+      body = '<p class="preview-note">Move up and Move down change the order. Type in the empty box to add one.</p><div class="grid cards">' +
+        (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
+    } else if (view === "fund") {
+      body = '<p class="preview-note">Move up and Move down change the order. Type in the empty box to add one.</p><div class="grid cards">' +
+        (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
+    } else if (view === "parents") {
+      body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
+        (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") +
+        (data.panels || []).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") + "</div>";
+    } else if (view === "contact") {
+      body = '<p class="preview-note">These names are on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
+        (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
+        '<article class="card live add-card" data-kind="person" data-id="new"><h3 contenteditable="true">Type the name</h3><p class="body" contenteditable="true">Type the job</p></article></div>';
+    } else {
+      body = '<p class="preview-note">On the calendar, click the words in a blue square and type.</p>' +
+        [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]].map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
+    }
+    box.innerHTML = tabs() + body;
   }
   async function putData() {
     var token = localStorage.getItem(KEY);
@@ -187,20 +240,65 @@
     say("This computer was reset. Click Save and follow the steps.");
   });
   document.getElementById("preview").addEventListener("click", function (event) {
-    if (!event.target.classList.contains("remove")) return;
+    var pick = event.target.closest(".pick");
+    if (pick) {
+      harvest();
+      view = pick.getAttribute("data-view");
+      draw();
+      return;
+    }
     var card = event.target.closest("article");
+    if (!card) return;
     var kind = card.getAttribute("data-kind");
     var id = card.getAttribute("data-id");
-    var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : "news";
-    if (id !== "new") data[name] = data[name].filter(function (item) { return item.id !== id; });
+    var dir = event.target.classList.contains("up") ? -1 : event.target.classList.contains("down") ? 1 : 0;
+    if (dir) {
+      harvest();
+      if (view === "home") {
+        var ids = homeItems().map(function (row) { return row.item.id; });
+        var i = ids.indexOf(id);
+        var j = i + dir;
+        if (i < 0 || j < 0 || j >= ids.length) return;
+        var swap = ids[i];
+        ids[i] = ids[j];
+        ids[j] = swap;
+        data.homeOrder = ids;
+      } else {
+        var listName = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
+        var arr = data[listName] || [];
+        var i2 = arr.findIndex(function (row) { return row.id === id; });
+        var j2 = i2 + dir;
+        if (i2 < 0 || j2 < 0 || j2 >= arr.length) return;
+        var swap2 = arr[i2];
+        arr[i2] = arr[j2];
+        arr[j2] = swap2;
+      }
+      draw();
+      say("Moved. Click Save.");
+      return;
+    }
+    if (!event.target.classList.contains("remove")) return;
     harvest();
+    if (id === "new") return;
+    if (view === "home") {
+      ["news", "fundraisers"].forEach(function (listName) {
+        var index = (data[listName] || []).findIndex(function (row) { return row.id === id; });
+        if (index >= 0) data[listName][index].onHome = false;
+      });
+      data.homeOrder = (data.homeOrder || []).filter(function (itemId) { return itemId !== id; });
+      draw();
+      say("Taken off the home page. It is still on its own page. Click Save.");
+      return;
+    }
+    var listName2 = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : "news";
+    data[listName2] = (data[listName2] || []).filter(function (item) { return item.id !== id; });
     draw();
     say("Taken off. Click Save.");
   });
   document.getElementById("preview").addEventListener("focusin", function (event) {
     var t = event.target;
     if (!t || t.getAttribute("contenteditable") !== "true") return;
-    var words = ["Type the day", "Type the name", "Type what parents should read"];
+    var words = ["Type the day", "Type the name", "Type what parents should read", "Type the job"];
     if (words.indexOf((t.innerText || "").trim()) < 0) return;
     var range = document.createRange();
     range.selectNodeContents(t);
