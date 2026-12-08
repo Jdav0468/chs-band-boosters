@@ -191,12 +191,14 @@ h2 {
   max-width: 14ch;
   margin: 0 0 8px;
 }
-.home-hero-copy > p:last-of-type {
+.hero-lead {
   max-width: 34rem;
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   color: #eef3fb;
   font-size: 17px;
 }
+.hero-links { margin: 0 0 16px; }
+.hero-links a { color: #fff; font-weight: 700; }
 .home-hero .action {
   background: transparent;
   color: #fff;
