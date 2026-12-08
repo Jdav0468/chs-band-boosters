@@ -147,6 +147,7 @@ h2 {
 .grid { display: grid; gap: 12px; }
 .two { grid-template-columns: 1.25fr 0.75fr; }
 .cards { grid-template-columns: 1fr 1fr; }
+.home-soon { display: grid; gap: 10px; max-width: 640px; }
 article.card, .panel {
   background: #fff;
   border: 1px solid #e1e8f4;
