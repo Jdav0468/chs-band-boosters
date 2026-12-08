@@ -11,6 +11,11 @@
     th, td { border: 1px solid #c5d0e4; padding: 10px 8px; text-align: left; vertical-align: top; }
     th { background: #0033a0; color: #fff; }
     .blank { min-height: 1.4em; }
+    @media print {
+      .bar, footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .wrap { width: auto; margin: 0; }
+    }
   </style>
 </head>
 <body class="easy">
@@ -32,7 +37,16 @@
   </header>
   <main id="main" class="wrap page">
     <h1>Trip fundraising plan</h1>
-    <p>Fill this in the year before the trip. Tell every family the same rules before the sales start. The bylaws do not change.</p>
+    <p class="no-print"><button class="gold-btn" type="button" onclick="window.print()">Print this page</button></p>
+    <section class="panel">
+      <h2>Read this first</h2>
+      <p>Use this page in a trip year. If you were not at the meetings, this is the whole idea.</p>
+      <p>The boosters can still hold fundraisers for a trip. All of that money goes into one pot. We do not keep a list of what each student sold.</p>
+      <p>A student who does the work gets a lower bill. A student who does not help pays the full price. Every student who does the work gets the same lower bill. Selling more does not get that student a bigger break.</p>
+      <p>A family that cannot do the work can pay a set fee instead. Then they get the same lower bill as the families who worked.</p>
+      <p>What is left on the bill is the family’s to pay. That part is not a booster fundraiser. We do not write down how they paid it. We only mark that the bill was paid.</p>
+      <p>Fill in the boxes the year before the trip. Tell every family the same rules before the sales start. The bylaws do not change.</p>
+    </section>
     <section class="panel">
       <h2>1. The trip</h2>
       <p>There is one price for every student.</p>
