@@ -41,9 +41,13 @@
     var title = href
       ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
       : "<h3>" + esc(item.title) + "</h3>";
+    var pic = "";
+    if (item.image && String(item.image).indexOf("images/") === 0) {
+      pic = '<img class="flyer" src="' + esc(item.image) + '" alt="">';
+    }
     return '<article class="card" id="' + esc(item.id) + '">' +
       '<p class="kicker">' + esc(item.when) + "</p>" + title +
-      paragraphs(item.text) + linkHtml(item) + "</article>";
+      pic + paragraphs(item.text) + linkHtml(item) + "</article>";
   }
 
   function marks(data) {
