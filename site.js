@@ -37,12 +37,22 @@
 
   function marks(data) {
     var out = {};
+    (data.dates || []).forEach(function (item) {
+      if (!item.date || !item.label) return;
+      var prev = out[item.date];
+      if (!prev) out[item.date] = { href: "", label: item.label };
+      else if (prev.label.indexOf(item.label) === -1) prev.label = prev.label + " · " + item.label;
+    });
     function add(item, page) {
       if (!item.cal) return;
-      out[item.cal] = {
-        href: page + ".html#" + item.id,
-        label: item.calLabel || item.title
-      };
+      var label = item.calLabel || item.title;
+      var prev = out[item.cal];
+      if (!prev) {
+        out[item.cal] = { href: page + ".html#" + item.id, label: label };
+        return;
+      }
+      prev.href = page + ".html#" + item.id;
+      if (prev.label.indexOf(label) === -1) prev.label = label + " · " + prev.label;
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
@@ -60,7 +70,9 @@
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var mark = marked[key];
       if (mark) {
-        cells += '<a class="day mark" href="' + esc(mark.href) + '"><b>' + d + "</b><span>" + esc(mark.label) + "</span></a>";
+        var inner = "<b>" + d + "</b><span>" + esc(mark.label) + "</span>";
+        if (mark.href) cells += '<a class="day mark" href="' + esc(mark.href) + '">' + inner + "</a>";
+        else cells += '<div class="day mark">' + inner + "</div>";
       } else {
         cells += '<div class="day"><b>' + d + "</b></div>";
       }
@@ -111,7 +123,8 @@
 
     var calMonths = document.getElementById("cal-months");
     if (calMonths) {
-      calMonths.innerHTML = monthBlock(2026, 12, marked) + monthBlock(2027, 1, marked) + monthBlock(2027, 2, marked);
+      var months = [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]];
+      calMonths.innerHTML = months.map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
     }
 
     var monthBox = document.getElementById("this-month");
