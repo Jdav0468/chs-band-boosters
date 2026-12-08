@@ -110,6 +110,162 @@
       "homeText": "",
       "cal": "",
       "calLabel": ""
+    },
+    {
+      "id": "bags-2026",
+      "when": "2026",
+      "title": "Trash bags",
+      "text": "The 2026 trash bag sale is finished. The boosters kept $325.50.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Finished. The boosters kept $325.50.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "bundt-2026",
+      "when": "2026",
+      "title": "Nothing Bundt Cakes",
+      "text": "The 2026 sale is finished. 58 bundtlets were sold. The boosters kept $118.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Finished. The boosters kept $118.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "cookie-2026",
+      "when": "Monday, February 2, 2026",
+      "title": "Country cookie",
+      "text": "The Valentine's Country cookie sale was February 2, 2026.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Valentine's sale on February 2, 2026.",
+      "cal": "2026-02-02",
+      "calLabel": "Country cookie",
+      "past": true
+    },
+    {
+      "id": "pizza",
+      "when": "June 2025 and January 2026",
+      "title": "Pizza Ranch",
+      "text": "Pizza Ranch fundraiser nights were held in June 2025 and January 2026.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "June 2025 and January 2026.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "chipotle-2025",
+      "when": "2025",
+      "title": "Chipotle",
+      "text": "A Chipotle night was held in 2025. The next one is January 8, 2027.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Held in 2025.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "cfa",
+      "when": "Wednesday, November 5, 2025",
+      "title": "Chick-fil-A",
+      "text": "Community night at Chick-fil-A on November 5, 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "November 5, 2025.",
+      "cal": "2025-11-05",
+      "calLabel": "Chick-fil-A",
+      "past": true
+    },
+    {
+      "id": "popcorn",
+      "when": "Fall 2025",
+      "title": "Popcorn",
+      "text": "The popcorn sale was in fall 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Fall 2025.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "texas",
+      "when": "October 2025",
+      "title": "Texas Roadhouse",
+      "text": "Rolls and peanuts were sold in October 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "October 2025.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "freddys",
+      "when": "2025",
+      "title": "Freddy's",
+      "text": "A Freddy's fundraiser was held in 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "2025.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "socks",
+      "when": "Fall 2025",
+      "title": "Super Socks",
+      "text": "The Super Socks sale was in fall 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "Fall 2025.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
+    },
+    {
+      "id": "ymca",
+      "when": "Thursday, October 2, 2025",
+      "title": "YMCA raffle",
+      "text": "The YMCA raffle was October 2, 2025.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "October 2, 2025.",
+      "cal": "2025-10-02",
+      "calLabel": "YMCA raffle",
+      "past": true
+    },
+    {
+      "id": "baskin",
+      "when": "2026",
+      "title": "Baskin-Robbins",
+      "text": "A Baskin-Robbins fundraiser was held in 2026.",
+      "link": "",
+      "linkLabel": "",
+      "onHome": false,
+      "homeText": "2026.",
+      "cal": "",
+      "calLabel": "",
+      "past": true
     }
   ],
   "dates": [
@@ -335,11 +491,11 @@
     },
     {
       "date": "2026-12-08",
-      "label": "7th grade 5:30–6:30"
+      "label": "7th grade 5:30\u20136:30"
     },
     {
       "date": "2026-12-08",
-      "label": "8th grade 7–8pm"
+      "label": "8th grade 7\u20138pm"
     },
     {
       "date": "2026-12-10",
