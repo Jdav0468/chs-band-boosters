@@ -621,6 +621,13 @@
       "text": "Membership, dues, shirts, and other band payments are on the Central Band Store.",
       "link": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
       "linkLabel": "Open the band store"
+    },
+    {
+      "id": "trip",
+      "title": "Trip money",
+      "text": "How a trip bill works, and what is the same for every student who helps. The bylaws do not change.",
+      "link": "trip.html",
+      "linkLabel": "Read how trip money works"
     }
   ],
   "people": [
