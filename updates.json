@@ -575,9 +575,9 @@
     {
       "id": "membership",
       "title": "Booster membership",
-      "text": "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. Pay it on the Central Band Store.",
-      "link": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
-      "linkLabel": "Pay membership"
+      "text": "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. It is paid on the band store. The store is closed right now, so membership cannot be paid until the store opens.",
+      "link": "",
+      "linkLabel": ""
     },
     {
       "id": "help",
@@ -608,11 +608,11 @@
       "linkLabel": "Add the calendar"
     },
     {
-      "id": "payments",
-      "title": "Payments",
-      "text": "Membership, dues, shirts, and other band payments are on the Central Band Store.",
-      "link": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
-      "linkLabel": "Open the band store"
+      "id": "store",
+      "title": "Band store",
+      "text": "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. The link will be posted here and in the parent Facebook group.",
+      "link": "",
+      "linkLabel": ""
     }
   ],
   "people": [
