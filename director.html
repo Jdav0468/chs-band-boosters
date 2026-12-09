@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Add a date · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <link rel="icon" href="images/central.png">
 </head>
 <body class="easy">
@@ -25,7 +25,7 @@
   <main id="main" class="wrap page">
     <section class="key-box" id="gate">
       <h1>Directors</h1>
-      <p>This is for the band directors. Use the director password from the Logins sheet. You can add a date or take one off.</p>
+      <p>This is for the band directors. Use the director password from the Logins sheet. You can change a date, a time, or a name, and you can add or remove a date.</p>
       <label>Password
         <input id="gate-pw" type="password" autocomplete="current-password">
       </label>
@@ -34,19 +34,18 @@
     </section>
 
     <section id="ready" hidden>
-      <h1>Add a date</h1>
-      <p class="lede">Type the day and a short name. It shows on the blue square. Then click Add this date.</p>
+      <h1>The calendar</h1>
+      <p class="lede">Coming dates are first. Change the day, the time, or the name, then click Save this date. Put the time in the name, like Meeting 5:30 PM.</p>
       <section class="key-box">
+        <h2>Add a date</h2>
         <label>Date
           <input id="event-date" type="date">
         </label>
-        <label>What parents should see
-          <input id="event-name" type="text" placeholder="Jazz Lab 6:30" autocomplete="off">
+        <label>Name and time
+          <input id="event-name" type="text" placeholder="Jazz Lab 6:30 AM" autocomplete="off">
         </label>
         <button class="gold-btn" id="add-date" type="button">Add this date</button>
       </section>
-      <h2>Dates on the calendar</h2>
-      <p class="note">Click Remove to take one off. Older dates stay until you remove them.</p>
       <div id="date-list"></div>
       <p id="status" class="status"></p>
       <section class="key-box" id="key-setup" hidden>
@@ -72,6 +71,6 @@
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="director.js?v=1"></script>
+  <script src="director.js?v=2"></script>
 </body>
 </html>
