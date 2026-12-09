@@ -2,11 +2,16 @@
   var REPO = "Jdav0468/chs-band-boosters";
   var KEY = "chsband-site-key";
   var PASS = "ae0335e3ec0514512909c34d2861bba3cd9456e107b04d4756a3cd7106a1418e";
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var data = { dates: [] };
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
-      return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[c];
+      if (c === "&") return "&" + "amp;";
+      if (c === "<") return "&" + "lt;";
+      if (c === ">") return "&" + "gt;";
+      if (c === '"') return "&" + "quot;";
+      return "&" + "#39;";
     });
   }
   function say(text, bad) {
@@ -14,21 +19,120 @@
     el.textContent = text || "";
     el.className = bad ? "status bad" : "status";
   }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
   function pretty(date) {
     var parts = String(date || "").split("-");
     if (parts.length !== 3) return date;
-    var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    return names[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
+    return MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
   }
-  function draw() {
-    var list = (data.dates || []).slice().sort(function (a, b) {
+  function weekday(date) {
+    var parts = String(date || "").split("-");
+    if (parts.length !== 3) return "";
+    var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    return names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
+  }
+  function rows() {
+    var map = {};
+    var list = [];
+    function slot(date, label) {
+      var key = date + "\n" + label;
+      if (!map[key]) {
+        map[key] = { date: date, label: label, detail: "", news: [], funds: [] };
+        list.push(map[key]);
+      }
+      return map[key];
+    }
+    (data.dates || []).forEach(function (item) {
+      if (item.date && item.label) slot(item.date, item.label);
+    });
+    (data.news || []).forEach(function (item) {
+      if (!item.cal) return;
+      var row = slot(item.cal, item.calLabel || item.title || "Event");
+      row.news.push(item.id);
+      if (!row.detail && item.homeText) row.detail = item.homeText;
+    });
+    (data.fundraisers || []).forEach(function (item) {
+      if (!item.cal) return;
+      var row = slot(item.cal, item.calLabel || item.title || "Event");
+      row.funds.push(item.id);
+      if (!row.detail && item.homeText) row.detail = item.homeText;
+    });
+    list.sort(function (a, b) {
       if (a.date === b.date) return String(a.label).localeCompare(String(b.label));
       return a.date < b.date ? -1 : 1;
     });
-    document.getElementById("date-list").innerHTML = list.map(function (item, index) {
-      return '<article class="card"><p class="kicker">' + esc(pretty(item.date)) + "</p><h3>" + esc(item.label) +
-        '</h3><p class="mini"><button type="button" class="text-btn" data-remove="' + index + '">Remove</button></p></article>';
-    }).join("");
+    return list;
+  }
+  function card(item) {
+    var more = item.detail || item.news.length || item.funds.length
+      ? '<label>Time and place for parents<input class="f-detail" type="text" value="' + esc(item.detail) + '"></label>'
+      : "";
+    return '<article class="key-box" data-date="' + esc(item.date) + '" data-label="' + esc(item.label) + '">' +
+      '<label>Date<input class="f-date" type="date" value="' + esc(item.date) + '"></label>' +
+      '<label>Name and time<input class="f-label" type="text" value="' + esc(item.label) + '"></label>' +
+      more +
+      '<div class="date-actions"><button type="button" class="gold-btn" data-save>Save this date</button>' +
+      '<button type="button" class="text-btn" data-remove>Remove</button></div></article>';
+  }
+  function draw() {
+    var list = rows();
+    var today = todayKey();
+    var soon = list.filter(function (item) { return item.date >= today; });
+    var past = list.filter(function (item) { return item.date < today; });
+    var html = "<h2>Coming dates</h2>" + (soon.length ? soon.map(card).join("") : "<p>No coming dates yet. Add one above.</p>");
+    if (past.length) html += '<h2 class="section">Already happened</h2>' + past.map(card).join("");
+    document.getElementById("date-list").innerHTML = html;
+  }
+  function itemById(list, id) {
+    return (list || []).filter(function (item) { return item.id === id; })[0];
+  }
+  function moveDate(oldDate, oldLabel, newDate, newLabel) {
+    (data.dates || []).forEach(function (item) {
+      if (item.date === oldDate && item.label === oldLabel) {
+        item.date = newDate;
+        item.label = newLabel;
+      }
+    });
+  }
+  function touchStory(item, oldDate, newDate, newLabel, detail) {
+    item.cal = newDate;
+    item.calLabel = newLabel;
+    if (detail) item.homeText = detail;
+    var oldPretty = pretty(oldDate);
+    var newPretty = pretty(newDate);
+    if (item.when && oldPretty && item.when.indexOf(oldPretty) !== -1 && oldDate !== newDate) {
+      item.when = item.when.split(oldPretty).join(newPretty);
+    } else if (oldDate !== newDate && /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),/.test(item.when || "")) {
+      item.when = weekday(newDate) + ", " + newPretty;
+    }
+  }
+  function apply(oldDate, oldLabel, newDate, newLabel, detail, remove) {
+    var row = rows().filter(function (item) { return item.date === oldDate && item.label === oldLabel; })[0];
+    if (!row) return;
+    if (remove) {
+      data.dates = (data.dates || []).filter(function (item) { return !(item.date === oldDate && item.label === oldLabel); });
+      row.news.forEach(function (id) {
+        var item = itemById(data.news, id);
+        if (item) { item.cal = ""; item.calLabel = ""; }
+      });
+      row.funds.forEach(function (id) {
+        var item = itemById(data.fundraisers, id);
+        if (item) { item.cal = ""; item.calLabel = ""; }
+      });
+      return;
+    }
+    moveDate(oldDate, oldLabel, newDate, newLabel);
+    row.news.forEach(function (id) {
+      var item = itemById(data.news, id);
+      if (item) touchStory(item, oldDate, newDate, newLabel, detail);
+    });
+    row.funds.forEach(function (id) {
+      var item = itemById(data.fundraisers, id);
+      if (item) touchStory(item, oldDate, newDate, newLabel, detail);
+    });
   }
   function unlock() {
     document.getElementById("gate").hidden = true;
@@ -76,9 +180,7 @@
       lines.push("SUMMARY:CHS Band: " + String(label).replace(/[,;\\]/g, " "));
       lines.push("END:VEVENT");
     }
-    (data.dates || []).forEach(function (item) { add(item.date, item.label); });
-    (data.news || []).forEach(function (item) { if (item.cal) add(item.cal, item.calLabel || item.title); });
-    (data.fundraisers || []).forEach(function (item) { if (item.cal) add(item.cal, item.calLabel || item.title); });
+    rows().forEach(function (item) { add(item.date, item.label); });
     lines.push("END:VCALENDAR");
     return lines.join("\r\n") + "\r\n";
   }
@@ -90,7 +192,7 @@
     if (!current.ok) {
       localStorage.removeItem(KEY);
       document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps, then click Add this date again.", true);
+      say("Those letters did not work. Do the steps, then click Save this date again.", true);
       return false;
     }
     var sha = (await current.json()).sha;
@@ -113,40 +215,48 @@
     }
     if (!localStorage.getItem(KEY)) {
       document.getElementById("key-setup").hidden = false;
-      say("One time on this computer: follow the steps, paste the letters, then click Add this date again.", true);
+      say("One time on this computer: follow the steps, paste the letters, then click Save this date again.", true);
       document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
       return false;
     }
     say("Saving. Please wait.");
     var body = JSON.stringify(data, null, 2) + "\n";
-    if (!await putFile("updates.json", body, "Add a band date")) return false;
+    if (!await putFile("updates.json", body, "Update the band calendar")) return false;
     if (!await putFile("band-calendar.ics", ics(), "Update the band calendar file")) return false;
     document.getElementById("key-setup").hidden = true;
     say("Saved. The website will show it in about a minute.");
+    draw();
     return true;
   }
   document.getElementById("add-date").addEventListener("click", function () {
     var date = document.getElementById("event-date").value;
     var name = document.getElementById("event-name").value.trim();
     if (!date) { say("Pick the date.", true); return; }
-    if (!name) { say("Type what parents should see.", true); return; }
+    if (!name) { say("Type the name and time.", true); return; }
     var same = (data.dates || []).some(function (item) { return item.date === date && item.label === name; });
     if (!same) data.dates.push({ date: date, label: name });
     draw();
     save();
   });
   document.getElementById("date-list").addEventListener("click", function (event) {
-    var button = event.target.closest("[data-remove]");
-    if (!button) return;
-    var index = Number(button.getAttribute("data-remove"));
-    var list = (data.dates || []).slice().sort(function (a, b) {
-      if (a.date === b.date) return String(a.label).localeCompare(String(b.label));
-      return a.date < b.date ? -1 : 1;
-    });
-    var item = list[index];
-    if (!item) return;
-    data.dates = data.dates.filter(function (row) { return !(row.date === item.date && row.label === item.label); });
-    draw();
+    var card = event.target.closest("article");
+    if (!card) return;
+    var oldDate = card.getAttribute("data-date");
+    var oldLabel = card.getAttribute("data-label");
+    if (event.target.closest("[data-remove]")) {
+      apply(oldDate, oldLabel, "", "", "", true);
+      draw();
+      save();
+      return;
+    }
+    if (!event.target.closest("[data-save]")) return;
+    var date = card.querySelector(".f-date").value;
+    var name = card.querySelector(".f-label").value.trim();
+    var detailEl = card.querySelector(".f-detail");
+    var detail = detailEl ? detailEl.value.trim() : "";
+    if (!date) { say("Pick the date.", true); return; }
+    if (!name) { say("Type the name and time.", true); return; }
+    apply(oldDate, oldLabel, date, name, detail, false);
     save();
   });
   document.getElementById("gate-go").addEventListener("click", function () {
