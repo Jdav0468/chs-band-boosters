@@ -159,14 +159,13 @@
       dateFields(item) +
       '<label>Name<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
       '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
-      (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"' + (item.onHome ? " checked" : "") + "> Show this on the home page</label>") +
       (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
       '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
       moves() + "</article>";
   }
   function blankCard(kind) {
     var day = kind === "note" || kind === "panel" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
-    var home = kind === "note" || kind === "panel" ? "" : '<label class="check"><input class="f-home" type="checkbox"> Show this on the home page</label>';
+    var home = "";
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
       '<p class="preview-note">Add something new</p>' + day +
       '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
@@ -404,13 +403,12 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself.</p><div class="grid cards">' +
-        homeItems().map(function (row) { return liveCard(row.item, row.kind); }).join("") + "</div>";
+      body = '<p class="preview-note">Coming up on the home page is the next dates on the calendar. Click Calendar, change a day, then click Save the website.</p>';
     } else if (view === "news") {
-      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Coming up list follows the calendar.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Coming up list follows the calendar.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
