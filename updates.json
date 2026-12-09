@@ -73,7 +73,7 @@
       "onHome": true,
       "homeText": "6:00 to 7:30 PM in the CHS Auditorium. Jazz Ensemble and Lab Band.",
       "cal": "2026-12-17",
-      "calLabel": "Winter Jazz Concert-CHS Auditorium"
+      "calLabel": "Winter Jazz Concert"
     }
   ],
   "fundraisers": [
@@ -514,7 +514,7 @@
     },
     {
       "date": "2026-12-17",
-      "label": "Winter Jazz Concert-CHS Auditorium"
+      "label": "Winter Jazz Concert"
     },
     {
       "date": "2027-01-11",
@@ -587,6 +587,10 @@
     {
       "date": "2026-12-15",
       "label": "7:00 PM-CHS Auditorium"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "6:00 PM-CHS Auditorium"
     }
   ],
   "panels": [
