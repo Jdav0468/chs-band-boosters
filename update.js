@@ -294,13 +294,65 @@
       '<label>Add something on this day<input id="day-new" placeholder="Jazz Lab 6:30 AM"></label>' +
       '<p class="preview-note">Change the words or the date above, then click Save the website.</p></section>';
   }
+  function endParts() {
+    var match = String(data.calendarEnd || "2027-05").match(/^(\d{4})-(\d{2})$/);
+    if (!match) return [2027, 5];
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    if (year < 2026 || month < 1 || month > 12) return [2027, 5];
+    return [year, month];
+  }
+  function pushEnd(count) {
+    var end = endParts();
+    var year = end[0];
+    var month = end[1] + count;
+    while (month > 12) { month -= 12; year += 1; }
+    data.calendarEnd = year + "-" + String(month).padStart(2, "0");
+  }
+  function pushSchoolYear() {
+    var end = endParts();
+    var year = end[1] < 5 ? end[0] : end[0] + 1;
+    data.calendarEnd = year + "-05";
+  }
+  function laterBox() {
+    var end = endParts();
+    return '<section class="key-box" id="later-months"><h2>Later months</h2><p>The calendar goes through ' +
+      MONTHS[end[1] - 1] + " " + end[0] + ".</p>" +
+      '<p class="mini"><button type="button" class="gold-btn" id="add-month">Add the next month</button> <button type="button" class="text-btn" id="add-year">Add the next school year</button></p>' +
+      '<p class="preview-note">Then click Save the website. The new months show on the dates page.</p></section>';
+  }
   function monthList() {
-    var pairs = [];
-    var start = new Date(2026, 6, 1);
-    var end = new Date(2027, 4, 1);
-    for (var cursor = new Date(start); cursor <= end; cursor.setMonth(cursor.getMonth() + 1)) {
-      pairs.push([cursor.getFullYear(), cursor.getMonth() + 1]);
+    var end = endParts();
+    function consider(date) {
+      if (!/^\d{4}-\d{2}/.test(date || "")) return;
+      var year = Number(date.slice(0, 4));
+      var month = Number(date.slice(5, 7));
+      if (year > end[0] || (year === end[0] && month > end[1])) end = [year, month];
     }
+    (data.dates || []).forEach(function (item) { consider(item.date); });
+    (data.news || []).forEach(function (item) { consider(item.cal); });
+    (data.fundraisers || []).forEach(function (item) { consider(item.cal); });
+    var pairs = [];
+    var year = 2026;
+    var month = 7;
+    var guard = 0;
+    while ((year < end[0] || (year === end[0] && month <= end[1])) && guard < 120) {
+      pairs.push([year, month]);
+      month += 1;
+      if (month > 12) { month = 1; year += 1; }
+      guard += 1;
+    }
+    function keep(date) {
+      if (!/^\d{4}-\d{2}/.test(date || "")) return;
+      var y = Number(date.slice(0, 4));
+      var m = Number(date.slice(5, 7));
+      if (y < 2026) return;
+      if (!pairs.some(function (pair) { return pair[0] === y && pair[1] === m; })) pairs.push([y, m]);
+    }
+    (data.dates || []).forEach(function (item) { keep(item.date); });
+    (data.news || []).forEach(function (item) { keep(item.cal); });
+    (data.fundraisers || []).forEach(function (item) { keep(item.cal); });
+    pairs.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     var now = new Date();
     var year = now.getFullYear();
     var month = now.getMonth() + 1;
@@ -372,7 +424,7 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = dayBox() +
+      body = dayBox() + laterBox() +
         monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;
@@ -503,6 +555,16 @@
       harvest();
       view = pick.getAttribute("data-view");
       draw();
+      return;
+    }
+    if (event.target.id === "add-month" || event.target.id === "add-year") {
+      readDayEditor();
+      if (event.target.id === "add-month") pushEnd(1);
+      else pushSchoolYear();
+      draw();
+      say("Added. Click Save the website.");
+      var later = document.getElementById("later-months");
+      if (later) later.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     var dayBtn = event.target.closest("button.day");
