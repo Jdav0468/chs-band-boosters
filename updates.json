@@ -6,14 +6,14 @@
     {
       "id": "meeting-jan",
       "when": "Monday, January 11, 2027",
-      "title": "Booster meeting",
+      "title": "Booster Meeting",
       "text": "Monday, January 11, 2027, at 5:30 PM in the band room.",
       "link": "",
       "linkLabel": "",
       "onHome": true,
       "homeText": "Monday, January 11, 2027, at 5:30 PM in the band room.",
       "cal": "2027-01-11",
-      "calLabel": "Booster meeting"
+      "calLabel": "Booster Meeting"
     },
     {
       "id": "meeting",
@@ -518,7 +518,7 @@
     },
     {
       "date": "2027-01-11",
-      "label": "Booster meeting"
+      "label": "Booster Meeting"
     },
     {
       "date": "2027-01-27",
@@ -607,6 +607,10 @@
     {
       "date": "2027-01-30",
       "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-11",
+      "label": "5:30 PM"
     }
   ],
   "panels": [
