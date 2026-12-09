@@ -94,6 +94,35 @@
       pic + paragraphs(item.text) + linkHtml(item) + "</article>";
   }
 
+  function timePhrase(text) {
+    var bits = [];
+    var re = /(\d{1,2}:\d{2})\s*(?:(?:to|–|-)\s*(\d{1,2}(?::\d{2})?)\s*)?(AM|PM|am|pm)?/g;
+    var match;
+    var source = String(text || "");
+    while ((match = re.exec(source))) {
+      var ap = match[3] ? " " + match[3].toUpperCase() : "";
+      var bit = match[2] ? match[1] + "–" + match[2] + ap : match[1] + ap;
+      if (bits.indexOf(bit) === -1) bits.push(bit);
+      if (bits.length === 2) break;
+    }
+    return bits.join(", ");
+  }
+  function labelHasTime(label) {
+    return /\d{1,2}:\d{2}/.test(label) || /\d\s*(am|pm)/i.test(label) || /\d[–-]\d/.test(label);
+  }
+  function withTime(label, item) {
+    if (!label || labelHasTime(label)) return label;
+    var time = timePhrase(item.homeText) || timePhrase(item.text);
+    return time ? label + " " + time : label;
+  }
+  function fold(prev, label) {
+    if (!prev) return label;
+    var oldText = prev.toLowerCase();
+    var newText = label.toLowerCase();
+    if (oldText.indexOf(newText) !== -1) return prev;
+    if (newText.indexOf(oldText) !== -1) return label;
+    return label + " · " + prev;
+  }
   function marks(data) {
     var out = {};
     (data.dates || []).forEach(function (item) {
@@ -104,14 +133,14 @@
     });
     function add(item, page) {
       if (!item.cal) return;
-      var label = item.calLabel || item.title;
+      var label = withTime(item.calLabel || item.title, item);
       var prev = out[item.cal];
       if (!prev) {
         out[item.cal] = { href: page + ".html#" + item.id, label: label };
         return;
       }
       prev.href = page + ".html#" + item.id;
-      if (prev.label.indexOf(label) === -1) prev.label = label + " · " + prev.label;
+      prev.label = fold(prev.label, label);
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
