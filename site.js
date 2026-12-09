@@ -276,7 +276,7 @@
       Object.keys(marked).forEach(function (key) {
         var y = Number(key.slice(0, 4));
         var m = Number(key.slice(5, 7));
-        if (!y || !m) return;
+        if (!y || !m || y < 2026) return;
         var found = months.some(function (pair) { return pair[0] === y && pair[1] === m; });
         if (!found) months.push([y, m]);
       });
