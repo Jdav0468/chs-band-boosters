@@ -302,6 +302,27 @@
       }).join("");
     }
 
+    var shows = news.filter(function (item) {
+      return current(item) && /concert|jazz|district/i.test((item.title || "") + " " + (item.id || ""));
+    }).sort(function (a, b) { return String(a.cal).localeCompare(String(b.cal)); });
+    var nextConcert = document.getElementById("next-concert");
+    if (nextConcert) {
+      if (shows.length) {
+        var first = shows[0];
+        var extra = first.homeText ? ". " + esc(first.homeText) : "";
+        nextConcert.innerHTML = '<a href="news.html#' + esc(first.id) + '">' + esc(first.title) + "</a>, " + esc(first.when) + extra;
+      } else {
+        nextConcert.innerHTML = 'The next one is on the <a href="calendar.html">dates page</a>.';
+      }
+    }
+    var concertBox = document.getElementById("concert-list");
+    if (concertBox) {
+      concertBox.innerHTML = shows.length ? shows.map(function (item) {
+        var detail = item.homeText && item.homeText !== item.title ? ". " + esc(item.homeText) : "";
+        return '<p><a href="news.html#' + esc(item.id) + '"><strong>' + esc(item.title) + "</strong></a>. " + esc(item.when) + detail + "</p>";
+      }).join("") : '<p>The next concerts are on the <a href="calendar.html">dates page</a>.</p>';
+    }
+
     if (data.helpUrl) {
       document.querySelectorAll("a.help-link").forEach(function (a) {
         var href = safeLink(data.helpUrl);
