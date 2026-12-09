@@ -225,34 +225,34 @@
 
     var homeCards = document.getElementById("home-cards");
     if (homeCards) {
-      var order = data.homeOrder || [];
-      function rank(id) {
-        var i = order.indexOf(id);
-        return i < 0 ? 999 : i;
+      var today = todayKey();
+      var upcoming = Object.keys(marked).filter(function (key) {
+        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= today;
+      }).sort();
+      function weekdayDate(iso) {
+        var parts = iso.split("-");
+        var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var day = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
+        return day + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
       }
-      var homeItems = [];
-      news.filter(function (item) { return item.onHome && current(item); }).forEach(function (item) {
-        homeItems.push({ item: item, page: "news.html#" });
-      });
-      funds.filter(function (item) { return item.onHome && current(item); }).forEach(function (item) {
-        homeItems.push({ item: item, page: "fundraising.html#" });
-      });
-      homeItems.sort(function (a, b) { return rank(a.item.id) - rank(b.item.id); });
-      var nextMeeting = news.filter(function (item) {
-        return current(item) && (item.id + " " + item.title).toLowerCase().indexOf("meeting") !== -1;
-      }).sort(bySoonest)[0];
-      if (nextMeeting) {
-        homeItems = homeItems.filter(function (row) { return row.item.id !== nextMeeting.id; });
-        homeItems.unshift({ item: nextMeeting, page: "news.html#" });
+      function storyFor(href) {
+        if (!href || href.indexOf("#") < 0) return null;
+        var id = href.split("#")[1];
+        var pool = href.indexOf("fundraising") === 0 ? funds : news;
+        return pool.filter(function (item) { return item.id === id; })[0] || null;
       }
       var meetingLine = document.getElementById("meeting-line");
-      if (meetingLine && nextMeeting) meetingLine.hidden = true;
-      homeItems = homeItems.slice(0, 3);
-      homeCards.innerHTML = homeItems.map(function (row) {
-        var item = row.item;
-        return '<article class="card"><p class="kicker">' + esc(item.when) + '</p><h3><a href="' + row.page +
-          esc(item.id) + '">' + esc(item.title) + "</a></h3><p>" + esc(item.homeText || item.text) + "</p></article>";
+      if (meetingLine) meetingLine.hidden = upcoming.length > 0;
+      homeCards.innerHTML = upcoming.slice(0, 3).map(function (key) {
+        var mark = marked[key];
+        var story = storyFor(mark.href);
+        var title = mark.href
+          ? '<a href="' + esc(mark.href) + '">' + esc(mark.label) + "</a>"
+          : esc(mark.label);
+        var detail = story && story.homeText && story.homeText !== mark.label ? "<p>" + esc(story.homeText) + "</p>" : "";
+        return '<article class="card"><p class="kicker">' + esc(weekdayDate(key)) + "</p><h3>" + title + "</h3>" + detail + "</article>";
       }).join("");
+      if (!homeCards.innerHTML) homeCards.innerHTML = "<p>Nothing coming up on the calendar.</p>";
     }
 
     var homeNews = document.getElementById("home-news");
