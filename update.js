@@ -89,6 +89,7 @@
           homeText: (text || title).split("\n")[0],
           cal: picked,
           calLabel: picked ? (title || "") : "",
+          remind: !!(card.querySelector(".f-remind") && card.querySelector(".f-remind").checked),
           name: title || "New person",
           role: text
         };
@@ -133,6 +134,8 @@
       item.homeText = (text || title).split("\n")[0];
       if (dateEl) item.cal = picked;
       if (item.cal) item.calLabel = item.calLabel || title;
+      var remindEl = card.querySelector(".f-remind");
+      if (remindEl) item.remind = remindEl.checked;
     });
     document.querySelectorAll(".day.mark[data-id] span").forEach(function (span) {
       var id = span.parentNode.getAttribute("data-id");
@@ -178,6 +181,7 @@
       '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
       (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
       '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+      (kind === "news" || kind === "fund" ? '<label class="check"><input class="f-remind" type="checkbox"' + (item.remind ? " checked" : "") + "> Let parents sign up for an email reminder</label>" : "") +
       moves() + "</article>";
   }
   function blankCard(kind) {
@@ -188,6 +192,7 @@
       '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
       '<label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label>' +
       home +
+      (kind === "news" || kind === "fund" ? '<label class="check"><input class="f-remind" type="checkbox"> Let parents sign up for an email reminder</label>' : "") +
       '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
   function loose(a, b) {
