@@ -420,13 +420,13 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">Coming up shows the calendar dates for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
+      body = '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Coming up list follows the calendar.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Coming up list follows the calendar.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
