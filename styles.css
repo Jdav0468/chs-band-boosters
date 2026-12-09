@@ -297,7 +297,7 @@ button.day.picked { box-shadow: inset 0 0 0 3px #e0b84a; }
   color: var(--muted);
   font-size: 14px;
 }
-.people a { display: block; margin-top: 4px; color: var(--navy); font-weight: 700; word-break: break-all; }
+.people a, a.mail { display: block; margin-top: 4px; color: var(--navy); font-weight: 700; word-break: break-all; }
 footer {
   margin-top: 28px;
   background: var(--navy);
