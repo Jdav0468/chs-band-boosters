@@ -153,9 +153,9 @@ h2 {
 }
 .band-banner img {
   width: 100%;
-  height: 220px;
+  height: 240px;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 55%;
 }
 .home-links { margin: 0 0 16px; }
 .home-links a { color: var(--navy); font-weight: 700; }
