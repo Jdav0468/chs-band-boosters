@@ -242,8 +242,11 @@
     var homeCards = document.getElementById("home-cards");
     if (homeCards) {
       var today = todayKey();
+      var parts = today.split("-");
+      var endDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 14);
+      var end = endDate.getFullYear() + "-" + String(endDate.getMonth() + 1).padStart(2, "0") + "-" + String(endDate.getDate()).padStart(2, "0");
       var upcoming = Object.keys(marked).filter(function (key) {
-        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= today;
+        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= today && key <= end;
       }).sort();
       function weekdayDate(iso) {
         var parts = iso.split("-");
@@ -259,7 +262,7 @@
       }
       var meetingLine = document.getElementById("meeting-line");
       if (meetingLine) meetingLine.hidden = upcoming.length > 0;
-      homeCards.innerHTML = upcoming.slice(0, 3).map(function (key) {
+      homeCards.innerHTML = upcoming.map(function (key) {
         var mark = marked[key];
         var story = storyFor(mark.href);
         var title = mark.href
@@ -268,7 +271,7 @@
         var detail = story && story.homeText && story.homeText !== mark.label ? "<p>" + esc(story.homeText) + "</p>" : "";
         return '<article class="card"><p class="kicker">' + esc(weekdayDate(key)) + "</p><h3>" + title + "</h3>" + detail + "</article>";
       }).join("");
-      if (!homeCards.innerHTML) homeCards.innerHTML = "<p>Nothing coming up on the calendar.</p>";
+      if (!homeCards.innerHTML) homeCards.innerHTML = "<p>Nothing on the calendar in the next two weeks.</p>";
     }
 
     var homeNews = document.getElementById("home-news");
