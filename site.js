@@ -81,6 +81,27 @@
     return { soon: soon, past: past };
   }
 
+  function remindMail(item) {
+    if (!item || !item.remind || !item.cal || !/^\d{4}-\d{2}-\d{2}$/.test(item.cal) || !current(item)) return "";
+    var p = item.cal.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) - 1);
+    var key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (key <= todayKey()) return "";
+    var months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    var address = d.getDate() + months[d.getMonth()] + d.getFullYear() + "@followupthen.com";
+    var blurb = item.homeText || String(item.text || "").split("\n")[0];
+    var page = (window.__chsFunds || []).some(function (row) { return row.id === item.id; }) ? "fundraising.html" : "news.html";
+    var body = "CHS Band Boosters reminder.\n\n" + item.title + "\n" + item.when + "\n" + blurb + "\n\nhttps://centralbandboosters.org/" + (page || "news.html") + "#" + item.id;
+    return "mailto:" + address + "?subject=" + encodeURIComponent("Reminder: " + item.title) + "&body=" + encodeURIComponent(body);
+  }
+
+  function remindBox(item) {
+    var href = remindMail(item);
+    if (!href) return "";
+    return '<p class="remind"><a class="share-fund" href="' + esc(href) + '">Sign up for an email reminder</a></p>' +
+      '<p class="mini">Opens an email. Tap Send. The reminder comes the day before. The first time, open the message that asks you to confirm.</p>';
+  }
+
   function card(item, href, share) {
     var title = href
       ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
@@ -96,7 +117,7 @@
       : "";
     return '<article class="card" id="' + esc(item.id) + '">' +
       '<p class="kicker">' + esc(item.when) + "</p>" + title +
-      pic + paragraphs(item.text) + linkHtml(item) + shareBtn + "</article>";
+      pic + paragraphs(item.text) + linkHtml(item) + shareBtn + remindBox(item) + "</article>";
   }
 
   function timePhrase(text) {
@@ -177,6 +198,7 @@
   function paint(data) {
     var news = data.news || [];
     var funds = data.fundraisers || [];
+    window.__chsFunds = funds;
     var marked = marks(data);
     var storeUrl = safeLink(data.storeUrl);
     var storeOpen = !!data.storeOpen && !!storeUrl;
@@ -274,7 +296,7 @@
           ? '<a href="' + esc(mark.href) + '">' + esc(mark.label) + "</a>"
           : esc(mark.label);
         var detail = story && story.homeText && story.homeText !== mark.label ? "<p>" + esc(story.homeText) + "</p>" : "";
-        return '<article class="card"><p class="kicker">' + esc(weekdayDate(key)) + "</p><h3>" + title + "</h3>" + detail + "</article>";
+        return '<article class="card"><p class="kicker">' + esc(weekdayDate(key)) + "</p><h3>" + title + "</h3>" + detail + remindBox(story) + "</article>";
       }).join("");
       if (!homeCards.innerHTML) homeCards.innerHTML = "<p>Nothing on the calendar in the next two weeks.</p>";
     }
