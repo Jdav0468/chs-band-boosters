@@ -154,10 +154,11 @@
     }
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
       dateFields(item) +
-      "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" +
-      '<p class="body" contenteditable="true">' + esc(item.text) + "</p>" +
+      '<label>Name<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
+      '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
       (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"' + (item.onHome ? " checked" : "") + "> Show this on the home page</label>") +
-      '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+      (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
+      '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
       moves() + "</article>";
   }
   function blankCard(kind) {
@@ -371,6 +372,13 @@
     }
     if (event.target.id === "add-photo") {
       document.getElementById("photo-file").click();
+      return;
+    }
+    if (event.target.classList.contains("add-link")) {
+      var linkCard = event.target.closest("article");
+      var box = linkCard && linkCard.querySelector(".link-box");
+      if (box) box.hidden = false;
+      event.target.parentNode.hidden = true;
       return;
     }
     var card = event.target.closest("article");
