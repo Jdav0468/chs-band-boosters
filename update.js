@@ -46,13 +46,22 @@
     if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the job" || t === "Type the caption") return "";
     return t;
   }
+  function listFor(kind) {
+    if (kind === "fund") return "fundraisers";
+    if (kind === "note") return "notes";
+    if (kind === "homenote") return "homeNotes";
+    if (kind === "panel") return "panels";
+    if (kind === "person") return "people";
+    if (kind === "photo") return "photos";
+    return "news";
+  }
   function harvest() {
     readStoreSwitch();
     readDayEditor();
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
-      var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
+      var name = listFor(kind);
       if (!data[name]) data[name] = [];
       var dateEl = card.querySelector(".f-date");
       var picked = dateEl ? dateEl.value : "";
@@ -70,7 +79,7 @@
       if (id === "new") {
         if (!title && !text) return;
         var made = {
-          id: (kind === "person" ? "person-" : kind === "panel" ? "panel-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          id: (kind === "homenote" ? "home-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
@@ -144,6 +153,14 @@
         '<label>Caption<p class="body" contenteditable="true">' + esc(item.caption || "") + "</p></label>" +
         moves() + "</article>";
     }
+    if (kind === "homenote") {
+      return '<article class="card live" data-kind="homenote" data-id="' + esc(item.id) + '">' +
+        '<label>Headline<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
+        '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
+        (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
+        '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        moves() + "</article>";
+    }
     if (kind === "person") {
       return '<article class="card live" data-kind="person" data-id="' + esc(item.id) + '">' +
         "<h3 contenteditable=\"true\">" + esc(item.name) + "</h3>" +
@@ -164,10 +181,10 @@
       moves() + "</article>";
   }
   function blankCard(kind) {
-    var day = kind === "note" || kind === "panel" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
+    var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var home = "";
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
-      '<p class="preview-note">Add something new</p>' + day +
+      '<p class="preview-note">' + (kind === "homenote" ? "Add a note. This is not a date." : "Add something new") + "</p>" + day +
       '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
       '<label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label>' +
       home +
@@ -403,7 +420,8 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">Coming up on the home page is the next dates on the calendar. Click Calendar, change a day, then click Save the website.</p>';
+      body = '<p class="preview-note">Coming up is the next dates on the calendar. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
+        (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Coming up list follows the calendar.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
@@ -606,25 +624,14 @@
     var dir = event.target.classList.contains("up") ? -1 : event.target.classList.contains("down") ? 1 : 0;
     if (dir) {
       harvest();
-      if (view === "home") {
-        var ids = homeItems().map(function (row) { return row.item.id; });
-        var i = ids.indexOf(id);
-        var j = i + dir;
-        if (i < 0 || j < 0 || j >= ids.length) return;
-        var swap = ids[i];
-        ids[i] = ids[j];
-        ids[j] = swap;
-        data.homeOrder = ids;
-      } else {
-        var listName = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
-        var arr = data[listName] || [];
+      var listName = listFor(kind);
+      var arr = data[listName] || [];
         var i2 = arr.findIndex(function (row) { return row.id === id; });
         var j2 = i2 + dir;
         if (i2 < 0 || j2 < 0 || j2 >= arr.length) return;
         var swap2 = arr[i2];
         arr[i2] = arr[j2];
         arr[j2] = swap2;
-      }
       draw();
       say("Moved. Click Save.");
       return;
@@ -632,17 +639,7 @@
     if (!event.target.classList.contains("remove")) return;
     harvest();
     if (id === "new") return;
-    if (view === "home") {
-      ["news", "fundraisers"].forEach(function (listName) {
-        var index = (data[listName] || []).findIndex(function (row) { return row.id === id; });
-        if (index >= 0) data[listName][index].onHome = false;
-      });
-      data.homeOrder = (data.homeOrder || []).filter(function (itemId) { return itemId !== id; });
-      draw();
-      say("Taken off the home page. It is still on its own page. Click Save.");
-      return;
-    }
-    var listName2 = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
+    var listName2 = listFor(kind);
     data[listName2] = (data[listName2] || []).filter(function (item) { return item.id !== id; });
     draw();
     say("Taken off. Click Save.");
@@ -747,6 +744,7 @@
   fetch("updates.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
     data = json;
     if (!data.notes) data.notes = [];
+    if (!data.homeNotes) data.homeNotes = [];
     if (!data.storeUrl) data.storeUrl = "https://www.zeffy.com/en-US/ticketing/chs-band-store";
     showStoreSwitch();
     if (!document.getElementById("ready").hidden) draw();
