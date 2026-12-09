@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Add a date · CHS Band Boosters</title>
+  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="icon" href="images/central.png">
+</head>
+<body class="easy">
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="index.html"><img src="images/central.png" alt="Central High School"><span>CHS Band Boosters<small>Central High School</small><small>St. Joseph, Missouri</small></span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="parents.html">Parents</a>
+        <a href="calendar.html">Dates</a>
+        <a href="fundraising.html">Fundraising</a>
+        <a class="store" href="https://www.zeffy.com/en-US/ticketing/chs-band-store">Band store</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap page">
+    <section class="key-box" id="gate">
+      <h1>Directors</h1>
+      <p>This is for the band directors. Use the director password from the Logins sheet. You can add a date or take one off. This does not open the committee papers.</p>
+      <label>Password
+        <input id="gate-pw" type="password" autocomplete="current-password">
+      </label>
+      <button class="gold-btn" id="gate-go" type="button">Log in</button>
+      <p id="gate-status" class="status"></p>
+    </section>
+
+    <section id="ready" hidden>
+      <h1>Add a date</h1>
+      <p class="lede">Type the day and a short name. It shows on the blue square. Then click Add this date.</p>
+      <section class="key-box">
+        <label>Date
+          <input id="event-date" type="date">
+        </label>
+        <label>What parents should see
+          <input id="event-name" type="text" placeholder="Jazz Lab 6:30" autocomplete="off">
+        </label>
+        <button class="gold-btn" id="add-date" type="button">Add this date</button>
+      </section>
+      <h2>Dates on the calendar</h2>
+      <p class="note">Click Remove to take one off. Older dates stay until you remove them.</p>
+      <div id="date-list"></div>
+      <p id="status" class="status"></p>
+      <section class="key-box" id="key-setup" hidden>
+        <h2>One time on this computer</h2>
+        <p>The date is ready. This computer still needs to sign in once so it can save to the website.</p>
+        <ol class="steps">
+          <li>Click <b>Open the sign-in page</b>. Leave this page open.</li>
+          <li>If it asks you to sign in, click <b>Continue with Google</b>, then the boosters email.</li>
+          <li>Scroll to the bottom. Click the green <b>Generate token</b> button.</li>
+          <li>Copy the letters. Come back here, paste them in the box, and click <b>Add this date</b> again.</li>
+        </ol>
+        <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website">Open the sign-in page</a></p>
+        <label>Paste the letters here
+          <input id="token" type="password" autocomplete="off">
+        </label>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
+      <p class="bottom-tabs"><a class="committee-tab" href="committee.html">Committee</a><a class="director-tab" href="director.html">Directors</a></p>
+      <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
+    </div>
+  </footer>
+  <script src="director.js?v=1"></script>
+</body>
+</html>
