@@ -31,7 +31,7 @@ img { max-width: 100%; display: block; }
 .bar {
   background: var(--navy);
   color: #fff;
-  border-bottom: none;
+  border-bottom: 3px solid #fff;
 }
 .bar-inner {
   width: min(1080px, calc(100% - 32px));
@@ -41,31 +41,33 @@ img { max-width: 100%; display: block; }
   justify-content: space-between;
   gap: 6px 18px;
   align-items: center;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 750;
   letter-spacing: 0;
   white-space: nowrap;
 }
 .brand img {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-  background: transparent;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
 }
-.brand span { display: flex; flex-direction: column; line-height: 1.1; }
+.brand span { display: flex; flex-direction: column; line-height: 1.05; gap: 3px; }
 .brand small {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
-  font-weight: normal;
-  letter-spacing: 0.02em;
-  color: #d6e4ff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e8f0ff;
 }
 nav {
   display: flex;
