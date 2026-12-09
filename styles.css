@@ -54,12 +54,10 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 .brand img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 2px #fff;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: transparent;
 }
 .brand span { display: flex; flex-direction: column; line-height: 1.05; gap: 3px; }
 .brand small {
