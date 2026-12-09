@@ -15,7 +15,8 @@
       "onHome": true,
       "homeText": "5:30 PM in the band room.",
       "cal": "2027-01-11",
-      "calLabel": "Booster meeting"
+      "calLabel": "Booster meeting",
+      "remind": true
     },
     {
       "id": "meeting",
@@ -39,7 +40,8 @@
       "onHome": true,
       "homeText": "All day at Platte County High School. Call time 7:30 AM in the band room. Concert is free and starts at 5:30 PM.",
       "cal": "2026-12-12",
-      "calLabel": "All-District"
+      "calLabel": "All-District",
+      "remind": true
     },
     {
       "id": "winter",
@@ -51,7 +53,8 @@
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium.",
       "cal": "2026-12-15",
-      "calLabel": "Winter Concert"
+      "calLabel": "Winter Concert",
+      "remind": true
     },
     {
       "id": "jazz",
@@ -63,7 +66,8 @@
       "onHome": true,
       "homeText": "6:00 to 7:30 PM in the CHS Auditorium.",
       "cal": "2026-12-17",
-      "calLabel": "Jazz concert"
+      "calLabel": "Jazz concert",
+      "remind": true
     }
   ],
   "fundraisers": [
@@ -90,7 +94,8 @@
       "onHome": true,
       "homeText": "4:00 to 8:00 PM at 715 N Belt Highway. Use code RVCR6D7 for pickup, or show the flyer.",
       "cal": "2027-01-08",
-      "calLabel": "Chipotle"
+      "calLabel": "Chipotle",
+      "remind": true
     },
     {
       "id": "cookie",
