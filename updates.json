@@ -62,18 +62,6 @@
       "calLabel": ""
     },
     {
-      "id": "pictures",
-      "when": "Pictures",
-      "title": "Send a picture",
-      "text": "Email a picture to info@centralbandboosters.org and it can be added to the photos page.",
-      "link": "mailto:info@centralbandboosters.org",
-      "linkLabel": "info@centralbandboosters.org",
-      "onHome": false,
-      "homeText": "",
-      "cal": "",
-      "calLabel": ""
-    },
-    {
       "id": "jazz",
       "when": "Thursday, December 17, 2026",
       "title": "Winter Jazz Concert",
