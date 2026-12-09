@@ -77,14 +77,57 @@
       '<div class="date-actions"><button type="button" class="gold-btn" data-save>Save this date</button>' +
       '<button type="button" class="text-btn" data-remove>Remove</button></div></article>';
   }
+  var pickedDay = "";
+  function monthList() {
+    var pairs = [];
+    var start = new Date(2026, 6, 1);
+    var end = new Date(2027, 4, 1);
+    for (var cursor = new Date(start); cursor <= end; cursor.setMonth(cursor.getMonth() + 1)) {
+      pairs.push([cursor.getFullYear(), cursor.getMonth() + 1]);
+    }
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth() + 1;
+    var later = [];
+    var earlier = [];
+    pairs.forEach(function (pair) {
+      if (pair[0] > year || (pair[0] === year && pair[1] >= month)) later.push(pair);
+      else earlier.push(pair);
+    });
+    return later.concat(earlier);
+  }
+  function monthGrid(year, month) {
+    var first = new Date(year, month - 1, 1).getDay();
+    var count = new Date(year, month, 0).getDate();
+    var names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var cells = names.map(function (name) { return '<div class="dow">' + name + "</div>"; }).join("");
+    for (var blank = 0; blank < first; blank++) cells += '<div class="day empty"></div>';
+    for (var day = 1; day <= count; day++) {
+      var key = year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      var labels = rows().filter(function (item) { return item.date === key; }).map(function (item) { return item.label; });
+      var cls = "day can-edit" + (labels.length ? " mark" : "") + (key === pickedDay ? " picked" : "");
+      cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + day + "</b>" +
+        (labels.length ? "<span>" + esc(labels.join(" · ")) + "</span>" : "") + "</button>";
+    }
+    return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
+  }
+  function dayBox() {
+    if (!pickedDay) return '<p class="preview-note">Click a day. Then type what is happening, or change what is already there.</p>';
+    var items = rows().filter(function (item) { return item.date === pickedDay; });
+    var body = items.map(function (item) {
+      return '<div class="day-row" data-date="' + esc(item.date) + '" data-label="' + esc(item.label) + '">' +
+        '<label>Name and time<input class="day-name" value="' + esc(item.label) + '"></label>' +
+        '<p class="mini"><button type="button" class="gold-btn" data-save>Save this date</button> <button type="button" class="text-btn" data-remove>Take this off</button></p></div>';
+    }).join("");
+    return '<section class="key-box" id="day-edit"><h2>' + esc(weekday(pickedDay) + ", " + pretty(pickedDay)) + "</h2>" +
+      (body || "<p>Nothing is on this day yet.</p>") +
+      '<label>Add something on this day<input id="day-new" placeholder="Jazz Lab 6:30 AM"></label>' +
+      '<button type="button" class="gold-btn" id="day-add">Add it to this day</button></section>';
+  }
   function draw() {
-    var list = rows();
-    var today = todayKey();
-    var soon = list.filter(function (item) { return item.date >= today; });
-    var past = list.filter(function (item) { return item.date < today; });
-    var html = "<h2>Coming dates</h2>" + (soon.length ? soon.map(card).join("") : "<p>No coming dates yet. Add one above.</p>");
-    if (past.length) html += '<h2 class="section">Already happened</h2>' + past.map(card).join("");
-    document.getElementById("date-list").innerHTML = html;
+    document.getElementById("date-list").innerHTML = dayBox() + monthList().map(function (pair) {
+      return monthGrid(pair[0], pair[1]);
+    }).join("");
   }
   function itemById(list, id) {
     return (list || []).filter(function (item) { return item.id === id; })[0];
@@ -228,35 +271,39 @@
     draw();
     return true;
   }
-  document.getElementById("add-date").addEventListener("click", function () {
-    var date = document.getElementById("event-date").value;
-    var name = document.getElementById("event-name").value.trim();
-    if (!date) { say("Pick the date.", true); return; }
-    if (!name) { say("Type the name and time.", true); return; }
-    var same = (data.dates || []).some(function (item) { return item.date === date && item.label === name; });
-    if (!same) data.dates.push({ date: date, label: name });
-    draw();
-    save();
-  });
   document.getElementById("date-list").addEventListener("click", function (event) {
-    var card = event.target.closest("article");
+    var dayBtn = event.target.closest("button.day");
+    if (dayBtn && dayBtn.getAttribute("data-date")) {
+      pickedDay = dayBtn.getAttribute("data-date");
+      draw();
+      var open = document.getElementById("day-edit");
+      if (open) open.scrollIntoView({ behavior: "smooth", block: "start" });
+      var typed = document.getElementById("day-new");
+      if (typed) typed.focus();
+      return;
+    }
+    if (event.target.id === "day-add") {
+      var name = (document.getElementById("day-new").value || "").trim();
+      if (!pickedDay) return;
+      if (!name) { say("Type the name and time.", true); return; }
+      var same = (data.dates || []).some(function (item) { return item.date === pickedDay && item.label === name; });
+      if (!same) data.dates.push({ date: pickedDay, label: name });
+      save();
+      return;
+    }
+    var card = event.target.closest(".day-row");
     if (!card) return;
     var oldDate = card.getAttribute("data-date");
     var oldLabel = card.getAttribute("data-label");
     if (event.target.closest("[data-remove]")) {
       apply(oldDate, oldLabel, "", "", "", true);
-      draw();
       save();
       return;
     }
     if (!event.target.closest("[data-save]")) return;
-    var date = card.querySelector(".f-date").value;
-    var name = card.querySelector(".f-label").value.trim();
-    var detailEl = card.querySelector(".f-detail");
-    var detail = detailEl ? detailEl.value.trim() : "";
-    if (!date) { say("Pick the date.", true); return; }
-    if (!name) { say("Type the name and time.", true); return; }
-    apply(oldDate, oldLabel, date, name, detail, false);
+    var next = (card.querySelector(".day-name").value || "").trim();
+    if (!next) { say("Type the name and time.", true); return; }
+    apply(oldDate, oldLabel, oldDate, next, "", false);
     save();
   });
   document.getElementById("gate-go").addEventListener("click", function () {
