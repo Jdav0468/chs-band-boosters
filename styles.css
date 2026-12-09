@@ -400,6 +400,7 @@ footer p { margin: 0 0 6px; }
 .card.live .mini { display: flex; flex-wrap: wrap; gap: 14px; }
 .card.live .mini .text-btn { font-size: 16px; }
 .day.can-edit { cursor: pointer; }
+#home-notes .card { margin: 0 0 12px; }
 .preview-note { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; color: var(--muted); }
 [contenteditable="true"] {
   outline: none;
