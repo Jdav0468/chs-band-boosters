@@ -11,7 +11,7 @@
       "link": "",
       "linkLabel": "",
       "onHome": true,
-      "homeText": "5:30 PM in the band room.",
+      "homeText": "Monday, January 11, 2027, at 5:30 PM in the band room.",
       "cal": "2027-01-11",
       "calLabel": "Booster meeting"
     },
@@ -31,11 +31,11 @@
       "id": "district",
       "when": "Saturday, December 12, 2026",
       "title": "All-District concert bands",
-      "text": "All-day clinic and concert at Platte County High School. The concert is free.\n\nCall time is 7:30 AM in the CHS band room. Students named to the concert band or honor band rehearse during the day. Rehearsal clothes are casual. Bring concert blacks to change into for the concert. Bring money for dinner.\n\nPizza will be ordered for lunch. The lunch total will be figured out this week. Students can turn that money in to Ms. Wootten.\n\nPractice the music from auditions before Saturday. Know your part before the day starts.\n\nThe concert starts at 5:30 PM with the junior high band, then the high school concert band, then the high school honor band. There is no set time for the high school concerts. Plan to be there a little early. They are expected around 6:00 PM.",
+      "text": "All-day clinic and concert at Platte County High School. The concert is free. Call time is 7:30 AM in the CHS band room. Students named to the concert band or honor band rehearse during the day. Rehearsal clothes are casual. Bring concert blacks to change into for the concert. Bring money for dinner. Pizza will be ordered for lunch. The lunch total will be figured out this week. Students can turn that money in to Ms. Wootten. Practice the music from auditions before Saturday. Know your part before the day starts. The concert starts at 5:30 PM with the junior high band, then the high school concert band, then the high school honor band. There is no set time for the high school concerts. Plan to be there a little early. They are expected around 6:00 PM.",
       "link": "",
       "linkLabel": "",
       "onHome": true,
-      "homeText": "All day at Platte County High School. Call time 7:30 AM in the band room. Concert is free and starts at 5:30 PM.",
+      "homeText": "All-day clinic and concert at Platte County High School. The concert is free. Call time is 7:30 AM in the CHS band room. Students named to the concert band or honor band rehearse during the day. Rehearsal clothes are casual. Bring concert blacks to change into for the concert. Bring money for dinner. Pizza will be ordered for lunch. The lunch total will be figured out this week. Students can turn that money in to Ms. Wootten. Practice the music from auditions before Saturday. Know your part before the day starts. The concert starts at 5:30 PM with the junior high band, then the high school concert band, then the high school honor band. There is no set time for the high school concerts. Plan to be there a little early. They are expected around 6:00 PM.",
       "cal": "2026-12-12",
       "calLabel": "All-District"
     },
@@ -47,7 +47,7 @@
       "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
       "linkLabel": "Open the Winter Concert sign-up",
       "onHome": true,
-      "homeText": "7:00 PM in the CHS Auditorium.",
+      "homeText": "7:00 PM in the CHS Auditorium. This concert is required. This sign-up is only for refreshments at this concert.",
       "cal": "2026-12-15",
       "calLabel": "Winter Concert"
     },
@@ -71,7 +71,7 @@
       "link": "",
       "linkLabel": "",
       "onHome": true,
-      "homeText": "6:00 to 7:30 PM in the CHS Auditorium.",
+      "homeText": "6:00 to 7:30 PM in the CHS Auditorium. Jazz Ensemble and Lab Band.",
       "cal": "2026-12-17",
       "calLabel": "Jazz concert"
     }
@@ -85,7 +85,7 @@
       "link": "https://www.raiseright.com/enroll/8J83VQV27D5Z",
       "linkLabel": "Sign up for RaiseRight",
       "onHome": true,
-      "homeText": "Ongoing. It does not end. Part of each gift card purchase comes back to the band.",
+      "homeText": "This does not end. Buy gift cards through RaiseRight and part of what you spend comes back to the band. It runs all year.",
       "cal": "",
       "calLabel": ""
     },
@@ -93,12 +93,12 @@
       "id": "chipotle",
       "when": "Friday, January 8, 2027",
       "title": "Chipotle",
-      "text": "Friday, January 8, 2027, from 4:00 PM to 8:00 PM at Chipotle, 715 N Belt Highway, St. Joseph, MO 64506. 25% of event sales come back to the boosters.\n\nOrder online for pickup and use code RVCR6D7, or show this flyer in the restaurant. Online orders count only for pickup at that Chipotle during those hours. Delivery orders and gift cards do not count. The event needs at least $150 in sales for the donation.",
+      "text": "Friday, January 8, 2027, from 4:00 PM to 8:00 PM at Chipotle, 715 N Belt Highway, St. Joseph, MO 64506. 25% of event sales come back to the boosters. Order online for pickup and use code RVCR6D7, or show this flyer in the restaurant. Online orders count only for pickup at that Chipotle during those hours. Delivery orders and gift cards do not count. The event needs at least $150 in sales for the donation.",
       "link": "",
       "linkLabel": "",
       "image": "images/chipotle.jpg",
       "onHome": true,
-      "homeText": "4:00 to 8:00 PM at 715 N Belt Highway. Use code RVCR6D7 for pickup, or show the flyer.",
+      "homeText": "Friday, January 8, 2027, from 4:00 PM to 8:00 PM at Chipotle, 715 N Belt Highway, St. Joseph, MO 64506. 25% of event sales come back to the boosters. Order online for pickup and use code RVCR6D7, or show this flyer in the restaurant. Online orders count only for pickup at that Chipotle during those hours. Delivery orders and gift cards do not count. The event needs at least $150 in sales for the donation.",
       "cal": "2027-01-08",
       "calLabel": "Chipotle"
     },
@@ -486,7 +486,7 @@
     },
     {
       "date": "2026-12-05",
-      "label": "All-State auditions"
+      "label": "All-State Band Auditions-All Day"
     },
     {
       "date": "2026-12-08",
@@ -494,11 +494,11 @@
     },
     {
       "date": "2026-12-08",
-      "label": "7th grade 5:30\u20136:30"
+      "label": "7th grade 5:30–6:30"
     },
     {
       "date": "2026-12-08",
-      "label": "8th grade 7\u20138pm"
+      "label": "8th grade 7–8pm"
     },
     {
       "date": "2026-12-10",
@@ -571,6 +571,10 @@
     {
       "date": "2027-05-13",
       "label": "Middle school concert"
+    },
+    {
+      "date": "2026-12-05",
+      "label": "Hickman High School"
     }
   ],
   "panels": [
@@ -673,5 +677,6 @@
       "src": "images/regiment.png",
       "caption": "Blue and White Regiment logo"
     }
-  ]
+  ],
+  "notes": []
 }
