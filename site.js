@@ -223,6 +223,22 @@
       fundList.innerHTML = fundHtml;
     }
 
+    var homeNotes = document.getElementById("home-notes");
+    if (homeNotes) {
+      var notes = (data.homeNotes || []).filter(function (item) { return item.title || item.text; });
+      if (!notes.length) {
+        homeNotes.hidden = true;
+        homeNotes.innerHTML = "";
+      } else {
+        homeNotes.hidden = false;
+        homeNotes.innerHTML = notes.map(function (item) {
+          var href = safeLink(item.link);
+          var link = href ? '<p><a href="' + esc(href) + '">' + esc(item.linkLabel || "Open the link") + "</a></p>" : "";
+          return '<article class="card"><h2>' + esc(item.title || "Note") + "</h2>" + paragraphs(item.text) + link + "</article>";
+        }).join("");
+      }
+    }
+
     var homeCards = document.getElementById("home-cards");
     if (homeCards) {
       var today = todayKey();
