@@ -15,7 +15,7 @@
       "onHome": true,
       "homeText": "5:30 PM in the band room.",
       "cal": "2027-01-11",
-      "calLabel": "Booster meeting"
+      "calLabel": "Booster Meeting"
     },
     {
       "id": "meeting",
@@ -39,7 +39,7 @@
       "onHome": true,
       "homeText": "All day at Platte County High School. Call time 7:30 AM in the band room. Concert is free and starts at 5:30 PM.",
       "cal": "2026-12-12",
-      "calLabel": "All-District"
+      "calLabel": "All-District Band Clinic and Concert"
     },
     {
       "id": "winter",
@@ -51,7 +51,7 @@
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium.",
       "cal": "2026-12-15",
-      "calLabel": "Winter Concert"
+      "calLabel": "Winter Band Concert"
     },
     {
       "id": "jazz",
@@ -63,7 +63,7 @@
       "onHome": true,
       "homeText": "6:00 to 7:30 PM in the CHS Auditorium.",
       "cal": "2026-12-17",
-      "calLabel": "Jazz concert"
+      "calLabel": "Winter Jazz Concert"
     }
   ],
   "fundraisers": [
@@ -476,7 +476,7 @@
     },
     {
       "date": "2026-12-05",
-      "label": "All-State auditions"
+      "label": "All-State Band Auditions-All Day"
     },
     {
       "date": "2026-12-08",
@@ -496,35 +496,35 @@
     },
     {
       "date": "2026-12-12",
-      "label": "All-District"
+      "label": "All-District Band Clinic and Concert"
     },
     {
       "date": "2026-12-15",
-      "label": "Winter concert"
+      "label": "Winter Band Concert"
     },
     {
       "date": "2026-12-17",
-      "label": "Jazz concert"
+      "label": "Winter Jazz Concert"
     },
     {
       "date": "2027-01-11",
-      "label": "Booster meeting"
+      "label": "Booster Meeting"
     },
     {
       "date": "2027-01-27",
-      "label": "All-State"
+      "label": "MMEA Conference"
     },
     {
       "date": "2027-01-28",
-      "label": "All-State"
+      "label": "MMEA Conference"
     },
     {
       "date": "2027-01-29",
-      "label": "All-State"
+      "label": "MMEA Conference"
     },
     {
       "date": "2027-01-30",
-      "label": "All-State"
+      "label": "MMEA Conference"
     },
     {
       "date": "2027-02-25",
@@ -532,35 +532,115 @@
     },
     {
       "date": "2027-03-12",
-      "label": "District solo & ensemble"
+      "label": "MSHAA District Solo/Small Ensemble"
     },
     {
       "date": "2027-03-13",
-      "label": "District solo & ensemble"
+      "label": "MSHAA District Solo/Small Ensemble"
     },
     {
       "date": "2027-03-24",
-      "label": "Large ensemble festival"
+      "label": "Band Large Ensemble Festival"
     },
     {
       "date": "2027-04-27",
-      "label": "Middle school rehearsal"
+      "label": "6th/7th/8th Combined Rehearsals"
     },
     {
       "date": "2027-05-01",
-      "label": "State solo & ensemble"
+      "label": "Solo/Small Ensemble State Festival"
     },
     {
       "date": "2027-05-04",
-      "label": "Middle school rehearsal"
+      "label": "6th/7th/8th Combined Rehearsals"
     },
     {
       "date": "2027-05-11",
-      "label": "Spring concert"
+      "label": "Spring High School Band Concert"
     },
     {
       "date": "2027-05-13",
-      "label": "Middle school concert"
+      "label": "6th/7th/8th Spring Band Concert"
+    },
+    {
+      "date": "2026-12-05",
+      "label": "Hickman High School"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Platte City HS, All-Day"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "6:00-7:30 PM"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "7:00 PM-CHS Auditorium"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "6:00 PM-CHS Auditorium"
+    },
+    {
+      "date": "2027-01-27",
+      "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-28",
+      "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-29",
+      "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-30",
+      "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-11",
+      "label": "5:30 PM"
+    },
+    {
+      "date": "2027-01-08",
+      "label": "4:00-8:00 PM"
+    },
+    {
+      "date": "2027-02-25",
+      "label": "MWSU Potter Hall-6:00-9:00 PM"
+    },
+    {
+      "date": "2027-03-12",
+      "label": "CHS Multiple Classroom-3:00-10:00 PM"
+    },
+    {
+      "date": "2027-03-13",
+      "label": "CHS Multiple Classrooms-7:00-6:00 PM"
+    },
+    {
+      "date": "2027-03-24",
+      "label": "Platte County High Schoool-TBD"
+    },
+    {
+      "date": "2027-04-27",
+      "label": "5:30-8:00 PM"
+    },
+    {
+      "date": "2027-05-01",
+      "label": "MIZZOU-All Day"
+    },
+    {
+      "date": "2027-05-04",
+      "label": "5:30-8:00 PM"
+    },
+    {
+      "date": "2027-05-11",
+      "label": "CHS Auditorium-6:30 PM"
+    },
+    {
+      "date": "2027-05-13",
+      "label": "CHS Main Gym-7:00 PM"
     }
   ],
   "panels": [
