@@ -219,7 +219,16 @@
         if (!found) months.push([y, m]);
       });
       months.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-      calMonths.innerHTML = months.map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = now.getMonth() + 1;
+      var later = [];
+      var earlier = [];
+      months.forEach(function (pair) {
+        if (pair[0] > year || (pair[0] === year && pair[1] >= month)) later.push(pair);
+        else earlier.push(pair);
+      });
+      calMonths.innerHTML = later.concat(earlier).map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
     }
 
     var panels = document.getElementById("parent-panels");
@@ -241,7 +250,9 @@
     if (monthBox) {
       var lines = news.concat(funds).filter(function (item) { return item.cal && current(item); }).map(function (item) {
         var page = news.indexOf(item) >= 0 ? "news.html#" : "fundraising.html#";
-        return "<p><a href=\"" + page + esc(item.id) + "\">" + esc(item.when) + "</a>. " + esc(item.homeText || item.title) + "</p>";
+        var detail = item.homeText && item.homeText !== item.title ? item.homeText : "";
+        return "<p><a href=\"" + page + esc(item.id) + "\"><strong>" + esc(item.title) + "</strong></a>. " +
+          esc(item.when) + (detail ? ". " + esc(detail) : "") + "</p>";
       });
       monthBox.innerHTML = lines.join("");
     }
