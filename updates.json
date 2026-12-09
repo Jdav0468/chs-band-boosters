@@ -41,9 +41,9 @@
       "id": "winter",
       "when": "Tuesday, December 15, 2026",
       "title": "Central Bands Winter Concert",
-      "text": "7:00 PM in the CHS Auditorium. This concert is required. Sign up to help with refreshments.",
+      "text": "7:00 PM in the CHS Auditorium. This concert is required. This sign-up is only for refreshments at this concert.",
       "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
-      "linkLabel": "Open the sign-up",
+      "linkLabel": "Open the Winter Concert sign-up",
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium.",
       "cal": "2026-12-15",
@@ -582,9 +582,9 @@
     {
       "id": "help",
       "title": "Sign up to help",
-      "text": "When a concert or fundraiser needs people, the sign-up is posted here and on Updates. It is not the same link every time.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for the time you can do.",
+      "text": "Each event that needs help gets its own new SignUpGenius. The link below is only for the current event. When that event is over, this link comes down and the next event gets a new sign-up.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for the time you can do.",
       "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
-      "linkLabel": "Open the current sign-up"
+      "linkLabel": "Open the Winter Concert sign-up"
     },
     {
       "id": "month",
