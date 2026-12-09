@@ -46,6 +46,7 @@
     return t;
   }
   function harvest() {
+    readStoreSwitch();
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
@@ -227,7 +228,7 @@
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
-        (data.panels || []).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
+        (data.panels || []).filter(function (item) { return item.id !== "store" && item.id !== "membership"; }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
       body = '<p class="preview-note">These names are under Board and committees on the Contact page. Move up and Move down change the order.</p><div class="grid cards">' +
@@ -460,6 +461,42 @@
     sel.removeAllRanges();
     sel.addRange(range);
   });
+  function readStoreSwitch() {
+    var box = document.getElementById("store-open");
+    var urlBox = document.getElementById("store-url");
+    if (!box) return;
+    var url = (urlBox && urlBox.value.trim()) || "https://www.zeffy.com/en-US/ticketing/chs-band-store";
+    data.storeOpen = box.checked;
+    data.storeUrl = url;
+    (data.panels || []).forEach(function (item) {
+      if (item.id === "store") {
+        item.title = "Band store";
+        item.text = box.checked
+          ? "The band store is open. Membership, shirts, and other band payments are paid here."
+          : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. The link will be posted here and in the parent Facebook group.";
+        item.link = box.checked ? url : "";
+        item.linkLabel = box.checked ? "Open the band store" : "";
+      }
+      if (item.id === "membership") {
+        item.text = box.checked
+          ? "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. Pay it on the band store."
+          : "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. It is paid on the band store. The store is closed right now, so membership cannot be paid until the store opens.";
+        item.link = box.checked ? url : "";
+        item.linkLabel = box.checked ? "Pay membership" : "";
+      }
+    });
+  }
+  function showStoreSwitch() {
+    var box = document.getElementById("store-open");
+    var urlBox = document.getElementById("store-url");
+    var note = document.getElementById("store-switch-note");
+    var urlLabel = document.getElementById("store-url-label");
+    if (!box) return;
+    box.checked = !!data.storeOpen;
+    if (urlBox) urlBox.value = data.storeUrl || "https://www.zeffy.com/en-US/ticketing/chs-band-store";
+    if (urlLabel) urlLabel.hidden = !box.checked;
+    if (note) note.textContent = box.checked ? "The store is open. Parents can buy and pay." : "The store is closed. Parents cannot buy or pay.";
+  }
   function hex(buf) {
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
@@ -469,6 +506,12 @@
     localStorage.setItem("chsband-edit-ok", "1");
     if (data.news) draw();
   }
+  document.getElementById("store-open").addEventListener("change", function () {
+    var urlLabel = document.getElementById("store-url-label");
+    var note = document.getElementById("store-switch-note");
+    if (urlLabel) urlLabel.hidden = !this.checked;
+    if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Click Save the website." : "The store is closed. Parents cannot buy or pay. Click Save the website.";
+  });
   document.getElementById("gate-go").addEventListener("click", function () {
     var pw = document.getElementById("gate-pw").value;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
@@ -487,6 +530,8 @@
   fetch("updates.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
     data = json;
     if (!data.notes) data.notes = [];
+    if (!data.storeUrl) data.storeUrl = "https://www.zeffy.com/en-US/ticketing/chs-band-store";
+    showStoreSwitch();
     if (!document.getElementById("ready").hidden) draw();
   }).catch(function () { say("The page did not load. Refresh and try again.", true); });
 })();
