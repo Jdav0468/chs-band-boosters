@@ -81,7 +81,7 @@
     return { soon: soon, past: past };
   }
 
-  function card(item, href) {
+  function card(item, href, share) {
     var title = href
       ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
       : "<h3>" + esc(item.title) + "</h3>";
@@ -91,9 +91,12 @@
       pic = '<a href="' + file + '" target="_blank" rel="noopener"><img class="flyer" src="' + file + '" alt="' + esc(item.title) + ' flyer"></a>' +
         '<p><a href="' + file + '" target="_blank" rel="noopener">Open, save, or share the flyer</a></p>';
     }
+    var shareBtn = share
+      ? '<p><button type="button" class="share-fund" data-share="' + esc(item.id) + '">Share this fundraiser</button></p>'
+      : "";
     return '<article class="card" id="' + esc(item.id) + '">' +
       '<p class="kicker">' + esc(item.when) + "</p>" + title +
-      pic + paragraphs(item.text) + linkHtml(item) + "</article>";
+      pic + paragraphs(item.text) + linkHtml(item) + shareBtn + "</article>";
   }
 
   function timePhrase(text) {
@@ -220,7 +223,7 @@
     var fundList = document.getElementById("fund-list");
     if (fundList) {
       var fundSplit = splitByDate(funds);
-      var fundHtml = fundSplit.soon.map(function (item) { return card(item); }).join("");
+      var fundHtml = fundSplit.soon.map(function (item) { return card(item, "", true); }).join("");
       if (fundSplit.past.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundSplit.past.map(function (item) { return card(item); }).join("");
       fundList.innerHTML = fundHtml;
     }
@@ -404,7 +407,42 @@
         if (href) a.href = href;
       });
     }
+    window.__chsFunds = funds;
   }
+
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".share-fund");
+    if (!btn) return;
+    var id = btn.getAttribute("data-share");
+    var item = (window.__chsFunds || []).filter(function (row) { return row.id === id; })[0];
+    if (!item) return;
+    var url = "https://centralbandboosters.org/fundraising.html#" + item.id;
+    var blurb = item.homeText || String(item.text || "").split("\n")[0];
+    var payload = {
+      title: item.title + " · CHS Band Boosters",
+      text: item.title + ". " + item.when + ". " + blurb,
+      url: url
+    };
+    function copied() {
+      btn.textContent = "Link copied. Paste it into a text or Facebook.";
+    }
+    function copyText() {
+      var full = payload.text + " " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(copied).catch(copied);
+      } else {
+        copied();
+      }
+    }
+    if (navigator.share) {
+      navigator.share(payload).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText();
+      });
+      return;
+    }
+    copyText();
+  });
 
   fetch("updates.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
