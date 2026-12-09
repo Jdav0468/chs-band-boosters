@@ -741,7 +741,7 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
-  fetch("updates.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
+  fetch("updates.json?v=33", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
     data = json;
     if (!data.notes) data.notes = [];
     if (!data.homeNotes) data.homeNotes = [];
