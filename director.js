@@ -111,12 +111,26 @@
     }
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
+  function loose(a, b) {
+    a = String(a || "").toLowerCase().replace(/\s+/g, " ").trim();
+    b = String(b || "").toLowerCase().replace(/\s+/g, " ").trim();
+    if (!a || !b) return false;
+    return a === b || a.indexOf(b) !== -1 || b.indexOf(a) !== -1;
+  }
   function dayBox() {
-    if (!pickedDay) return '<p class="preview-note">Click a day. Then type what is happening, or change what is already there.</p>';
+    if (!pickedDay) return '<p class="preview-note">Click a day. Change the date or the words, or type a new one. Then click Save this date.</p>';
     var items = rows().filter(function (item) { return item.date === pickedDay; });
+    var seen = [];
+    items = items.filter(function (item) {
+      var covered = seen.some(function (label) { return loose(label, item.label); });
+      if (covered) return false;
+      seen.push(item.label);
+      return true;
+    });
     var body = items.map(function (item) {
       return '<div class="day-row" data-date="' + esc(item.date) + '" data-label="' + esc(item.label) + '">' +
-        '<label>Name and time<input class="day-name" value="' + esc(item.label) + '"></label>' +
+        '<label>Date<input class="day-date" type="date" value="' + esc(item.date) + '"></label>' +
+        '<label>What the calendar says<input class="day-name" value="' + esc(item.label) + '"></label>' +
         '<p class="mini"><button type="button" class="gold-btn" data-save>Save this date</button> <button type="button" class="text-btn" data-remove>Take this off</button></p></div>';
     }).join("");
     return '<section class="key-box" id="day-edit"><h2>' + esc(weekday(pickedDay) + ", " + pretty(pickedDay)) + "</h2>" +
@@ -278,8 +292,12 @@
       draw();
       var open = document.getElementById("day-edit");
       if (open) open.scrollIntoView({ behavior: "smooth", block: "start" });
+      var firstName = document.querySelector("#day-edit .day-name");
       var typed = document.getElementById("day-new");
-      if (typed) typed.focus();
+      if (firstName) {
+        firstName.focus();
+        firstName.select();
+      } else if (typed) typed.focus();
       return;
     }
     if (event.target.id === "day-add") {
@@ -297,13 +315,25 @@
     var oldLabel = card.getAttribute("data-label");
     if (event.target.closest("[data-remove]")) {
       apply(oldDate, oldLabel, "", "", "", true);
+      data.dates = (data.dates || []).filter(function (entry) {
+        return !(entry.date === oldDate && loose(entry.label, oldLabel));
+      });
       save();
       return;
     }
     if (!event.target.closest("[data-save]")) return;
+    var nextDate = (card.querySelector(".day-date").value || "").trim();
     var next = (card.querySelector(".day-name").value || "").trim();
-    if (!next) { say("Type the name and time.", true); return; }
-    apply(oldDate, oldLabel, oldDate, next, "", false);
+    if (!nextDate) { say("Pick the date.", true); return; }
+    if (!next) { say("Type what the calendar should say.", true); return; }
+    apply(oldDate, oldLabel, nextDate, next, "", false);
+    (data.dates || []).forEach(function (entry) {
+      if (entry.date === oldDate && loose(entry.label, oldLabel) && entry.label !== next) {
+        entry.date = nextDate;
+        entry.label = next;
+      }
+    });
+    pickedDay = nextDate;
     save();
   });
   document.getElementById("gate-go").addEventListener("click", function () {
