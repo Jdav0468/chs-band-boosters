@@ -48,6 +48,7 @@
   }
   function harvest() {
     readStoreSwitch();
+    readDayEditor();
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
       var id = card.getAttribute("data-id");
@@ -173,33 +174,125 @@
       home +
       '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
-  function dayItems(key) {
+  function loose(a, b) {
+    a = String(a || "").toLowerCase().replace(/\s+/g, " ").trim();
+    b = String(b || "").toLowerCase().replace(/\s+/g, " ").trim();
+    if (!a || !b) return false;
+    return a === b || a.indexOf(b) !== -1 || b.indexOf(a) !== -1;
+  }
+  function bestLabel(item) {
+    var base = item.calLabel || item.title || "";
+    var longer = base;
+    (data.dates || []).forEach(function (entry) {
+      if (entry.date === item.cal && loose(entry.label, base) && String(entry.label).length > longer.length) longer = entry.label;
+    });
+    return longer;
+  }
+  function dayEvents(key) {
     var list = [];
+    function addStory(source, item) {
+      if (item.cal !== key) return;
+      list.push({
+        source: source,
+        id: item.id,
+        oldDate: item.cal,
+        oldLabel: item.calLabel || item.title || "",
+        show: bestLabel(item)
+      });
+    }
+    (data.news || []).forEach(function (item) { addStory("news", item); });
+    (data.fundraisers || []).forEach(function (item) { addStory("fund", item); });
     (data.dates || []).forEach(function (item, index) {
-      if (item.date === key && item.label) list.push({ source: "date", index: index, label: item.label });
-    });
-    (data.news || []).forEach(function (item) {
-      if (item.cal === key) list.push({ source: "news", id: item.id, label: item.calLabel || item.title, story: true });
-    });
-    (data.fundraisers || []).forEach(function (item) {
-      if (item.cal === key) list.push({ source: "fund", id: item.id, label: item.calLabel || item.title, story: true });
+      if (item.date !== key || !item.label) return;
+      var covered = list.some(function (row) { return loose(row.oldLabel, item.label) || loose(row.show, item.label); });
+      if (covered) return;
+      list.push({ source: "date", index: index, oldDate: item.date, oldLabel: item.label, show: item.label });
     });
     return list;
   }
+  function applyDayRow(rowEl) {
+    var source = rowEl.getAttribute("data-source");
+    var id = rowEl.getAttribute("data-id");
+    var oldDate = rowEl.getAttribute("data-old-date");
+    var oldLabel = rowEl.getAttribute("data-old-label");
+    var newDate = (rowEl.querySelector(".day-date").value || "").trim();
+    var newLabel = (rowEl.querySelector(".day-name").value || "").trim();
+    if (!newDate || !newLabel) return;
+    if (source === "date") {
+      (data.dates || []).forEach(function (item) {
+        if (item.date === oldDate && item.label === oldLabel) {
+          item.date = newDate;
+          item.label = newLabel;
+        }
+      });
+      return;
+    }
+    var list = source === "fund" ? data.fundraisers : data.news;
+    var item = (list || []).filter(function (row) { return row.id === id; })[0];
+    if (!item) return;
+    var previous = item.calLabel || item.title || "";
+    item.cal = newDate;
+    item.calLabel = newLabel;
+    if (!item.title || item.title === previous) item.title = newLabel;
+    if (!item.when || /^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),/.test(item.when)) item.when = spoken(newDate);
+    (data.dates || []).forEach(function (entry) {
+      if (entry.date === oldDate && (entry.label === oldLabel || loose(entry.label, oldLabel) || loose(entry.label, previous))) {
+        entry.date = newDate;
+        entry.label = newLabel;
+      }
+    });
+  }
+  function removeDayRow(rowEl) {
+    var source = rowEl.getAttribute("data-source");
+    var id = rowEl.getAttribute("data-id");
+    var oldDate = rowEl.getAttribute("data-old-date");
+    var oldLabel = rowEl.getAttribute("data-old-label");
+    if (source === "date") {
+      data.dates = (data.dates || []).filter(function (item) { return !(item.date === oldDate && item.label === oldLabel); });
+      return;
+    }
+    var list = source === "fund" ? data.fundraisers : data.news;
+    var item = (list || []).filter(function (row) { return row.id === id; })[0];
+    var previous = item ? (item.calLabel || item.title || "") : oldLabel;
+    if (item) {
+      item.cal = "";
+      item.calLabel = "";
+    }
+    data.dates = (data.dates || []).filter(function (entry) {
+      return !(entry.date === oldDate && (entry.label === oldLabel || loose(entry.label, oldLabel) || loose(entry.label, previous)));
+    });
+  }
+  function readDayEditor() {
+    var box = document.getElementById("day-edit");
+    if (!box) return;
+    var moved = "";
+    box.querySelectorAll(".day-row").forEach(function (rowEl) {
+      var next = rowEl.querySelector(".day-date");
+      if (next && next.value) moved = next.value;
+      applyDayRow(rowEl);
+    });
+    var added = box.querySelector("#day-new");
+    var name = added ? added.value.trim() : "";
+    if (name && pickedDay) {
+      data.dates = data.dates || [];
+      var same = data.dates.some(function (item) { return item.date === pickedDay && item.label === name; });
+      if (!same) data.dates.push({ date: pickedDay, label: name });
+      added.value = "";
+    }
+    if (moved) pickedDay = moved;
+  }
   function dayBox() {
-    if (!pickedDay) return '<p class="preview-note">Click a day. Add something new, or change what is already there. Then click Save the website.</p>';
-    var items = dayItems(pickedDay);
-    var rows = items.map(function (item) {
-      return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-index="' + (item.index == null ? "" : item.index) + '">' +
-        '<label>What is on this day<input class="day-name" value="' + esc(item.label) + '"></label>' +
-        (item.story ? '<p class="preview-note">This also has a write-up. The words here are what the calendar shows. The write-up stays on its own page.</p>' : "") +
-        '<p class="mini"><button type="button" class="text-btn day-update">Save this change</button> <button type="button" class="text-btn day-remove">Take this off this day</button></p></div>';
+    if (!pickedDay) return '<p class="preview-note">Click a day. Change the date or the words, or type a new one. Then click Save the website.</p>';
+    var rows = dayEvents(pickedDay).map(function (item) {
+      return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-old-date="' + esc(item.oldDate) + '" data-old-label="' + esc(item.oldLabel) + '">' +
+        '<label>Date<input class="day-date" type="date" value="' + esc(item.oldDate) + '"></label>' +
+        '<label>What the calendar says<input class="day-name" value="' + esc(item.show) + '"></label>' +
+        '<p class="mini"><button type="button" class="text-btn day-remove">Take this off this day</button></p></div>';
     }).join("");
     return '<section class="key-box" id="day-edit"><h2>' + esc(spoken(pickedDay)) + "</h2>" +
       (rows || "<p>Nothing is on this day yet.</p>") +
       '<label>Add something on this day<input id="day-new" placeholder="Jazz Lab 6:30 AM"></label>' +
-      '<button type="button" class="gold-btn" id="day-add">Add it to this day</button>' +
-      '<p class="preview-note">Then click Save the website.</p></section>';
+      '<p class="preview-note">Change the words or the date above, then click Save the website.</p></section>';
   }
   function monthList() {
     var pairs = [];
@@ -227,8 +320,8 @@
     for (var b = 0; b < first; b++) cells += '<div class="day empty"></div>';
     for (var d = 1; d <= count; d++) {
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-      var items = dayItems(key);
-      var label = items.map(function (item) { return item.label; }).filter(Boolean).join(" · ");
+      var items = dayEvents(key);
+      var label = items.map(function (item) { return item.show; }).filter(Boolean).join(" · ");
       var cls = "day can-edit" + (label ? " mark" : "") + (key === pickedDay ? " picked" : "");
       cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + d + "</b>" +
         (label ? "<span>" + esc(label) + "</span>" : "") + "</button>";
@@ -414,47 +507,25 @@
     }
     var dayBtn = event.target.closest("button.day");
     if (dayBtn && dayBtn.getAttribute("data-date")) {
+      readDayEditor();
       pickedDay = dayBtn.getAttribute("data-date");
       draw();
       var open = document.getElementById("day-edit");
       if (open) open.scrollIntoView({ behavior: "smooth", block: "start" });
+      var firstName = document.querySelector("#day-edit .day-name");
       var typed = document.getElementById("day-new");
-      if (typed) typed.focus();
+      if (firstName) {
+        firstName.focus();
+        firstName.select();
+      } else if (typed) typed.focus();
       return;
     }
-    if (event.target.id === "day-add") {
-      var added = (document.getElementById("day-new").value || "").trim();
-      if (!pickedDay) return;
-      if (!added) { say("Type what is happening that day.", true); return; }
-      data.dates = data.dates || [];
-      data.dates.push({ date: pickedDay, label: added });
-      draw();
-      say("Added. Click Save the website.");
-      return;
-    }
-    if (event.target.classList.contains("day-update") || event.target.classList.contains("day-remove")) {
+    if (event.target.classList.contains("day-remove")) {
       var row = event.target.closest(".day-row");
-      var source = row.getAttribute("data-source");
-      var id = row.getAttribute("data-id");
-      var index = Number(row.getAttribute("data-index"));
-      var label = (row.querySelector(".day-name").value || "").trim();
-      if (event.target.classList.contains("day-remove")) {
-        if (source === "date") data.dates.splice(index, 1);
-        else {
-          var cleared = (source === "fund" ? data.fundraisers : data.news).filter(function (item) { return item.id === id; })[0];
-          if (cleared) { cleared.cal = ""; cleared.calLabel = ""; }
-        }
-        say("Taken off that day. Click Save the website.");
-      } else {
-        if (!label) { say("Type what is happening.", true); return; }
-        if (source === "date") data.dates[index].label = label;
-        else {
-          var changed = (source === "fund" ? data.fundraisers : data.news).filter(function (item) { return item.id === id; })[0];
-          if (changed) changed.calLabel = label;
-        }
-        say("Changed. Click Save the website.");
-      }
+      if (!row) return;
+      removeDayRow(row);
       draw();
+      say("Taken off that day. Click Save the website.");
       return;
     }
     if (event.target.id === "add-photo") {
