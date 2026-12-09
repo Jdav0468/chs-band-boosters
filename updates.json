@@ -570,7 +570,7 @@
     },
     {
       "date": "2027-05-13",
-      "label": "Middle school concert"
+      "label": "6th/7th/8th Spring Band Concert"
     },
     {
       "date": "2026-12-05",
@@ -647,6 +647,10 @@
     {
       "date": "2027-05-11",
       "label": "CHS Auditorium-6:30 PM"
+    },
+    {
+      "date": "2027-05-13",
+      "label": "CHS Main Gym-7:00 PM"
     }
   ],
   "panels": [
