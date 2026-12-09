@@ -37,7 +37,7 @@
       "onHome": true,
       "homeText": "All-day clinic and concert at Platte County High School. The concert is free. Call time is 7:30 AM in the CHS band room. Students named to the concert band or honor band rehearse during the day. Rehearsal clothes are casual. Bring concert blacks to change into for the concert. Bring money for dinner. Pizza will be ordered for lunch. The lunch total will be figured out this week. Students can turn that money in to Ms. Wootten. Practice the music from auditions before Saturday. Know your part before the day starts. The concert starts at 5:30 PM with the junior high band, then the high school concert band, then the high school honor band. There is no set time for the high school concerts. Plan to be there a little early. They are expected around 6:00 PM.",
       "cal": "2026-12-12",
-      "calLabel": "All-District"
+      "calLabel": "All-District Band Clinic and Concert"
     },
     {
       "id": "winter",
@@ -506,7 +506,7 @@
     },
     {
       "date": "2026-12-12",
-      "label": "All-District"
+      "label": "All-District Band Clinic and Concert"
     },
     {
       "date": "2026-12-15",
@@ -575,6 +575,10 @@
     {
       "date": "2026-12-05",
       "label": "Hickman High School"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "All-Day"
     }
   ],
   "panels": [
