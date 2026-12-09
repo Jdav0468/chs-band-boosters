@@ -542,7 +542,7 @@
     },
     {
       "date": "2027-03-12",
-      "label": "District solo & ensemble"
+      "label": "MSHAA District Solo/Small Ensemble"
     },
     {
       "date": "2027-03-13",
@@ -619,6 +619,10 @@
     {
       "date": "2027-02-25",
       "label": "MWSU Potter Hall-6:00-9:00 PM"
+    },
+    {
+      "date": "2027-03-12",
+      "label": "CHS Multiple Classroom-3:00-10:00 PM"
     }
   ],
   "panels": [
