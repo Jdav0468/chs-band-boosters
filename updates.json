@@ -550,7 +550,7 @@
     },
     {
       "date": "2027-03-24",
-      "label": "Large ensemble festival"
+      "label": "Band Large Ensemble Festival"
     },
     {
       "date": "2027-04-27",
@@ -627,6 +627,10 @@
     {
       "date": "2027-03-13",
       "label": "CHS Multiple Classrooms-7:00-6:00 PM"
+    },
+    {
+      "date": "2027-03-24",
+      "label": "Platte County High Schoool-TBD"
     }
   ],
   "panels": [
