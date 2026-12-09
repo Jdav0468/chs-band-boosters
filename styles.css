@@ -140,7 +140,7 @@ h2 {
 .store-card { display: block; width: min(240px, 100%); margin: 0 0 20px; border-radius: 16px; overflow: hidden; }
 .store-card img { width: 100%; height: auto; }
 .card img.flyer { width: 100%; max-width: 420px; height: auto; margin-top: 10px; }
-button.share-fund {
+button.share-fund, a.share-fund {
   font: inherit;
   font-weight: 700;
   color: var(--navy);
@@ -149,7 +149,10 @@ button.share-fund {
   border-radius: 999px;
   padding: 8px 14px;
   cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
 }
+.remind { margin: 12px 0 0; }
 .action {
   background: #fff;
   border: 1px solid #c5d4ee;
