@@ -54,18 +54,6 @@
       "calLabel": "Winter Concert"
     },
     {
-      "id": "attire",
-      "when": "Concert attire",
-      "title": "Ordered concert attire is in",
-      "text": "If you ordered concert attire, it has arrived and can be picked up.",
-      "link": "",
-      "linkLabel": "",
-      "onHome": false,
-      "homeText": "",
-      "cal": "",
-      "calLabel": ""
-    },
-    {
       "id": "jazz",
       "when": "Thursday, December 17, 2026",
       "title": "Winter Jazz Concert",
