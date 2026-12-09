@@ -78,13 +78,58 @@
       '<button type="button" class="text-btn" data-remove>Remove</button></div></article>';
   }
   var pickedDay = "";
+  function endParts() {
+    var match = String(data.calendarEnd || "2027-05").match(/^(\d{4})-(\d{2})$/);
+    if (!match) return [2027, 5];
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    if (year < 2026 || month < 1 || month > 12) return [2027, 5];
+    return [year, month];
+  }
+  function pushEnd(count) {
+    var end = endParts();
+    var year = end[0];
+    var month = end[1] + count;
+    while (month > 12) { month -= 12; year += 1; }
+    data.calendarEnd = year + "-" + String(month).padStart(2, "0");
+  }
+  function pushSchoolYear() {
+    var end = endParts();
+    var year = end[1] < 5 ? end[0] : end[0] + 1;
+    data.calendarEnd = year + "-05";
+  }
+  function laterBox() {
+    var end = endParts();
+    return '<section class="key-box" id="later-months"><h2>Later months</h2><p>The calendar goes through ' +
+      MONTHS[end[1] - 1] + " " + end[0] + ".</p>" +
+      '<p class="mini"><button type="button" class="gold-btn" id="add-month">Add the next month</button> <button type="button" class="text-btn" id="add-year">Add the next school year</button></p></section>';
+  }
   function monthList() {
+    var end = endParts();
+    rows().forEach(function (item) {
+      if (!/^\d{4}-\d{2}/.test(item.date || "")) return;
+      var year = Number(item.date.slice(0, 4));
+      var month = Number(item.date.slice(5, 7));
+      if (year > end[0] || (year === end[0] && month > end[1])) end = [year, month];
+    });
     var pairs = [];
-    var start = new Date(2026, 6, 1);
-    var end = new Date(2027, 4, 1);
-    for (var cursor = new Date(start); cursor <= end; cursor.setMonth(cursor.getMonth() + 1)) {
-      pairs.push([cursor.getFullYear(), cursor.getMonth() + 1]);
+    var year = 2026;
+    var month = 7;
+    var guard = 0;
+    while ((year < end[0] || (year === end[0] && month <= end[1])) && guard < 120) {
+      pairs.push([year, month]);
+      month += 1;
+      if (month > 12) { month = 1; year += 1; }
+      guard += 1;
     }
+    rows().forEach(function (item) {
+      if (!/^\d{4}-\d{2}/.test(item.date || "")) return;
+      var y = Number(item.date.slice(0, 4));
+      var m = Number(item.date.slice(5, 7));
+      if (y < 2026) return;
+      if (!pairs.some(function (pair) { return pair[0] === y && pair[1] === m; })) pairs.push([y, m]);
+    });
+    pairs.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     var now = new Date();
     var year = now.getFullYear();
     var month = now.getMonth() + 1;
@@ -139,7 +184,7 @@
       '<button type="button" class="gold-btn" id="day-add">Add it to this day</button></section>';
   }
   function draw() {
-    document.getElementById("date-list").innerHTML = dayBox() + monthList().map(function (pair) {
+    document.getElementById("date-list").innerHTML = dayBox() + laterBox() + monthList().map(function (pair) {
       return monthGrid(pair[0], pair[1]);
     }).join("");
   }
@@ -286,6 +331,12 @@
     return true;
   }
   document.getElementById("date-list").addEventListener("click", function (event) {
+    if (event.target.id === "add-month" || event.target.id === "add-year") {
+      if (event.target.id === "add-month") pushEnd(1);
+      else pushSchoolYear();
+      save();
+      return;
+    }
     var dayBtn = event.target.closest("button.day");
     if (dayBtn && dayBtn.getAttribute("data-date")) {
       pickedDay = dayBtn.getAttribute("data-date");
