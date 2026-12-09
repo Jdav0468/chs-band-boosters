@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Committee papers · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=23">
+  <title>Committee · CHS Band Boosters</title>
+  <link rel="stylesheet" href="styles.css?v=24">
   <link rel="icon" href="images/central.png">
   <style>
     .sheet-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
@@ -46,21 +46,25 @@
   </header>
   <main id="main" class="wrap page">
     <section class="key-box" id="gate">
-      <h1>Committee papers</h1>
-      <p>This is only for the boosters committee. It is not on the public menu. Use the website password from the Logins sheet.</p>
+      <h1>Committee</h1>
+      <p>This is for booster committee members. Use the website password from the Logins sheet. After you log in, you can read the documents or change the website.</p>
       <label>Password
         <input id="gate-pw" type="password" autocomplete="current-password">
       </label>
-      <button class="gold-btn" id="gate-go" type="button">Open the papers</button>
+      <button class="gold-btn" id="gate-go" type="button">Log in</button>
       <p id="gate-status" class="status"></p>
     </section>
+    <p class="no-print committee-picks" id="committee-picks" hidden>
+      <a href="#papers">Documents</a>
+      <a href="update.html">Edit the website</a>
+    </p>
     <div id="papers" hidden></div>
     <p class="no-print" id="print-row" hidden><button class="gold-btn" id="print-papers" type="button">Print this paper</button></p>
   </main>
   <footer>
     <div class="wrap">
       <p><a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a></p>
-      <p><a href="update.html">Change the website</a></p>
+      <p><a class="committee-tab" href="committee.html">Committee</a></p>
       <p>Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
@@ -78,6 +82,8 @@
       box.hidden = false;
       document.getElementById("print-row").hidden = false;
       box.innerHTML = html;
+      document.getElementById("committee-picks").hidden = false;
+      try { localStorage.setItem("chsband-edit-ok", "1"); } catch (err) {}
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
