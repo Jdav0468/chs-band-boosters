@@ -272,13 +272,34 @@
 
     var calMonths = document.getElementById("cal-months");
     if (calMonths) {
-      var months = [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]];
+      var end = [2027, 5];
+      var endMatch = String(data.calendarEnd || "").match(/^(\d{4})-(\d{2})$/);
+      if (endMatch) {
+        var endYear = Number(endMatch[1]);
+        var endMonth = Number(endMatch[2]);
+        if (endYear >= 2026 && endMonth >= 1 && endMonth <= 12) end = [endYear, endMonth];
+      }
       Object.keys(marked).forEach(function (key) {
         var y = Number(key.slice(0, 4));
         var m = Number(key.slice(5, 7));
-        if (!y || !m || y < 2026) return;
-        var found = months.some(function (pair) { return pair[0] === y && pair[1] === m; });
-        if (!found) months.push([y, m]);
+        if (y > end[0] || (y === end[0] && m > end[1])) end = [y, m];
+      });
+      var months = [];
+      var y = 2026;
+      var m = 7;
+      var guard = 0;
+      while ((y < end[0] || (y === end[0] && m <= end[1])) && guard < 120) {
+        months.push([y, m]);
+        m += 1;
+        if (m > 12) { m = 1; y += 1; }
+        guard += 1;
+      }
+      Object.keys(marked).forEach(function (key) {
+        var year = Number(key.slice(0, 4));
+        var month = Number(key.slice(5, 7));
+        if (!year || !month || year < 2026) return;
+        var found = months.some(function (pair) { return pair[0] === year && pair[1] === month; });
+        if (!found) months.push([year, month]);
       });
       months.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
       var now = new Date();
