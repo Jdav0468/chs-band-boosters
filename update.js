@@ -162,7 +162,7 @@
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["news", "Updates"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contact"], ["photos", "Photos"], ["calendar", "Calendar"]];
+    var names = [["home", "Home"], ["news", "Updates"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contact"], ["calendar", "Calendar"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
