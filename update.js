@@ -16,6 +16,30 @@
     el.textContent = text || "";
     el.className = bad ? "status bad" : "status";
   }
+  function spoken(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+    var parts = iso.split("-");
+    var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var day = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
+    return day + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
+  }
+  function isoOf(item) {
+    if (item.cal && /^\d{4}-\d{2}-\d{2}$/.test(item.cal)) return item.cal;
+    var w = String(item.when || "");
+    var match = w.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})/i);
+    if (!match) return "";
+    var month = MONTHS.findIndex(function (name) { return name.toLowerCase() === match[1].toLowerCase(); }) + 1;
+    return match[3] + "-" + String(month).padStart(2, "0") + "-" + String(match[2]).padStart(2, "0");
+  }
+  function dateFields(item) {
+    var iso = isoOf(item);
+    var words = item.when || "";
+    var shown = iso ? "Parents will see " + spoken(iso) + "." : "Pick a day. If it is not one day, type words like Ongoing.";
+    var wordBox = iso ? "" : '<label>Words, if this is not one day<input class="f-words" value="' + esc(words) + '"></label>';
+    return '<label>Date<input class="f-date" type="date" value="' + esc(iso) + '"></label>' +
+      '<p class="date-shown">' + esc(shown) + "</p>" + wordBox +
+      '<p class="kicker" hidden>' + esc(iso ? spoken(iso) : words) + "</p>";
+  }
   function plain(el) {
     var t = (el && el.innerText || "").replace(/\u00a0/g, " ").trim();
     if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the job" || t === "Type the caption") return "";
@@ -27,7 +51,13 @@
       var id = card.getAttribute("data-id");
       var name = kind === "fund" ? "fundraisers" : kind === "note" ? "notes" : kind === "panel" ? "panels" : kind === "person" ? "people" : kind === "photo" ? "photos" : "news";
       if (!data[name]) data[name] = [];
-      var when = plain(card.querySelector(".kicker"));
+      var dateEl = card.querySelector(".f-date");
+      var picked = dateEl ? dateEl.value : "";
+      var wordsEl = card.querySelector(".f-words");
+      var kick = card.querySelector(".kicker");
+      var when = wordsEl ? wordsEl.value.trim() : (kick ? (kick.textContent || "").replace(/\u00a0/g, " ").trim() : plain(kick));
+      if (picked) when = spoken(picked);
+      if (when === "Type the day") when = "";
       var title = plain(card.querySelector("h3"));
       var text = plain(card.querySelector(".body"));
       var linkEl = card.querySelector(".f-link");
@@ -45,8 +75,8 @@
           linkLabel: link ? "Open the link" : "",
           onHome: onHome,
           homeText: (text || title).split("\n")[0],
-          cal: "",
-          calLabel: "",
+          cal: picked,
+          calLabel: picked ? (title || "") : "",
           name: title || "New person",
           role: text
         };
@@ -89,7 +119,8 @@
       if (onHome && spot < 0) data.homeOrder.push(item.id);
       if (!onHome && spot >= 0) data.homeOrder.splice(spot, 1);
       item.homeText = (text || title).split("\n")[0];
-      if (item.cal) item.calLabel = title;
+      if (dateEl) item.cal = picked;
+      if (item.cal) item.calLabel = item.calLabel || title;
     });
     document.querySelectorAll(".day.mark[data-id] span").forEach(function (span) {
       var id = span.parentNode.getAttribute("data-id");
@@ -122,7 +153,7 @@
         "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" + body + link + moves() + "</article>";
     }
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
-      '<p class="kicker" contenteditable="true">' + esc(item.when) + "</p>" +
+      dateFields(item) +
       "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" +
       '<p class="body" contenteditable="true">' + esc(item.text) + "</p>" +
       (kind === "note" ? "" : '<label class="check"><input class="f-home" type="checkbox"' + (item.onHome ? " checked" : "") + "> Show this on the home page</label>") +
@@ -130,7 +161,7 @@
       moves() + "</article>";
   }
   function blankCard(kind) {
-    var day = kind === "note" || kind === "panel" ? "" : '<label>Day<p class="kicker" contenteditable="true">Type the day</p></label>';
+    var day = kind === "note" || kind === "panel" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var home = kind === "note" || kind === "panel" ? "" : '<label class="check"><input class="f-home" type="checkbox"> Show this on the home page</label>';
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
       '<p class="preview-note">Add something new</p>' + day +
@@ -185,13 +216,13 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">Write the date. Do not write tonight. After that date, it leaves the home page by itself.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself.</p><div class="grid cards">' +
         homeItems().map(function (row) { return liveCard(row.item, row.kind); }).join("") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Write the date, not tonight. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Write the date, not tonight. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date on the calendar. After that date, it leaves the home page by itself. Move up and Move down change the order.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
@@ -307,6 +338,28 @@
     localStorage.removeItem(KEY);
     document.getElementById("key-setup").hidden = false;
     say("This computer was reset. Click Save and follow the steps.");
+  });
+  document.getElementById("preview").addEventListener("change", function (event) {
+    if (!event.target.classList || !event.target.classList.contains("f-date")) return;
+    var card = event.target.closest("article");
+    if (!card) return;
+    var shown = card.querySelector(".date-shown");
+    var words = card.querySelector(".f-words");
+    var kick = card.querySelector(".kicker");
+    if (event.target.value) {
+      var line = spoken(event.target.value);
+      if (shown) shown.textContent = "Parents will see " + line + ".";
+      if (kick) kick.textContent = line;
+      if (words) words.parentNode.hidden = true;
+    } else {
+      if (shown) shown.textContent = "Pick a day. If it is not one day, type words like Ongoing.";
+      if (words) words.parentNode.hidden = false;
+      else {
+        var label = document.createElement("label");
+        label.innerHTML = 'Words, if this is not one day<input class="f-words" value="">';
+        if (shown) shown.insertAdjacentElement("afterend", label);
+      }
+    }
   });
   document.getElementById("preview").addEventListener("click", function (event) {
     var pick = event.target.closest(".pick");
