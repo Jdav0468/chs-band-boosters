@@ -5,6 +5,7 @@
   var PASS = "8f5a0e5308a0fa997c3bccd07e1a4db9c5bf16fd85d0b993cb1ec5c0d8e12067";
   var data = { helpUrl: "", news: [], fundraisers: [], notes: [] };
   var view = "home";
+  var pickedDay = "";
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -172,6 +173,52 @@
       home +
       '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
+  function dayItems(key) {
+    var list = [];
+    (data.dates || []).forEach(function (item, index) {
+      if (item.date === key && item.label) list.push({ source: "date", index: index, label: item.label });
+    });
+    (data.news || []).forEach(function (item) {
+      if (item.cal === key) list.push({ source: "news", id: item.id, label: item.calLabel || item.title, story: true });
+    });
+    (data.fundraisers || []).forEach(function (item) {
+      if (item.cal === key) list.push({ source: "fund", id: item.id, label: item.calLabel || item.title, story: true });
+    });
+    return list;
+  }
+  function dayBox() {
+    if (!pickedDay) return '<p class="preview-note">Click a day. Add something new, or change what is already there. Then click Save the website.</p>';
+    var items = dayItems(pickedDay);
+    var rows = items.map(function (item) {
+      return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-index="' + (item.index == null ? "" : item.index) + '">' +
+        '<label>What is on this day<input class="day-name" value="' + esc(item.label) + '"></label>' +
+        (item.story ? '<p class="preview-note">This also has a write-up. The words here are what the calendar shows. The write-up stays on its own page.</p>' : "") +
+        '<p class="mini"><button type="button" class="text-btn day-update">Save this change</button> <button type="button" class="text-btn day-remove">Take this off this day</button></p></div>';
+    }).join("");
+    return '<section class="key-box" id="day-edit"><h2>' + esc(spoken(pickedDay)) + "</h2>" +
+      (rows || "<p>Nothing is on this day yet.</p>") +
+      '<label>Add something on this day<input id="day-new" placeholder="Jazz Lab 6:30 AM"></label>' +
+      '<button type="button" class="gold-btn" id="day-add">Add it to this day</button>' +
+      '<p class="preview-note">Then click Save the website.</p></section>';
+  }
+  function monthList() {
+    var pairs = [];
+    var start = new Date(2026, 6, 1);
+    var end = new Date(2027, 4, 1);
+    for (var cursor = new Date(start); cursor <= end; cursor.setMonth(cursor.getMonth() + 1)) {
+      pairs.push([cursor.getFullYear(), cursor.getMonth() + 1]);
+    }
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth() + 1;
+    var later = [];
+    var earlier = [];
+    pairs.forEach(function (pair) {
+      if (pair[0] > year || (pair[0] === year && pair[1] >= month)) later.push(pair);
+      else earlier.push(pair);
+    });
+    return later.concat(earlier);
+  }
   function monthGrid(year, month) {
     var first = new Date(year, month - 1, 1).getDay();
     var count = new Date(year, month, 0).getDate();
@@ -180,17 +227,11 @@
     for (var b = 0; b < first; b++) cells += '<div class="day empty"></div>';
     for (var d = 1; d <= count; d++) {
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-      var hit = null;
-      var extra = [];
-      (data.dates || []).forEach(function (item) {
-        if (item.date === key) extra.push(item.label);
-      });
-      (data.news || []).concat(data.fundraisers || []).forEach(function (item) { if (item.cal === key) hit = item; });
-      if (hit) {
-        cells += '<div class="day mark" data-id="' + esc(hit.id) + '"><b>' + d + '</b><span contenteditable="true">' + esc(hit.calLabel || hit.title) + "</span></div>";
-      } else if (extra.length) {
-        cells += '<div class="day mark"><b>' + d + "</b><span>" + esc(extra.join(" · ")) + "</span></div>";
-      } else cells += '<div class="day"><b>' + d + "</b></div>";
+      var items = dayItems(key);
+      var label = items.map(function (item) { return item.label; }).filter(Boolean).join(" · ");
+      var cls = "day can-edit" + (label ? " mark" : "") + (key === pickedDay ? " picked" : "");
+      cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + d + "</b>" +
+        (label ? "<span>" + esc(label) + "</span>" : "") + "</button>";
     }
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
@@ -238,8 +279,8 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = '<p class="preview-note">On the calendar, click the words in a blue square and type.</p>' +
-        [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]].map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
+      body = dayBox() +
+        monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;
   }
@@ -368,6 +409,51 @@
     if (pick) {
       harvest();
       view = pick.getAttribute("data-view");
+      draw();
+      return;
+    }
+    var dayBtn = event.target.closest("button.day");
+    if (dayBtn && dayBtn.getAttribute("data-date")) {
+      pickedDay = dayBtn.getAttribute("data-date");
+      draw();
+      var open = document.getElementById("day-edit");
+      if (open) open.scrollIntoView({ behavior: "smooth", block: "start" });
+      var typed = document.getElementById("day-new");
+      if (typed) typed.focus();
+      return;
+    }
+    if (event.target.id === "day-add") {
+      var added = (document.getElementById("day-new").value || "").trim();
+      if (!pickedDay) return;
+      if (!added) { say("Type what is happening that day.", true); return; }
+      data.dates = data.dates || [];
+      data.dates.push({ date: pickedDay, label: added });
+      draw();
+      say("Added. Click Save the website.");
+      return;
+    }
+    if (event.target.classList.contains("day-update") || event.target.classList.contains("day-remove")) {
+      var row = event.target.closest(".day-row");
+      var source = row.getAttribute("data-source");
+      var id = row.getAttribute("data-id");
+      var index = Number(row.getAttribute("data-index"));
+      var label = (row.querySelector(".day-name").value || "").trim();
+      if (event.target.classList.contains("day-remove")) {
+        if (source === "date") data.dates.splice(index, 1);
+        else {
+          var cleared = (source === "fund" ? data.fundraisers : data.news).filter(function (item) { return item.id === id; })[0];
+          if (cleared) { cleared.cal = ""; cleared.calLabel = ""; }
+        }
+        say("Taken off that day. Click Save the website.");
+      } else {
+        if (!label) { say("Type what is happening.", true); return; }
+        if (source === "date") data.dates[index].label = label;
+        else {
+          var changed = (source === "fund" ? data.fundraisers : data.news).filter(function (item) { return item.id === id; })[0];
+          if (changed) changed.calLabel = label;
+        }
+        say("Changed. Click Save the website.");
+      }
       draw();
       return;
     }
