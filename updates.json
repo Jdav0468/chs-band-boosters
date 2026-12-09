@@ -49,7 +49,7 @@
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium. This concert is required. This sign-up is only for refreshments at this concert.",
       "cal": "2026-12-15",
-      "calLabel": "Winter Concert"
+      "calLabel": "Winter Band Concert"
     },
     {
       "id": "attire",
@@ -510,7 +510,7 @@
     },
     {
       "date": "2026-12-15",
-      "label": "Winter concert"
+      "label": "Winter Band Concert"
     },
     {
       "date": "2026-12-17",
@@ -583,6 +583,10 @@
     {
       "date": "2026-12-17",
       "label": "6:00-7:30 PM"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "7:00 PM-CHS Auditorium"
     }
   ],
   "panels": [
