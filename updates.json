@@ -558,7 +558,7 @@
     },
     {
       "date": "2027-05-01",
-      "label": "State solo & ensemble"
+      "label": "Solo/Small Ensemble State Festival"
     },
     {
       "date": "2027-05-04",
@@ -635,6 +635,10 @@
     {
       "date": "2027-04-27",
       "label": "5:30-8:00 PM"
+    },
+    {
+      "date": "2027-05-01",
+      "label": "MIZZOU-All Day"
     }
   ],
   "panels": [
