@@ -566,7 +566,7 @@
     },
     {
       "date": "2027-05-11",
-      "label": "Spring concert"
+      "label": "Spring High School Band Concert"
     },
     {
       "date": "2027-05-13",
@@ -643,6 +643,10 @@
     {
       "date": "2027-05-04",
       "label": "5:30-8:00 PM"
+    },
+    {
+      "date": "2027-05-11",
+      "label": "CHS Auditorium-6:30 PM"
     }
   ],
   "panels": [
