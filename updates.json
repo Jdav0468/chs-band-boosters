@@ -562,7 +562,7 @@
     },
     {
       "date": "2027-05-04",
-      "label": "Middle school rehearsal"
+      "label": "6th/7th/8th Combined Rehearsals"
     },
     {
       "date": "2027-05-11",
@@ -639,6 +639,10 @@
     {
       "date": "2027-05-01",
       "label": "MIZZOU-All Day"
+    },
+    {
+      "date": "2027-05-04",
+      "label": "5:30-8:00 PM"
     }
   ],
   "panels": [
