@@ -98,7 +98,7 @@
       "onHome": true,
       "homeText": "4:00 to 8:00 PM at 715 N Belt Highway. Use code RVCR6D7 for pickup, or show the flyer.",
       "cal": "2027-01-08",
-      "calLabel": "Chipotle 4\u20138"
+      "calLabel": "Chipotle"
     },
     {
       "id": "cookie",
@@ -504,7 +504,7 @@
     },
     {
       "date": "2026-12-12",
-      "label": "All-District concert"
+      "label": "All-District"
     },
     {
       "date": "2026-12-15",
