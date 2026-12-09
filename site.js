@@ -211,6 +211,14 @@
     var calMonths = document.getElementById("cal-months");
     if (calMonths) {
       var months = [[2026, 7], [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5]];
+      Object.keys(marked).forEach(function (key) {
+        var y = Number(key.slice(0, 4));
+        var m = Number(key.slice(5, 7));
+        if (!y || !m) return;
+        var found = months.some(function (pair) { return pair[0] === y && pair[1] === m; });
+        if (!found) months.push([y, m]);
+      });
+      months.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
       calMonths.innerHTML = months.map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
     }
 
