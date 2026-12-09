@@ -173,6 +173,39 @@
     var news = data.news || [];
     var funds = data.fundraisers || [];
     var marked = marks(data);
+    var storeUrl = safeLink(data.storeUrl);
+    var storeOpen = !!data.storeOpen && !!storeUrl;
+    document.querySelectorAll("a.store").forEach(function (link) {
+      link.setAttribute("href", storeOpen ? storeUrl : "parents.html#store");
+    });
+    var homeStore = document.getElementById("store-home");
+    if (homeStore) {
+      homeStore.setAttribute("href", storeOpen ? storeUrl : "parents.html#store");
+      homeStore.textContent = storeOpen ? "Open the band store" : "Band store is closed";
+    }
+    var storeNote = document.getElementById("store-note");
+    if (storeNote) {
+      storeNote.textContent = storeOpen
+        ? "The band store is open. Membership, shirts, and other band payments are paid here."
+        : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. Membership, shirts, and other band payments are paid there when it is open.";
+      var storeLink = document.getElementById("store-note-link");
+      if (storeOpen) {
+        if (!storeLink) {
+          storeLink = document.createElement("p");
+          storeLink.id = "store-note-link";
+          storeNote.insertAdjacentElement("afterend", storeLink);
+        }
+        storeLink.innerHTML = '<a href="' + esc(storeUrl) + '">Open the band store</a>';
+      } else if (storeLink) {
+        storeLink.remove();
+      }
+    }
+    var storeStart = document.getElementById("store-start");
+    if (storeStart) {
+      storeStart.innerHTML = storeOpen
+        ? '<a href="' + esc(storeUrl) + '">Pay the $15 membership</a> if you want to vote at meetings. It is optional.'
+        : "Family membership is $15 if you want to vote at meetings. It is optional. It is paid on the band store. The store is closed right now.";
+    }
 
     var newsList = document.getElementById("news-list");
     if (newsList) {
