@@ -599,9 +599,9 @@
     {
       "id": "calendar",
       "title": "Calendar",
-      "text": "The band calendar file is on Google Drive. The dates already posted are also on this site.",
-      "link": "https://drive.google.com/file/d/1czCVv3fUxLzAjoUHKW3lJJp9LDQj2P4-/view",
-      "linkLabel": "Open the band calendar"
+      "text": "Add the band dates to your phone from the calendar page. Google Calendar and Apple Calendar can both subscribe.",
+      "link": "https://centralbandboosters.org/calendar.html#subscribe",
+      "linkLabel": "Add the calendar"
     },
     {
       "id": "payments",
