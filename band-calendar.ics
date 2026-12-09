@@ -376,7 +376,7 @@ UID:2026-12-07-chs-band-meeting-5-30@centralbandboosters.org
 DTSTAMP:20261209T103929Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
-SUMMARY:CHS Band: Booster meeting
+SUMMARY:CHS Band: Booster meeting 5:30 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-08-chs-band-jazz-lab-6-30am-7th-grade-5-30-6-30-8th@centralbandboosters.org
@@ -397,35 +397,35 @@ UID:2026-12-12-chs-band-all-district-concert-all-district@centralbandboosters.or
 DTSTAMP:20261209T103929Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
-SUMMARY:CHS Band: All-District concert · All-District
+SUMMARY:CHS Band: All-District 7:30 AM, 5:30 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15-chs-band-winter-concert@centralbandboosters.org
 DTSTAMP:20261209T103929Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
-SUMMARY:CHS Band: Winter concert
+SUMMARY:CHS Band: Winter concert 7:00 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17-chs-band-jazz-concert@centralbandboosters.org
 DTSTAMP:20261209T103929Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
-SUMMARY:CHS Band: Jazz concert
+SUMMARY:CHS Band: Jazz concert 6:00-7:30 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-chs-band-meeting-5-30@centralbandboosters.org
 DTSTAMP:20261209T110700Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
-SUMMARY:CHS Band: Booster meeting
+SUMMARY:CHS Band: Booster meeting 5:30 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-08-chs-band-chipotle-4-8@centralbandboosters.org
 DTSTAMP:20261209T103929Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-SUMMARY:CHS Band: Chipotle 4–8
+SUMMARY:CHS Band: Chipotle 4:00-8:00 PM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-27-chs-band-all-state@centralbandboosters.org
