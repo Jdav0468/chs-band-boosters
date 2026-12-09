@@ -87,7 +87,9 @@
       : "<h3>" + esc(item.title) + "</h3>";
     var pic = "";
     if (item.image && String(item.image).indexOf("images/") === 0) {
-      pic = '<img class="flyer" src="' + esc(item.image) + '" alt="">';
+      var file = esc(item.image);
+      pic = '<a href="' + file + '" target="_blank" rel="noopener"><img class="flyer" src="' + file + '" alt="' + esc(item.title) + ' flyer"></a>' +
+        '<p><a href="' + file + '" target="_blank" rel="noopener">Open, save, or share the flyer</a></p>';
     }
     return '<article class="card" id="' + esc(item.id) + '">' +
       '<p class="kicker">' + esc(item.when) + "</p>" + title +
