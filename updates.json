@@ -554,7 +554,7 @@
     },
     {
       "date": "2027-04-27",
-      "label": "Middle school rehearsal"
+      "label": "6th/7th/8th Combined Rehearsals"
     },
     {
       "date": "2027-05-01",
@@ -631,6 +631,10 @@
     {
       "date": "2027-03-24",
       "label": "Platte County High Schoool-TBD"
+    },
+    {
+      "date": "2027-04-27",
+      "label": "5:30-8:00 PM"
     }
   ],
   "panels": [
