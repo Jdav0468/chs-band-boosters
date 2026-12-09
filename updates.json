@@ -530,7 +530,7 @@
     },
     {
       "date": "2027-01-29",
-      "label": "All-State"
+      "label": "MMEA Conference"
     },
     {
       "date": "2027-01-30",
@@ -598,6 +598,10 @@
     },
     {
       "date": "2027-01-28",
+      "label": "Tan-Tar-A"
+    },
+    {
+      "date": "2027-01-29",
       "label": "Tan-Tar-A"
     }
   ],
