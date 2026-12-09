@@ -178,7 +178,23 @@ button.share-fund, a.share-fund {
 }
 .home-links { margin: 0 0 16px; }
 .home-links a { color: var(--navy); font-weight: 700; }
-.home-soon { display: grid; gap: 10px; max-width: 640px; }
+.home-soon { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.home-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 22px 0 8px;
+}
+.home-bar p { margin: 0; max-width: 28rem; }
+.home-bar .actions { margin: 0; }
+.home-bar .action { background: transparent; color: #fff; border-color: rgba(255,255,255,0.75); }
+.home-bar .action.solid { background: #fff; color: var(--navy); border-color: #fff; }
 article.card, .panel {
   background: #fff;
   border: 1px solid #e1e8f4;
