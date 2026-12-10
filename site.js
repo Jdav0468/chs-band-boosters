@@ -379,6 +379,19 @@
       monthBox.innerHTML = lines.join("");
     }
 
+    var mailBox = document.getElementById("boosters-email");
+    var mailList = (data.emails || []).filter(function (item) { return item.address; });
+    if (mailBox && mailList.length) {
+      mailBox.innerHTML = mailList.map(function (item) {
+        var who = mailList.length > 1 && item.label ? "<b>" + esc(item.label) + "</b>" : "";
+        return "<p>" + who + '<a class="mail" href="mailto:' + esc(item.address) + '">' + esc(item.address) + "</a></p>";
+      }).join("");
+      var first = mailList[0].address;
+      document.querySelectorAll("footer a[href^='mailto:']").forEach(function (link) {
+        link.href = "mailto:" + first;
+        link.textContent = first;
+      });
+    }
     var directors = document.getElementById("directors");
     if (directors && data.directors && data.directors.length) {
       directors.innerHTML = data.directors.map(function (item) {
