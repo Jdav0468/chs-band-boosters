@@ -468,6 +468,7 @@
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
+        ["homeIntro", "The opening paragraph on the home page", 5],
         ["homeLine", "The sentence in the blue bar on the home page", 2]
       ]) + '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
