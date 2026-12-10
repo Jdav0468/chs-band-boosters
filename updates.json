@@ -52,7 +52,8 @@
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium.",
       "cal": "2026-12-15",
-      "calLabel": "Winter Band Concert"
+      "calLabel": "Winter Band Concert",
+      "calNote": "7:00 PM: CHS Auditorium"
     },
     {
       "id": "jazz",
@@ -506,7 +507,8 @@
     },
     {
       "date": "2026-12-15",
-      "label": "Winter Band Concert"
+      "label": "Winter Band Concert",
+      "note": "7:00 PM: CHS Auditorium"
     },
     {
       "date": "2026-12-17",
@@ -571,10 +573,6 @@
     {
       "date": "2026-12-17",
       "label": "6:00-7:30 PM"
-    },
-    {
-      "date": "2026-12-15",
-      "label": "7:00 PM-CHS Auditorium"
     },
     {
       "date": "2026-12-17",
