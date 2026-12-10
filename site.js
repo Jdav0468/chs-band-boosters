@@ -406,15 +406,33 @@
     var homeNews = document.getElementById("home-news");
     var announce = document.getElementById("home-announce");
     if (homeNews) {
-      var items = news.filter(current).sort(bySoonest);
-      if (!items.length) {
+      var soonest = todayKey();
+      var keys = Object.keys(marked).filter(function (key) {
+        var mark = marked[key];
+        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= soonest && mark && mark.band;
+      }).sort();
+      function storyForHome(href) {
+        if (!href || href.indexOf("#") < 0) return null;
+        var id = href.split("#")[1];
+        var pool = href.indexOf("fundraising") === 0 ? funds : news;
+        return pool.filter(function (item) { return item.id === id; })[0] || null;
+      }
+      if (!keys.length) {
         if (announce) announce.hidden = true;
         homeNews.innerHTML = "";
       } else {
         if (announce) announce.hidden = false;
-        homeNews.innerHTML = items.map(function (item) {
-          var blurb = item.homeText || String(item.text || "").split(/\n\n/)[0];
-          return '<article class="card"><p class="kicker">' + esc(item.when) + '</p><h3><a href="news.html#' + esc(item.id) + '">' + esc(item.title) + '</a></h3>' + (blurb ? "<p>" + esc(blurb) + "</p>" : "") + "</article>";
+        homeNews.innerHTML = keys.map(function (key) {
+          var mark = marked[key];
+          var story = storyForHome(mark.href);
+          var title = story ? story.title : mark.label;
+          var href = mark.href || "calendar.html";
+          var blurb = story && story.homeText ? story.homeText : "";
+          var parts = key.split("-");
+          var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+          var dayName = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
+          var when = dayName + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
+          return '<article class="card"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + (blurb ? "<p>" + esc(blurb) + "</p>" : "") + "</article>";
         }).join("");
       }
     }
