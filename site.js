@@ -200,6 +200,18 @@
       if (el && copy[key]) el.textContent = copy[key];
     }
     putText("home-line", "homeLine");
+    putText("changes-note", "changesNote");
+    var marching = document.getElementById("marching");
+    var marchingCopy = document.getElementById("marching-copy");
+    if (marching && marchingCopy) {
+      if (copy.marching) {
+        marching.hidden = false;
+        marchingCopy.innerHTML = paragraphs(copy.marching);
+      } else {
+        marching.hidden = true;
+        marchingCopy.innerHTML = "";
+      }
+    }
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
     putText("director-note", "directorNote");
