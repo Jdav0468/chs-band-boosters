@@ -48,6 +48,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  color: #fff;
   font-size: 20px;
   font-weight: 750;
   letter-spacing: 0;
