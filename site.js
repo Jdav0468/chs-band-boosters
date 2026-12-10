@@ -416,6 +416,16 @@
       }
     }
 
+    var letterList = document.getElementById("letter-list");
+    if (letterList) {
+      var letters = data.newsletters || [];
+      letterList.innerHTML = letters.length ? letters.map(function (item) {
+        var href = safeLink(item.link);
+        var open = href ? '<p><a class="help-link" href="' + esc(href) + '" target="_blank" rel="noopener">Open the newsletter</a></p>' : "";
+        return '<article class="card"><p class="kicker">' + esc(item.when || "") + "</p><h2>" + esc(item.title || "Newsletter") + "</h2>" + open + "</article>";
+      }).join("") : "<p>The next newsletter will be posted here.</p>";
+    }
+
     var homeCal = document.getElementById("home-cal");
     if (homeCal) homeCal.innerHTML = monthBlock(2026, 12, marked);
 
