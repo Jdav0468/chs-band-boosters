@@ -177,7 +177,48 @@
       '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div></section>";
   }
 
+  function fillCopy(data) {
+    var copy = data.copy || {};
+    function putText(id, key) {
+      var el = document.getElementById(id);
+      if (el && copy[key]) el.textContent = copy[key];
+    }
+    putText("home-line", "homeLine");
+    putText("calendar-line", "calendarLine");
+    putText("board-note", "boardNote");
+    putText("director-note", "directorNote");
+    putText("facebook-join", "facebookNote");
+    var about = document.getElementById("about-copy");
+    if (about && copy.about) about.innerHTML = paragraphs(copy.about);
+    var rules = document.getElementById("concert-rules");
+    if (rules && copy.concert) {
+      rules.innerHTML = String(copy.concert).split(/\n+/).filter(Boolean).map(function (line) {
+        return "<li>" + esc(line) + "</li>";
+      }).join("");
+    }
+    if (copy.facebookUrl && /^https:\/\//i.test(copy.facebookUrl)) {
+      document.querySelectorAll("a.fb").forEach(function (link) { link.href = copy.facebookUrl; });
+    }
+    var schoolName = document.getElementById("school-name");
+    if (schoolName && copy.schoolName) schoolName.textContent = copy.schoolName;
+    var schoolAddress = document.getElementById("school-address");
+    if (schoolAddress && copy.schoolAddress) {
+      schoolAddress.innerHTML = esc(copy.schoolAddress).replace(/\n/g, "<br>");
+    }
+    var schoolUrl = document.getElementById("school-url");
+    if (schoolUrl && copy.schoolUrl && /^https:\/\//i.test(copy.schoolUrl)) {
+      schoolUrl.href = copy.schoolUrl;
+      schoolUrl.textContent = String(copy.schoolUrl).replace(/^https?:\/\//, "");
+    }
+    if (copy.schoolName || copy.schoolAddress) {
+      var place = [copy.schoolName, String(copy.schoolAddress || "").replace(/\n+/g, ", ")].filter(Boolean).join(", ");
+      document.querySelectorAll(".footer-school").forEach(function (el) { el.textContent = place; });
+    }
+    var tag = document.querySelector(".brand small");
+    if (tag && copy.tagline) tag.textContent = copy.tagline;
+  }
   function paint(data) {
+    fillCopy(data);
     var news = data.news || [];
     var funds = data.fundraisers || [];
     window.__chsFunds = funds;
