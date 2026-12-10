@@ -184,6 +184,7 @@
       if (el && copy[key]) el.textContent = copy[key];
     }
     putText("home-line", "homeLine");
+    putText("home-intro", "homeIntro");
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
     putText("director-note", "directorNote");
@@ -231,6 +232,18 @@
       if (storeOpen) link.classList.remove("closed");
       else link.classList.add("closed");
     });
+    var homeMember = document.getElementById("home-member");
+    if (homeMember) {
+      homeMember.textContent = storeOpen
+        ? "Family membership is $15. It is optional. Members can vote at meetings. Pay it on the band store."
+        : "Family membership is $15. It is optional. Members can vote at meetings. The band store is closed right now, so membership cannot be paid until the store opens.";
+    }
+    var homeBoard = document.getElementById("home-board");
+    if (homeBoard && data.people && data.people.length) {
+      homeBoard.innerHTML = data.people.map(function (item) {
+        return "<div><b>" + esc(item.name) + "</b><span>" + esc(item.role) + "</span></div>";
+      }).join("");
+    }
     var homeStore = document.getElementById("store-home");
     if (homeStore) {
       homeStore.setAttribute("href", storeOpen ? storeUrl : "parents.html#store");
