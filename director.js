@@ -4,6 +4,13 @@
   var PASS = "f5d8bc512525869da95598b9cdf947bd36f8708b6f7bd01a8278c43c53ad728a";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var data = { dates: [] };
+  var loadedCanon = "";
+  function canon(text) {
+    try { return JSON.stringify(JSON.parse(text)); } catch (err) { return ""; }
+  }
+  function decode64(b64) {
+    return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
+  }
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -297,7 +304,15 @@
       say("Those letters did not work. Do the steps, then click Save this date again.", true);
       return false;
     }
-    var sha = (await current.json()).sha;
+    var file = await current.json();
+    if (path === "updates.json") {
+      var remote = decode64(file.content);
+      if (loadedCanon && canon(remote) !== loadedCanon) {
+        say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
+        return false;
+      }
+    }
+    var sha = file.sha;
     var put = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, {
       method: "PUT",
       headers: headers,
@@ -324,6 +339,7 @@
     say("Saving. Please wait.");
     var body = JSON.stringify(data, null, 2) + "\n";
     if (!await putFile("updates.json", body, "Update the band calendar")) return false;
+    loadedCanon = canon(body);
     if (!await putFile("band-calendar.ics", ics(), "Update the band calendar file")) return false;
     document.getElementById("key-setup").hidden = true;
     say("Saved. The website will show it in about a minute.");
@@ -402,8 +418,9 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-director-ok")) unlock();
-  fetch("updates.json?v=33", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
-    data = json;
+  fetch("updates.json?v=34", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
+    loadedCanon = canon(text);
+    data = JSON.parse(text);
     if (!data.dates) data.dates = [];
     if (!document.getElementById("ready").hidden) draw();
   });
