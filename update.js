@@ -552,11 +552,6 @@
     harvest();
     putData();
   });
-  document.getElementById("forget").addEventListener("click", function () {
-    localStorage.removeItem(KEY);
-    document.getElementById("key-setup").hidden = false;
-    say("This computer was reset. Click Save and follow the steps.");
-  });
   document.getElementById("preview").addEventListener("change", function (event) {
     if (!event.target.classList || !event.target.classList.contains("f-date")) return;
     var card = event.target.closest("article");
