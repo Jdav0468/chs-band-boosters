@@ -151,26 +151,46 @@
   }
   function marks(data) {
     var out = {};
-    function put(date, label, href, school, note) {
+    function put(date, label, href, school, extra) {
       if (!date || !label) return;
-      note = String(note || "").trim();
+      extra = extra || {};
       var prev = out[date];
+      function addBit(key, value) {
+        value = String(value || "").trim();
+        if (!value) return;
+        if (!prev[key]) prev[key] = value;
+        else if (prev[key].indexOf(value) === -1) prev[key] += " · " + value;
+      }
       if (!prev) {
-        out[date] = { href: href || "", label: label, school: !!school, band: !school, note: note };
+        out[date] = {
+          href: href || "",
+          label: label,
+          school: !!school,
+          band: !school,
+          time: String(extra.time || "").trim(),
+          location: String(extra.location || "").trim(),
+          note: String(extra.note || "").trim()
+        };
         return;
       }
       prev.label = fold(prev.label, label);
       if (href) prev.href = href;
       if (school) prev.school = true;
       else prev.band = true;
-      if (note && (!prev.note || prev.note.indexOf(note) === -1)) prev.note = prev.note ? prev.note + " · " + note : note;
+      addBit("time", extra.time);
+      addBit("location", extra.location);
+      addBit("note", extra.note);
     }
     (data.dates || []).forEach(function (item) {
-      put(item.date, item.label, "", !!item.school, item.note);
+      put(item.date, item.label, "", !!item.school, { time: item.time, location: item.location, note: item.note });
     });
     function add(item, page) {
       if (!item.cal) return;
-      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false, item.calNote);
+      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false, {
+        time: item.calTime,
+        location: item.calLocation,
+        note: item.calNote
+      });
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
@@ -537,7 +557,8 @@
           var mark = marked[key];
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + (mark.note ? "<small>" + esc(mark.note) + "</small>" : "") + "</span>";
+            var detail = [mark.time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
+            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
             if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
           } else {

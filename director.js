@@ -288,7 +288,11 @@
       lines.push("DTSTAMP:" + stamp());
       lines.push("DTSTART;VALUE=DATE:" + date.replace(/-/g, ""));
       lines.push("DTEND;VALUE=DATE:" + nextDay(date));
-      lines.push("SUMMARY:" + (school ? "School: " : "CHS Band: ") + String(label).replace(/[,;\\]/g, " "));
+      var match = (data.dates || []).filter(function (item) {
+        return item.date === date && item.label === label;
+      })[0];
+      var extra = match ? [match.time, match.location, match.note].filter(Boolean).join(". ") : "";
+      lines.push("SUMMARY:" + (school ? "School: " : "CHS Band: ") + String(label).replace(/[,;\\]/g, " ") + (extra ? " " + extra.replace(/[,;\\]/g, " ") : ""));
       lines.push("END:VEVENT");
     }
     rows().forEach(function (item) { add(item.date, item.label); });
