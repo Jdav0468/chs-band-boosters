@@ -214,6 +214,16 @@
         box.innerHTML = "";
       }
     });
+    var musicUrl = String(copy.marchingMusic || "").trim();
+    document.querySelectorAll(".marching-music").forEach(function (el) {
+      if (/^https?:\/\//i.test(musicUrl)) {
+        el.hidden = false;
+        el.innerHTML = 'This year\'s music is ready. <a href="' + esc(musicUrl) + '">Open the marching music</a>. If you are not sure which part to play, ask a director.';
+      } else {
+        el.hidden = true;
+        el.innerHTML = "";
+      }
+    });
     var yearBox = document.getElementById("year-copy");
     if (yearBox && copy.year) yearBox.innerHTML = paragraphs(copy.year);
     putText("calendar-line", "calendarLine");
