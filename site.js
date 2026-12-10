@@ -351,7 +351,9 @@
       var noteHtml = notes.map(function (item) {
         return '<section class="panel"><h2>' + esc(item.title) + "</h2>" + paragraphs(item.text) + linkHtml(item) + "</section>";
       }).join("");
-      panels.innerHTML = noteHtml + data.panels.map(function (item) {
+      panels.innerHTML = noteHtml + data.panels.filter(function (item) {
+        return item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
+      }).map(function (item) {
         if (item.id === "month") {
           return '<section class="panel"><h2>' + esc(item.title) + '</h2><div id="this-month"></div></section>';
         }
@@ -415,7 +417,7 @@
     }
     var concertBox = document.getElementById("concert-list");
     if (concertBox) {
-      concertBox.innerHTML = '<p>Times and places are on the <a href="calendar.html">dates page</a>.</p>';
+      concertBox.innerHTML = '<p>Times and places are on the <a href="calendar.html">Calendar page</a>.</p>';
     }
 
     if (data.helpUrl) {
