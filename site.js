@@ -516,13 +516,28 @@
       var now = new Date();
       var year = now.getFullYear();
       var month = now.getMonth() + 1;
-      var later = [];
-      var earlier = [];
-      months.forEach(function (pair) {
-        if (pair[0] > year || (pair[0] === year && pair[1] >= month)) later.push(pair);
-        else earlier.push(pair);
+      var shown = 0;
+      months.forEach(function (pair, index) {
+        if (pair[0] < year || (pair[0] === year && pair[1] <= month)) shown = index;
       });
-      calMonths.innerHTML = later.concat(earlier).map(function (pair) { return monthBlock(pair[0], pair[1], marked); }).join("");
+      function drawMonth() {
+        var pair = months[shown];
+        calMonths.innerHTML =
+          '<div class="month-nav">' +
+          '<button type="button" class="month-btn" id="month-prev"' + (shown === 0 ? " disabled" : "") + ">Previous month</button>" +
+          '<button type="button" class="month-btn" id="month-next"' + (shown === months.length - 1 ? " disabled" : "") + ">Next month</button>" +
+          "</div>" +
+          monthBlock(pair[0], pair[1], marked);
+        var prev = document.getElementById("month-prev");
+        var next = document.getElementById("month-next");
+        if (prev) prev.addEventListener("click", function () {
+          if (shown > 0) { shown -= 1; drawMonth(); }
+        });
+        if (next) next.addEventListener("click", function () {
+          if (shown < months.length - 1) { shown += 1; drawMonth(); }
+        });
+      }
+      drawMonth();
     }
 
     var panels = document.getElementById("parent-panels");
