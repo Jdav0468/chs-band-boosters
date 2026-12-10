@@ -497,7 +497,7 @@
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6]
-      ]) + '<p class="preview-note">The home page lists upcoming band dates, soonest first. A meeting shows on its own date. It does not jump ahead of earlier events. School district days are not listed there. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">The home page lists the next 5 band dates, soonest first. A meeting shows on its own date. It does not jump ahead of earlier events. School district days are not listed there. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
