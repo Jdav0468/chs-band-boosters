@@ -184,7 +184,33 @@ button.share-fund, a.share-fund {
 }
 .home-links { margin: 0 0 16px; }
 .home-links a { color: var(--navy); font-weight: 700; }
+.home-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.home-open h2,
+#home-announce > h2,
+#home-letter > h2 {
+  display: inline-block;
+  border-bottom: 3px solid #d4a017;
+  padding-bottom: 2px;
+}
 .home-soon { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.home-soon .card.next-event {
+  grid-column: 1 / -1;
+  background: #fff8e8;
+  border-top: 4px solid #d4a017;
+  padding: 18px 20px;
+}
+.home-soon .card.next-event h3 { font-size: 26px; }
+.home-soon .card.next-event .kicker { color: #8a6410; font-size: 13px; }
+.home-soon .card.next-event p { font-size: 16px; }
 .home-bar {
   display: flex;
   flex-wrap: wrap;

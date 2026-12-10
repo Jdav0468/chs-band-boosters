@@ -444,7 +444,7 @@
         homeNews.innerHTML = "";
       } else {
         if (announce) announce.hidden = false;
-        homeNews.innerHTML = keys.map(function (key) {
+        homeNews.innerHTML = keys.map(function (key, index) {
           var mark = marked[key];
           var story = storyForHome(mark.href);
           var title = story ? story.title : mark.label;
@@ -454,7 +454,8 @@
           var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
           var dayName = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
           var when = dayName + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
-          return '<article class="card"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + (blurb ? "<p>" + esc(blurb) + "</p>" : "") + "</article>";
+          var featured = index === 0 ? " next-event" : "";
+          return '<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + (blurb ? "<p>" + esc(blurb) + "</p>" : "") + "</article>";
         }).join("");
       }
     }
