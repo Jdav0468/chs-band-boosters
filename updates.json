@@ -796,5 +796,19 @@
       "label": "Boosters",
       "address": "info@centralbandboosters.org"
     }
-  ]
+  ],
+  "copy": {
+    "tagline": "Central High School \u00b7 St. Joseph, Missouri",
+    "homeLine": "Parents who raise money, show up, and back the band.",
+    "about": "The CHS Band Boosters are families who work together to raise money and support the Central bands: marching band, concert band, jazz, and middle school band. The money pays for trips, equipment, and other band needs the school district may not cover.\n\nFamilies are welcome at booster meetings. You can sign up to help, help with a fundraiser, or use RaiseRight. The board and committee chairs are on the Contacts page.",
+    "concert": "Students wear concert black unless an update says otherwise.\nFamilies sit in the auditorium. Seats are not reserved.\nConcerts at Central are free.",
+    "facebookNote": "It is private. Answer the question to get in.",
+    "facebookUrl": "https://www.facebook.com/groups/1483247485289853",
+    "schoolName": "Central High School",
+    "schoolAddress": "2602 Edmond Street\nSaint Joseph, MO 64501",
+    "schoolUrl": "https://central.sjsd.k12.mo.us",
+    "boardNote": "Use the boosters email. Personal phone numbers are not listed here.",
+    "directorNote": "Questions about music, attendance, and call times go to the directors at the school. Booster questions go to the email above.",
+    "calendarLine": "A blue day has something on it."
+  }
 }
