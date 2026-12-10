@@ -65,7 +65,8 @@
       "onHome": true,
       "homeText": "6:00 to 7:30 PM in the CHS Auditorium.",
       "cal": "2026-12-17",
-      "calLabel": "Winter Jazz Concert"
+      "calLabel": "Winter Jazz Concert",
+      "calNote": "6:00-7:30 PM: CHS Auditorium"
     }
   ],
   "fundraisers": [
@@ -512,7 +513,8 @@
     },
     {
       "date": "2026-12-17",
-      "label": "Winter Jazz Concert"
+      "label": "Winter Jazz Concert",
+      "note": "6:00-7:30 PM: CHS Auditorium"
     },
     {
       "date": "2027-01-11",
@@ -569,14 +571,6 @@
     {
       "date": "2027-05-13",
       "label": "6th/7th/8th Spring Band Concert"
-    },
-    {
-      "date": "2026-12-17",
-      "label": "6:00-7:30 PM"
-    },
-    {
-      "date": "2026-12-17",
-      "label": "6:00 PM-CHS Auditorium"
     },
     {
       "date": "2027-01-27",
