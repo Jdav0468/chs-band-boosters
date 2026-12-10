@@ -476,7 +476,8 @@
     },
     {
       "date": "2026-12-05",
-      "label": "All-State Band Auditions-All Day"
+      "label": "All-State Band Auditions",
+      "note": "All Day: Hickman High School"
     },
     {
       "date": "2026-12-08",
@@ -491,7 +492,7 @@
     {
       "date": "2026-12-08",
       "label": "7th/8th combined rehearsals",
-      "note": "8th Grade: 7:00-8:00 PM"
+      "note": "7th Grade: 5:30-6:30 PM"
     },
     {
       "date": "2026-12-10",
@@ -564,10 +565,6 @@
     {
       "date": "2027-05-13",
       "label": "6th/7th/8th Spring Band Concert"
-    },
-    {
-      "date": "2026-12-05",
-      "label": "Hickman High School"
     },
     {
       "date": "2026-12-12",
