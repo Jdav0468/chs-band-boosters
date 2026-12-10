@@ -15,7 +15,10 @@
 
   function paragraphs(text) {
     return String(text || "").split(/\n\n+/).filter(Boolean).map(function (p) {
-      return "<p>" + esc(p) + "</p>";
+      var html = esc(p).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, function (mail) {
+        return '<a href="mailto:' + mail + '">' + mail + "</a>";
+      });
+      return "<p>" + html + "</p>";
     }).join("");
   }
 
