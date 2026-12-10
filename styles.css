@@ -545,3 +545,16 @@ footer p { margin: 0 0 6px; }
   .day span { display: none; }
   .day.mark span { display: block; }
 }
+
+body.easy textarea[data-copy],
+body.easy input[data-copy] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 10px;
+  font: inherit;
+  font-size: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
