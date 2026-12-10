@@ -123,12 +123,28 @@
     var time = timePhrase(item.homeText) || timePhrase(item.text);
     return time ? label + " " + time : label;
   }
+  function plainLabel(text) {
+    return String(text || "").toLowerCase().replace(/[·•|]/g, " ").replace(/[–—-]/g, "-").replace(/\s+/g, " ").trim();
+  }
+  function labelWords(text) {
+    return plainLabel(text).split(" ").filter(Boolean);
+  }
+  function covers(hay, needle) {
+    var bag = labelWords(hay);
+    return labelWords(needle).every(function (word) {
+      var index = bag.indexOf(word);
+      if (index < 0) return false;
+      bag.splice(index, 1);
+      return true;
+    });
+  }
   function fold(prev, label) {
     if (!prev) return label;
-    var oldText = prev.toLowerCase();
-    var newText = label.toLowerCase();
-    if (oldText.indexOf(newText) !== -1) return prev;
-    if (newText.indexOf(oldText) !== -1) return label;
+    if (!label) return prev;
+    var same = covers(prev, label) && covers(label, prev);
+    if (same) return label.length < prev.length ? label : prev;
+    if (covers(prev, label)) return prev;
+    if (covers(label, prev)) return label;
     return label + " · " + prev;
   }
   function marks(data) {
@@ -137,7 +153,7 @@
       if (!item.date || !item.label) return;
       var prev = out[item.date];
       if (!prev) out[item.date] = { href: "", label: item.label };
-      else if (prev.label.indexOf(item.label) === -1) prev.label = prev.label + " · " + item.label;
+      else out[item.date].label = fold(prev.label, item.label);
     });
     function add(item, page) {
       if (!item.cal) return;
