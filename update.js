@@ -494,8 +494,7 @@
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
-        ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6],
-        ["homeLine", "The sentence in the blue bar on the home page", 2]
+        ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6]
       ]) + '<p class="preview-note">Current announcements show on the home page. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
