@@ -592,6 +592,7 @@ body.easy input[data-copy] {
   border-left: 4px solid var(--navy);
   padding: 12px 14px 14px;
 }
+#home-member.next-meet { margin: 0 0 18px; }
 .next-meet h2 { margin-bottom: 6px; }
 .next-meet p { margin: 4px 0 0; }
 .next-meet .help-list { margin: 0; padding-left: 1.15em; }
