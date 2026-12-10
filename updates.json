@@ -763,5 +763,31 @@
       "src": "images/regiment.png",
       "caption": "Blue and White Regiment logo"
     }
+  ],
+  "directors": [
+    {
+      "id": "lynnea",
+      "name": "Lynnea Wootten",
+      "role": "Director of Bands at Central High School",
+      "email": "LynneaWootten@sjsd.k12.mo.us"
+    },
+    {
+      "id": "chad",
+      "name": "Chad Lippincott",
+      "role": "Assistant Director of Bands at Central High School. Also teaches middle school band and percussion and jazz ensembles.",
+      "email": "ChadLippincott@sjsd.k12.mo.us"
+    },
+    {
+      "id": "alex",
+      "name": "Alex Caselman",
+      "role": "Band Director for the St. Joseph School District, serving Central High School and Oak Grove Elementary School",
+      "email": "AlexCaselman@sjsd.k12.mo.us"
+    },
+    {
+      "id": "leah",
+      "name": "Leah Meek",
+      "role": "Band Director with the St. Joseph School District, working primarily with Lafayette High School's Irish Pride Band. Formerly band director at St. Paul Lutheran School.",
+      "email": ""
+    }
   ]
 }
