@@ -578,6 +578,8 @@
 
     if (data.helpUrl) {
       document.querySelectorAll("a.help-link").forEach(function (a) {
+        var current = a.getAttribute("href") || "";
+        if (!/signupgenius\.com/i.test(current)) return;
         var href = safeLink(data.helpUrl);
         if (href) a.href = href;
       });
