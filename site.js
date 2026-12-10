@@ -224,6 +224,25 @@
     var funds = data.fundraisers || [];
     window.__chsFunds = funds;
     var marked = marks(data);
+    var nextMeet = document.getElementById("next-meet");
+    if (nextMeet) {
+      var meetToday = todayKey();
+      var meetKeys = Object.keys(marked).filter(function (key) {
+        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= meetToday && /booster meeting/i.test(marked[key].label || "");
+      }).sort();
+      if (!meetKeys.length) {
+        nextMeet.innerHTML = "<h2>Next booster meeting</h2><p>The next meeting is not on the calendar yet.</p>";
+      } else {
+        var meetKey = meetKeys[0];
+        var meet = marked[meetKey];
+        var meetParts = meetKey.split("-");
+        var meetNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var meetDay = meetNames[new Date(Number(meetParts[0]), Number(meetParts[1]) - 1, Number(meetParts[2])).getDay()];
+        var meetWhen = meetDay + ", " + MONTHS[Number(meetParts[1]) - 1] + " " + Number(meetParts[2]) + ", " + meetParts[0];
+        var meetTitle = meet.href ? '<a href="' + esc(meet.href) + '">' + esc(meet.label) + "</a>" : esc(meet.label);
+        nextMeet.innerHTML = "<h2>Next booster meeting</h2><p class=\"meet-when\">" + esc(meetWhen) + "</p><p>" + meetTitle + "</p>";
+      }
+    }
     var storeUrl = safeLink(data.storeUrl);
     var storeOpen = !!data.storeOpen && !!storeUrl;
     document.querySelectorAll("a.store").forEach(function (link) {
