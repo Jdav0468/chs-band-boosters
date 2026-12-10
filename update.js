@@ -4,6 +4,13 @@
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var PASS = "8f5a0e5308a0fa997c3bccd07e1a4db9c5bf16fd85d0b993cb1ec5c0d8e12067";
   var data = { helpUrl: "", news: [], fundraisers: [], notes: [] };
+  var loadedCanon = "";
+  function canon(text) {
+    try { return JSON.stringify(JSON.parse(text)); } catch (err) { return ""; }
+  }
+  function decode64(b64) {
+    return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
+  }
   var view = "home";
   var pickedDay = "";
 
@@ -512,13 +519,20 @@
       say("Those letters did not work. Do the steps under the button, then click Save again.", true);
       return;
     }
-    var sha = (await current.json()).sha;
+    var file = await current.json();
+    var remote = decode64(file.content);
+    if (loadedCanon && canon(remote) !== loadedCanon) {
+      say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
+      return;
+    }
+    var sha = file.sha;
     var put = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", {
       method: "PUT",
       headers: headers,
       body: JSON.stringify({ message: "Update the band site", content: content, sha: sha })
     });
     if (!put.ok) { say("It did not save. Wait a minute and click Save again.", true); return; }
+    loadedCanon = canon(body);
     document.getElementById("key-setup").hidden = true;
     say("Saved. The website will show it in about a minute.");
     draw();
@@ -741,7 +755,9 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
-  fetch("updates.json?v=33", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (json) {
+  fetch("updates.json?v=34", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
+    loadedCanon = canon(text);
+    var json = JSON.parse(text);
     data = json;
     if (!data.notes) data.notes = [];
     if (!data.homeNotes) data.homeNotes = [];
