@@ -469,8 +469,10 @@
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6],
+        ["changesNote", "The line under Latest dates, for when a time changes or something is called off", 2],
+        ["marching", "Marching band season. Leave this empty until the season starts. Then type rehearsal days, what to wear, and where to be. Clear it when the season is over.", 5],
         ["homeLine", "The sentence in the blue bar on the home page", 2]
-      ]) + '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">Latest dates shows the next two weeks. A date comes off the day after it happens. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
@@ -482,7 +484,7 @@
       body = copyBox([
         ["concert", "At a concert. Put one rule on each line.", 4],
         ["facebookNote", "The words after Join the parent Facebook group", 2]
-      ]) + '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
         (data.panels || []).filter(function (item) {
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
         }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
