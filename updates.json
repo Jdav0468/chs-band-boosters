@@ -846,6 +846,10 @@
       "date": "2027-05-26",
       "label": "Last day of school, 3 hour early out",
       "school": true
+    },
+    {
+      "date": "2026-12-07",
+      "label": "5:30 PM"
     }
   ],
   "panels": [
