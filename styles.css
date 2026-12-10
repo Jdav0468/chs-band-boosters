@@ -524,7 +524,7 @@ footer p { margin: 0 0 6px; }
   }
   body.easy .card.live [contenteditable="true"],
   body.easy .card.live input { font-size: 18px; }
-  .two, .cards, .logo-row, .people, .photo-grid { display: grid; grid-template-columns: 1fr; }
+  .two, .cards, .logo-row, .people, .photo-grid, .help-row { display: grid; grid-template-columns: 1fr; }
   .bar-inner { display: flex; }
   nav {
     flex: 1 0 100%;
@@ -572,4 +572,18 @@ body.easy input[data-copy] {
 .home-open h1 { margin-bottom: 10px; }
 .help-list { margin: 0 0 16px; padding-left: 1.2em; }
 .help-list li { margin: 6px 0; }
+.help-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+.next-meet {
+  background: #f4f7fd;
+  border-left: 4px solid var(--navy);
+  padding: 12px 14px 14px;
+}
+.next-meet h2 { margin-bottom: 6px; }
+.next-meet p { margin: 4px 0 0; }
+.meet-when { font-weight: 750; color: var(--navy-2); }
 .panel { border-top: 4px solid var(--navy); }
