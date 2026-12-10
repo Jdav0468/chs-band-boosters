@@ -470,7 +470,8 @@
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6],
         ["changesNote", "The line under Latest dates, for when a time changes or something is called off", 2],
-        ["marching", "Marching band season. What to bring, shoes, physicals, and music. Clear it only if that box should come off the page.", 5],
+        ["marching", "Marching band season. What to bring, shoes, and physicals. Clear it only if that box should come off the page.", 5],
+        ["marchingMusic", "Marching music link. Leave this empty until the new music is ready. Then paste the link.", 1],
         ["year", "The band year. One season in each paragraph. Dates belong on the calendar, not here.", 8],
         ["homeLine", "The sentence in the blue bar on the home page", 2]
       ]) + '<p class="preview-note">Latest dates shows the next two weeks. A date comes off the day after it happens. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
