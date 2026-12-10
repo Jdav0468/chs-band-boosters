@@ -551,7 +551,7 @@
       body = copyBox([
         ["marching", "Marching band season. What to bring, shoes, and physicals. Clear it only if that box should come off the page.", 5],
         ["marchingMusic", "Marching music link. Leave this empty until the new music is ready. Then paste the link.", 1],
-        ["year", "The band year. One season in each paragraph. Dates belong on the calendar, not here.", 8],
+        ["year", "What happens in band. Write it for a parent who is new. One idea in each paragraph. Dates belong on the calendar.", 8],
         ["concert", "At a concert. Put one rule on each line.", 4],
         ["facebookNote", "The words after Join the parent Facebook group", 2]
       ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
