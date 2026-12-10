@@ -497,6 +497,31 @@ footer p { margin: 0 0 6px; }
 .page-picks button.on { background: var(--navy); color: #fff; }
 .section { margin-top: 28px; }
 @media (max-width: 760px) {
+  body.easy header nav { display: none; }
+  body.easy .page-picks {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: #eef3fb;
+    padding: 8px 0;
+  }
+  body.easy .page-picks button {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 10px 14px;
+  }
+  body.easy .save-bar .gold-btn { display: block; width: 100%; }
+  body.easy .card.live .mini .text-btn {
+    font-size: 18px;
+    min-height: 44px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    color: var(--navy);
+  }
+  body.easy .card.live [contenteditable="true"],
+  body.easy .card.live input { font-size: 18px; }
   .two, .cards, .logo-row, .people, .photo-grid { display: grid; grid-template-columns: 1fr; }
   .bar-inner { display: flex; }
   nav {
