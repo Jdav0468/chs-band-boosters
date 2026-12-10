@@ -292,11 +292,12 @@ h3 a { text-decoration: none; }
   justify-content: flex-start;
 }
 #cal-months .day b { font-size: 14px; }
-#cal-months .day span {
+#cal-months .day small {
   display: block;
   font-size: 10px;
+  font-weight: 650;
   line-height: 1.15;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 .month-list { list-style: none; margin: 14px 0 4px; padding: 0; }
 .month-list li {

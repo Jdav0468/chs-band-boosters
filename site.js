@@ -151,24 +151,26 @@
   }
   function marks(data) {
     var out = {};
-    function put(date, label, href, school) {
+    function put(date, label, href, school, note) {
       if (!date || !label) return;
+      note = String(note || "").trim();
       var prev = out[date];
       if (!prev) {
-        out[date] = { href: href || "", label: label, school: !!school, band: !school };
+        out[date] = { href: href || "", label: label, school: !!school, band: !school, note: note };
         return;
       }
       prev.label = fold(prev.label, label);
       if (href) prev.href = href;
       if (school) prev.school = true;
       else prev.band = true;
+      if (note && (!prev.note || prev.note.indexOf(note) === -1)) prev.note = prev.note ? prev.note + " · " + note : note;
     }
     (data.dates || []).forEach(function (item) {
-      put(item.date, item.label, "", !!item.school);
+      put(item.date, item.label, "", !!item.school, item.note);
     });
     function add(item, page) {
       if (!item.cal) return;
-      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false);
+      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false, item.calNote);
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
@@ -535,7 +537,7 @@
           var mark = marked[key];
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + "</span>";
+            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + (mark.note ? "<small>" + esc(mark.note) + "</small>" : "") + "</span>";
             if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
           } else {

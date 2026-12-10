@@ -285,7 +285,8 @@
         id: item.id,
         oldDate: item.cal,
         oldLabel: item.calLabel || item.title || "",
-        show: bestLabel(item)
+        show: bestLabel(item),
+        note: item.calNote || ""
       });
     }
     (data.news || []).forEach(function (item) { addStory("news", item); });
@@ -294,7 +295,7 @@
       if (item.date !== key || !item.label) return;
       var covered = list.some(function (row) { return loose(row.oldLabel, item.label) || loose(row.show, item.label); });
       if (covered) return;
-      list.push({ source: "date", index: index, oldDate: item.date, oldLabel: item.label, show: item.label, school: !!item.school });
+      list.push({ source: "date", index: index, oldDate: item.date, oldLabel: item.label, show: item.label, note: item.note || "", school: !!item.school });
     });
     return list;
   }
@@ -305,12 +306,15 @@
     var oldLabel = rowEl.getAttribute("data-old-label");
     var newDate = (rowEl.querySelector(".day-date").value || "").trim();
     var newLabel = (rowEl.querySelector(".day-name").value || "").trim();
+    var noteEl = rowEl.querySelector(".day-note");
+    var newNote = noteEl ? noteEl.value.trim() : "";
     if (!newDate || !newLabel) return;
     if (source === "date") {
       (data.dates || []).forEach(function (item) {
         if (item.date === oldDate && item.label === oldLabel) {
           item.date = newDate;
           item.label = newLabel;
+          item.note = newNote;
         }
       });
       return;
@@ -321,12 +325,14 @@
     var previous = item.calLabel || item.title || "";
     item.cal = newDate;
     item.calLabel = newLabel;
+    item.calNote = newNote;
     if (!item.title || item.title === previous) item.title = newLabel;
     if (!item.when || /^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),/.test(item.when)) item.when = spoken(newDate);
     (data.dates || []).forEach(function (entry) {
       if (entry.date === oldDate && (entry.label === oldLabel || loose(entry.label, oldLabel) || loose(entry.label, previous))) {
         entry.date = newDate;
         entry.label = newLabel;
+        entry.note = newNote;
       }
     });
   }
@@ -360,12 +366,15 @@
       applyDayRow(rowEl);
     });
     var added = box.querySelector("#day-new");
+    var addedNote = box.querySelector("#day-new-note");
     var name = added ? added.value.trim() : "";
+    var note = addedNote ? addedNote.value.trim() : "";
     if (name && pickedDay) {
       data.dates = data.dates || [];
       var same = data.dates.some(function (item) { return item.date === pickedDay && item.label === name; });
-      if (!same) data.dates.push({ date: pickedDay, label: name });
+      if (!same) data.dates.push({ date: pickedDay, label: name, note: note });
       added.value = "";
+      if (addedNote) addedNote.value = "";
     }
     if (moved) pickedDay = moved;
   }
@@ -375,12 +384,14 @@
       return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-old-date="' + esc(item.oldDate) + '" data-old-label="' + esc(item.oldLabel) + '">' +
         '<label>Date<input class="day-date" type="date" value="' + esc(item.oldDate) + '"></label>' +
         '<label>What the calendar says<input class="day-name" value="' + esc(item.show) + '"></label>' +
+        '<label>Notes, such as a time<input class="day-note" value="' + esc(item.note || "") + '" placeholder="5:30 PM in the band room"></label>' +
         '<p class="mini"><button type="button" class="text-btn day-remove">Take this off this day</button></p></div>';
     }).join("");
     return '<section class="key-box" id="day-edit"><h2>' + esc(spoken(pickedDay)) + "</h2>" +
       (rows || "<p>Nothing is on this day yet.</p>") +
-      '<label>Add something on this day<input id="day-new" placeholder="Jazz Lab 6:30 AM"></label>' +
-      '<p class="preview-note">Change the words or the date above, then click Save the website.</p></section>';
+      '<label>Add something on this day<input id="day-new" placeholder="Booster meeting"></label>' +
+      '<label>Notes, such as a time<input id="day-new-note" placeholder="5:30 PM in the band room"></label>' +
+      '<p class="preview-note">The name shows on the day. The notes show under it. Then click Save the website.</p></section>';
   }
   function endParts() {
     var match = String(data.calendarEnd || "2027-05").match(/^(\d{4})-(\d{2})$/);
@@ -461,7 +472,9 @@
     for (var d = 1; d <= count; d++) {
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var items = dayEvents(key);
-      var label = items.map(function (item) { return item.show; }).filter(Boolean).join(" · ");
+      var label = items.map(function (item) {
+        return item.note ? item.show + " — " + item.note : item.show;
+      }).filter(Boolean).join(" · ");
       var school = items.length && items.every(function (item) { return item.school; });
       var both = items.some(function (item) { return item.school; }) && items.some(function (item) { return !item.school; });
       var cls = "day can-edit" + (label ? " mark" : "") + (school ? " school" : "") + (both ? " both" : "") + (key === pickedDay ? " picked" : "");
