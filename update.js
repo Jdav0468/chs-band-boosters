@@ -60,6 +60,7 @@
     if (kind === "panel") return "panels";
     if (kind === "person") return "people";
     if (kind === "director") return "directors";
+    if (kind === "email") return "emails";
     if (kind === "photo") return "photos";
     return "news";
   }
@@ -85,15 +86,19 @@
       var homeEl = card.querySelector(".f-home");
       var onHome = homeEl ? homeEl.checked : false;
       if (id === "new") {
-        if (!title && !text) return;
+        if (kind === "email") {
+          if (!link) return;
+        } else if (!title && !text) return;
         var made = {
-          id: (kind === "homenote" ? "home-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          id: (kind === "homenote" ? "home-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : kind === "email" ? "email-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
           link: link,
           linkLabel: link ? "Open the link" : "",
           email: kind === "director" ? link : "",
+          label: kind === "email" ? (title || "Boosters") : "",
+          address: kind === "email" ? link : "",
           onHome: onHome,
           homeText: (text || title).split("\n")[0],
           cal: picked,
@@ -116,6 +121,11 @@
         item.name = title || item.name;
         item.role = text;
         if (kind === "director") item.email = link;
+        return;
+      }
+      if (kind === "email") {
+        item.label = title || "Boosters";
+        item.address = link;
         return;
       }
       if (kind === "panel") {
@@ -169,6 +179,12 @@
         '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
         (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
         '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        moves() + "</article>";
+    }
+    if (kind === "email") {
+      return '<article class="card live" data-kind="email" data-id="' + esc(item.id) + '">' +
+        '<label>Who it is for<h3 contenteditable="true">' + esc(item.label || "Boosters") + "</h3></label>" +
+        '<label>Email address<input class="f-link" value="' + esc(item.address || "") + '"></label>' +
         moves() + "</article>";
     }
     if (kind === "person" || kind === "director") {
@@ -448,7 +464,10 @@
         }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
-      body = '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Board and committees</h2><div class="grid cards">' +
+      body = '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Boosters email</h2><div class="grid cards">' +
+        (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
+        '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
+        '<h2 class="section">Board and committees</h2><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
         '<h2 class="section">Band directors</h2><div class="grid cards">' +
@@ -825,6 +844,9 @@
     if (!data.notes) data.notes = [];
     if (!data.homeNotes) data.homeNotes = [];
     if (!data.directors) data.directors = [];
+    if (!data.emails || !data.emails.length) {
+      data.emails = [{ id: "info", label: "Boosters", address: "info@centralbandboosters.org" }];
+    }
     if (!data.storeUrl) data.storeUrl = "https://www.zeffy.com/en-US/ticketing/chs-band-store";
     showStoreSwitch();
     if (!document.getElementById("ready").hidden) draw();
