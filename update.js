@@ -468,7 +468,7 @@
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
-        ["homeIntro", "The opening paragraph on the home page", 5],
+        ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6],
         ["homeLine", "The sentence in the blue bar on the home page", 2]
       ]) + '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
@@ -480,7 +480,6 @@
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = copyBox([
-        ["about", "About the boosters. Leave a blank line between paragraphs.", 6],
         ["concert", "At a concert. Put one rule on each line.", 4],
         ["facebookNote", "The words after Join the parent Facebook group", 2]
       ]) + '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
