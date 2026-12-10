@@ -789,5 +789,12 @@
       "role": "Band Director with the St. Joseph School District, working primarily with Lafayette High School's Irish Pride Band. Formerly band director at St. Paul Lutheran School.",
       "email": "LeahMeek@sjsd.k12.mo.us"
     }
+  ],
+  "emails": [
+    {
+      "id": "info",
+      "label": "Boosters",
+      "address": "info@centralbandboosters.org"
+    }
   ]
 }
