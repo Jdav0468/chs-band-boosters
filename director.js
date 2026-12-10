@@ -244,10 +244,9 @@
     });
   }
   function unlock() {
-    document.getElementById("gate").hidden = true;
-    document.getElementById("ready").hidden = false;
     localStorage.setItem("chsband-director-ok", "1");
-    draw();
+    localStorage.setItem("chsband-edit-ok", "1");
+    location.href = "update.html";
   }
   function hex(buf) {
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
