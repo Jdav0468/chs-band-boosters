@@ -401,15 +401,19 @@
     }
 
     var homeNews = document.getElementById("home-news");
+    var announce = document.getElementById("home-announce");
     if (homeNews) {
-      var rows = [];
-      news.filter(current).forEach(function (item) {
-        rows.push('<a href="news.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
-      });
-      funds.filter(current).forEach(function (item) {
-        rows.push('<a href="fundraising.html#' + esc(item.id) + '"><span>' + esc(item.when) + "</span><strong>" + esc(item.title) + "</strong></a>");
-      });
-      homeNews.innerHTML = rows.join("");
+      var items = news.filter(current).sort(bySoonest);
+      if (!items.length) {
+        if (announce) announce.hidden = true;
+        homeNews.innerHTML = "";
+      } else {
+        if (announce) announce.hidden = false;
+        homeNews.innerHTML = items.map(function (item) {
+          var blurb = item.homeText || String(item.text || "").split(/\n\n/)[0];
+          return '<article class="card"><p class="kicker">' + esc(item.when) + '</p><h3><a href="news.html#' + esc(item.id) + '">' + esc(item.title) + '</a></h3>' + (blurb ? "<p>" + esc(blurb) + "</p>" : "") + "</article>";
+        }).join("");
+      }
     }
 
     var homeCal = document.getElementById("home-cal");
