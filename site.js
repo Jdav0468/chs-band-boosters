@@ -203,17 +203,17 @@
     }
     putText("home-line", "homeLine");
     putText("changes-note", "changesNote");
-    var marching = document.getElementById("marching");
-    var marchingCopy = document.getElementById("marching-copy");
-    if (marching && marchingCopy) {
+    document.querySelectorAll(".marching-block").forEach(function (block) {
+      var box = block.querySelector(".marching-copy");
+      if (!box) return;
       if (copy.marching) {
-        marching.hidden = false;
-        marchingCopy.innerHTML = paragraphs(copy.marching);
+        block.hidden = false;
+        box.innerHTML = paragraphs(copy.marching);
       } else {
-        marching.hidden = true;
-        marchingCopy.innerHTML = "";
+        block.hidden = true;
+        box.innerHTML = "";
       }
-    }
+    });
     var yearBox = document.getElementById("year-copy");
     if (yearBox && copy.year) yearBox.innerHTML = paragraphs(copy.year);
     putText("calendar-line", "calendarLine");
