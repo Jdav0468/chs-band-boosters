@@ -495,18 +495,17 @@
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under CHS Band Boosters on the home page. Leave a blank line between paragraphs.", 6],
-        ["changesNote", "The line under Latest dates, for when a time changes or something is called off", 2],
         ["homeLine", "The sentence in the blue bar on the home page", 2]
-      ]) + '<p class="preview-note">Latest dates shows the next two weeks. A date comes off the day after it happens. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">Current announcements show on the home page. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "letter") {
       body = '<p class="preview-note">The first one is the newsletter parents see at the top. Paste the Canva link. Then click Save the website.</p><div class="grid cards">' +
         (data.newsletters || []).map(function (item) { return liveCard(item, "letter"); }).join("") + blankCard("letter") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = copyBox([
