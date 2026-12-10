@@ -63,6 +63,7 @@
     if (kind === "director") return "directors";
     if (kind === "email") return "emails";
     if (kind === "photo") return "photos";
+    if (kind === "letter") return "newsletters";
     return "news";
   }
   function readCopy() {
@@ -101,6 +102,20 @@
       var text = plain(card.querySelector(".body"));
       var linkEl = card.querySelector(".f-link");
       var link = linkEl ? linkEl.value.trim() : "";
+      if (kind === "letter") {
+        if (!link) return;
+        if (id === "new") {
+          if (!title && !when) return;
+          data[name].push({ id: "letter-" + Date.now(), when: when, title: title || "Newsletter", link: link });
+          return;
+        }
+        var letterAt = data[name].findIndex(function (row) { return row.id === id; });
+        if (letterAt < 0) return;
+        data[name][letterAt].when = when;
+        data[name][letterAt].title = title || "Newsletter";
+        data[name][letterAt].link = link;
+        return;
+      }
       var homeEl = card.querySelector(".f-home");
       var onHome = homeEl ? homeEl.checked : false;
       if (id === "new") {
@@ -185,6 +200,13 @@
     return '<p class="mini"><button type="button" class="text-btn up">Move up</button> <button type="button" class="text-btn down">Move down</button> <button type="button" class="text-btn remove">Take this off</button></p>';
   }
   function liveCard(item, kind) {
+    if (kind === "letter") {
+      return '<article class="card live" data-kind="letter" data-id="' + esc(item.id) + '">' +
+        '<label>Name<h3 contenteditable="true">' + esc(item.title || "Newsletter") + "</h3></label>" +
+        '<label>Month<input class="f-words" value="' + esc(item.when || "") + '"></label>' +
+        '<label>Newsletter link<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        moves() + "</article>";
+    }
     if (kind === "photo") {
       return '<article class="card live" data-kind="photo" data-id="' + esc(item.id) + '">' +
         '<img src="' + esc(item.src) + '" alt="">' +
@@ -228,6 +250,9 @@
       moves() + "</article>";
   }
   function blankCard(kind) {
+    if (kind === "letter") {
+      return '<article class="card live add-card" data-kind="letter" data-id="new"><p class="preview-note">Add a newsletter. Paste the Canva link. Move the newest one to the top.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Month<input class="f-words" value=""></label><label>Newsletter link<input class="f-link" value=""></label></article>';
+    }
     var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var home = "";
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
@@ -444,7 +469,7 @@
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["news", "Announcements"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contacts"], ["calendar", "Calendar"]];
+    var names = [["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contacts"], ["calendar", "Calendar"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -477,6 +502,9 @@
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
+    } else if (view === "letter") {
+      body = '<p class="preview-note">The first one is the newsletter parents see at the top. Paste the Canva link. Then click Save the website.</p><div class="grid cards">' +
+        (data.newsletters || []).map(function (item) { return liveCard(item, "letter"); }).join("") + blankCard("letter") + "</div>";
     } else if (view === "fund") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
@@ -878,6 +906,7 @@
     var json = JSON.parse(text);
     data = json;
     if (!data.notes) data.notes = [];
+    if (!data.newsletters) data.newsletters = [];
     if (!data.homeNotes) data.homeNotes = [];
     if (!data.directors) data.directors = [];
     if (!data.emails || !data.emails.length) {
