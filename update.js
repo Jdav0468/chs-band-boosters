@@ -59,6 +59,7 @@
     if (kind === "homenote") return "homeNotes";
     if (kind === "panel") return "panels";
     if (kind === "person") return "people";
+    if (kind === "director") return "directors";
     if (kind === "photo") return "photos";
     return "news";
   }
@@ -92,6 +93,7 @@
           text: text,
           link: link,
           linkLabel: link ? "Open the link" : "",
+          email: kind === "director" ? link : "",
           onHome: onHome,
           homeText: (text || title).split("\n")[0],
           cal: picked,
@@ -110,9 +112,10 @@
       var index = data[name].findIndex(function (row) { return row.id === id; });
       if (index < 0) return;
       var item = data[name][index];
-      if (kind === "person") {
+      if (kind === "person" || kind === "director") {
         item.name = title || item.name;
         item.role = text;
+        if (kind === "director") item.email = link;
         return;
       }
       if (kind === "panel") {
@@ -168,10 +171,13 @@
         '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
         moves() + "</article>";
     }
-    if (kind === "person") {
-      return '<article class="card live" data-kind="person" data-id="' + esc(item.id) + '">' +
+    if (kind === "person" || kind === "director") {
+      var mail = kind === "director"
+        ? '<label>School email<input class="f-link" value="' + esc(item.email || "") + '"></label>'
+        : "";
+      return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
         "<h3 contenteditable=\"true\">" + esc(item.name) + "</h3>" +
-        '<p class="body" contenteditable="true">' + esc(item.role) + "</p>" + moves() + "</article>";
+        '<p class="body" contenteditable="true">' + esc(item.role) + "</p>" + mail + moves() + "</article>";
     }
     if (kind === "panel") {
       var link = item.id === "month" ? "" : '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>';
@@ -440,9 +446,12 @@
         (data.panels || []).filter(function (item) { return item.id !== "store" && item.id !== "membership"; }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
-      body = '<p class="preview-note">These names are under Board and committees on the Contacts page. Move up and Move down change the order.</p><div class="grid cards">' +
+      body = '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Board and committees</h2><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
-        '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>';
+        '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
+        '<h2 class="section">Band directors</h2><div class="grid cards">' +
+        (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
+        '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';
     } else if (view === "photos") {
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
@@ -451,6 +460,63 @@
         monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;
+    bindDrag();
+  }
+  function bindDrag() {
+    var dragged = null;
+    document.querySelectorAll("#preview article.live").forEach(function (card) {
+      if (card.getAttribute("data-id") === "new") return;
+      var bar = document.createElement("p");
+      bar.className = "drag-bar";
+      bar.textContent = "Drag to move";
+      bar.draggable = true;
+      card.insertBefore(bar, card.firstChild);
+      bar.addEventListener("dragstart", function (event) {
+        dragged = card;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", card.getAttribute("data-id") || "");
+        card.classList.add("dragging");
+      });
+      bar.addEventListener("dragend", function () {
+        card.classList.remove("dragging");
+        if (!dragged) return;
+        var kind = dragged.getAttribute("data-kind");
+        dragged = null;
+        applyOrder(kind);
+        draw();
+        say("Moved. Click Save the website.");
+      });
+      card.addEventListener("dragover", function (event) {
+        if (!dragged || dragged === card) return;
+        var same = dragged.getAttribute("data-kind") === card.getAttribute("data-kind");
+        var ontoNew = card.getAttribute("data-id") === "new" && dragged.getAttribute("data-kind") === card.getAttribute("data-kind");
+        if (!same && !ontoNew) return;
+        event.preventDefault();
+        var box = card.getBoundingClientRect();
+        var after = event.clientY > box.top + box.height / 2;
+        if (card.getAttribute("data-id") === "new" || !after) card.parentNode.insertBefore(dragged, card);
+        else card.parentNode.insertBefore(dragged, card.nextSibling);
+      });
+    });
+  }
+  function applyOrder(kind) {
+    harvest();
+    var name = listFor(kind);
+    var arr = data[name] || [];
+    var ids = [];
+    document.querySelectorAll("#preview article.live").forEach(function (card) {
+      if (card.getAttribute("data-kind") !== kind) return;
+      var id = card.getAttribute("data-id");
+      if (id && id !== "new") ids.push(id);
+    });
+    var byId = {};
+    arr.forEach(function (item) { byId[item.id] = item; });
+    var next = [];
+    ids.forEach(function (id) { if (byId[id]) next.push(byId[id]); });
+    arr.forEach(function (item) {
+      if (ids.indexOf(item.id) < 0) next.push(item);
+    });
+    data[name] = next;
   }
   function shrinkPhoto(file) {
     return new Promise(function (resolve, reject) {
@@ -756,6 +822,7 @@
     data = json;
     if (!data.notes) data.notes = [];
     if (!data.homeNotes) data.homeNotes = [];
+    if (!data.directors) data.directors = [];
     if (!data.storeUrl) data.storeUrl = "https://www.zeffy.com/en-US/ticketing/chs-band-store";
     showStoreSwitch();
     if (!document.getElementById("ready").hidden) draw();
