@@ -55,7 +55,9 @@
       "homeText": "7:00 PM in the CHS Auditorium.",
       "cal": "2026-12-15",
       "calLabel": "Winter Band Concert",
-      "calNote": "7:00 PM: CHS Auditorium"
+      "calNote": "",
+      "calTime": "7:00 PM",
+      "calLocation": "CHS Auditorium"
     },
     {
       "id": "jazz",
@@ -68,7 +70,9 @@
       "homeText": "6:00 to 7:30 PM in the CHS Auditorium.",
       "cal": "2026-12-17",
       "calLabel": "Winter Jazz Concert",
-      "calNote": "6:00-7:30 PM: CHS Auditorium"
+      "calNote": "",
+      "calTime": "6:00-7:30 PM",
+      "calLocation": "CHS Auditorium"
     }
   ],
   "fundraisers": [
@@ -482,22 +486,23 @@
     {
       "date": "2026-12-05",
       "label": "All-State Band Auditions",
-      "note": "All Day: Hickman High School"
+      "note": "",
+      "time": "All Day",
+      "location": "Hickman High School"
     },
     {
       "date": "2026-12-08",
       "label": "Jazz Lab",
-      "note": "6:30 AM"
+      "note": "",
+      "time": "6",
+      "location": "30 AM"
     },
     {
       "date": "2026-12-08",
       "label": "7th/8th combined rehearsals",
-      "note": "7th Grade: 5:30-6:30 PM"
-    },
-    {
-      "date": "2026-12-08",
-      "label": "7th/8th combined rehearsals",
-      "note": "7th Grade: 5:30-6:30 PM"
+      "note": "",
+      "time": "7th grade 5:30-6:30 PM; 8th grade 7:00-8:00 PM",
+      "location": ""
     },
     {
       "date": "2026-12-10",
@@ -513,12 +518,16 @@
     {
       "date": "2026-12-15",
       "label": "Winter Band Concert",
-      "note": "7:00 PM: CHS Auditorium"
+      "note": "",
+      "time": "7",
+      "location": "00 PM: CHS Auditorium"
     },
     {
       "date": "2026-12-17",
       "label": "Winter Jazz Concert",
-      "note": "6:00-7:30 PM: CHS Auditorium"
+      "note": "",
+      "time": "6",
+      "location": "00-7:30 PM: CHS Auditorium"
     },
     {
       "date": "2027-01-11",
@@ -981,7 +990,7 @@
     }
   ],
   "copy": {
-    "tagline": "Central High School · St. Joseph, Missouri",
+    "tagline": "Central High School \u00b7 St. Joseph, Missouri",
     "homeLine": "Parents who raise money, show up, and back the band.",
     "about": "The CHS Band Boosters are the families behind the Central High School bands. The group supports Marching Band, Concert Band, and Jazz.\n\nThe school helps pay for part of the program. A lot still depends on the boosters. The money raised helps pay for trips, equipment, and other band needs. It is for the band program as a whole.\n\nFamilies also help the band function at events. That means volunteering, showing up to help, feeding students at all-day events, and doing the work that lets a concert, a game, or a trip run smoothly. You do not need to be on the board to take part.",
     "concert": "Students wear concert black unless an update says otherwise.\nFamilies sit in the auditorium. Seats are not reserved.\nConcerts at Central are free.",
