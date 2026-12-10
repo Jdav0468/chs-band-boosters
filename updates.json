@@ -15,7 +15,10 @@
       "onHome": true,
       "homeText": "5:30 PM in the band room.",
       "cal": "2027-01-11",
-      "calLabel": "Booster Meeting"
+      "calLabel": "Booster Meeting",
+      "calTime": "5:30 PM",
+      "calLocation": "Band room",
+      "calNote": ""
     },
     {
       "id": "meeting",
@@ -27,7 +30,10 @@
       "onHome": false,
       "homeText": "It was 5:30 PM in the band room.",
       "cal": "2026-12-07",
-      "calLabel": "Booster meeting"
+      "calLabel": "Booster meeting",
+      "calTime": "5:30 PM",
+      "calLocation": "Band room",
+      "calNote": ""
     },
     {
       "id": "district",
@@ -99,7 +105,10 @@
       "onHome": true,
       "homeText": "4:00 to 8:00 PM at 715 N Belt Highway. Use code RVCR6D7 for pickup, or show the flyer.",
       "cal": "2027-01-08",
-      "calLabel": "Chipotle"
+      "calLabel": "Chipotle",
+      "calTime": "4:00-8:00 PM",
+      "calLocation": "715 N Belt Highway",
+      "calNote": ""
     },
     {
       "id": "cookie",
@@ -273,215 +282,316 @@
   "dates": [
     {
       "date": "2026-07-13",
-      "label": "Brass Impact"
+      "label": "Brass Impact",
+      "time": "5:00-11:00 PM",
+      "location": "Olathe, KS"
     },
     {
       "date": "2026-07-23",
-      "label": "Leadership retreat"
+      "label": "Leadership retreat",
+      "time": "10:00 AM-5:00 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-07-27",
-      "label": "New marchers"
+      "label": "New marchers",
+      "time": "8:00 AM-12:00 PM"
     },
     {
       "date": "2026-07-27",
-      "label": "Drumline camp"
+      "label": "Drumline camp",
+      "time": "8:00 AM-3:00 PM"
     },
     {
       "date": "2026-07-28",
-      "label": "Drumline camp"
+      "label": "Drumline camp",
+      "time": "8:00 AM-3:00 PM"
     },
     {
       "date": "2026-07-28",
-      "label": "Fundamentals"
+      "label": "Fundamentals",
+      "time": "8:00 AM-2:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-07-29",
-      "label": "Drumline camp"
+      "label": "Drumline camp",
+      "time": "8:00 AM-3:00 PM"
     },
     {
       "date": "2026-07-29",
-      "label": "Fundamentals"
+      "label": "Fundamentals",
+      "time": "8:00 AM-2:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-07-30",
-      "label": "Drumline camp"
+      "label": "Drumline camp",
+      "time": "8:00 AM-3:00 PM"
     },
     {
       "date": "2026-07-30",
-      "label": "Fundamentals"
+      "label": "Fundamentals",
+      "time": "8:00 AM-2:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-03",
-      "label": "Band camp"
+      "label": "Band camp",
+      "time": "8:00 AM-5:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-04",
-      "label": "Band camp"
+      "label": "Band camp",
+      "time": "8:00 AM-5:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-05",
-      "label": "Band camp"
+      "label": "Band camp",
+      "time": "8:00 AM-5:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-06",
-      "label": "Band camp"
+      "label": "Band camp",
+      "time": "8:00 AM-5:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-07",
-      "label": "Band camp"
+      "label": "Band camp",
+      "time": "8:00 AM-5:00 PM",
+      "location": "Practice field and band room"
     },
     {
       "date": "2026-08-07",
-      "label": "Parent preview"
+      "label": "Parent preview",
+      "time": "5:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-08-11",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-08-13",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-08-18",
-      "label": "Rehearsal & pictures"
+      "label": "Rehearsal & pictures",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-08-20",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-08-25",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-08-27",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-08-28",
-      "label": "Home football"
+      "label": "Home football",
+      "time": "5:00-10:00 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-01",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-03",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-09-09",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-10",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-09-15",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-09-17",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-18",
-      "label": "Home football"
+      "label": "Home football",
+      "time": "5:00-10:00 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-22",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-24",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-09-25",
-      "label": "Home football"
+      "label": "Home football",
+      "time": "5:00-10:00 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-09-26",
-      "label": "Carrollton festival"
+      "label": "Carrollton festival",
+      "time": "All Day",
+      "location": "Carrollton High School"
     },
     {
       "date": "2026-09-29",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-10-01",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-10-07",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-10-08",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-10-10",
-      "label": "Lee's Summit North"
+      "label": "Lee's Summit North",
+      "time": "All Day",
+      "location": "Lee's Summit North or Odessa"
     },
     {
       "date": "2026-10-13",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-10-15",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-10-16",
-      "label": "Football light show"
+      "label": "Football light show",
+      "time": "5:00-10:00 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-10-17",
-      "label": "Cameron MarchFest"
+      "label": "Cameron MarchFest",
+      "time": "All Day",
+      "location": "Cameron High School"
     },
     {
       "date": "2026-10-20",
-      "label": "Drumline"
+      "label": "Drumline",
+      "time": "6:30-8:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-10-22",
-      "label": "Marching rehearsal"
+      "label": "Marching rehearsal",
+      "time": "6:30-8:30 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-10-24",
-      "label": "Macon competition"
+      "label": "Macon competition",
+      "time": "All Day",
+      "location": "Macon, MO"
     },
     {
       "date": "2026-10-29",
-      "label": "Placement auditions"
+      "label": "Placement auditions",
+      "time": "5:30-8:00 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-10-30",
-      "label": "Possible playoff"
+      "label": "Possible playoff",
+      "time": "5:00-10:00 PM",
+      "location": "Main field"
     },
     {
       "date": "2026-11-07",
-      "label": "All-District auditions"
+      "label": "All-District auditions",
+      "time": "All Day",
+      "location": "CHS"
     },
     {
       "date": "2026-11-11",
-      "label": "Veterans parade"
+      "label": "Veterans parade",
+      "time": "Time not set",
+      "location": "Downtown"
     },
     {
       "date": "2026-11-18",
-      "label": "All-District jazz"
+      "label": "All-District jazz",
+      "time": "5:00-7:00 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-11-21",
-      "label": "Jazz clinic"
+      "label": "Jazz clinic",
+      "time": "9:00 AM-6:30 PM",
+      "location": "MWSU"
     },
     {
       "date": "2026-12-01",
-      "label": "Middle school rehearsal"
+      "label": "Middle school rehearsal",
+      "time": "5:30-6:30 PM and 7:00-8:00 PM",
+      "location": "Band room"
     },
     {
       "date": "2026-12-05",
@@ -502,11 +612,12 @@
       "label": "7th/8th combined rehearsals",
       "note": "",
       "time": "7th grade 5:30-6:30 PM; 8th grade 7:00-8:00 PM",
-      "location": ""
+      "location": "Band room"
     },
     {
       "date": "2026-12-10",
-      "label": "Jazz Lab 6:30am"
+      "label": "Jazz Lab",
+      "time": "6:30 AM"
     },
     {
       "date": "2026-12-12",
@@ -531,119 +642,87 @@
     },
     {
       "date": "2027-01-11",
-      "label": "Booster Meeting"
+      "label": "Booster Meeting",
+      "time": "5:30 PM",
+      "location": "Band room"
     },
     {
       "date": "2027-01-27",
-      "label": "MMEA Conference"
+      "label": "MMEA Conference",
+      "time": "All Day",
+      "location": "Tan-Tar-A"
     },
     {
       "date": "2027-01-28",
-      "label": "MMEA Conference"
+      "label": "MMEA Conference",
+      "time": "All Day",
+      "location": "Tan-Tar-A"
     },
     {
       "date": "2027-01-29",
-      "label": "MMEA Conference"
+      "label": "MMEA Conference",
+      "time": "All Day",
+      "location": "Tan-Tar-A"
     },
     {
       "date": "2027-01-30",
-      "label": "MMEA Conference"
+      "label": "MMEA Conference",
+      "time": "All Day",
+      "location": "Tan-Tar-A"
     },
     {
       "date": "2027-02-25",
-      "label": "All-City pre-contest"
+      "label": "All-City pre-contest",
+      "time": "6:00-9:00 PM",
+      "location": "MWSU Potter Hall"
     },
     {
       "date": "2027-03-12",
-      "label": "MSHAA District Solo/Small Ensemble"
+      "label": "MSHAA District Solo/Small Ensemble",
+      "time": "3:00-10:00 PM",
+      "location": "CHS, multiple classrooms"
     },
     {
       "date": "2027-03-13",
-      "label": "MSHAA District Solo/Small Ensemble"
+      "label": "MSHAA District Solo/Small Ensemble",
+      "time": "7:00 AM-6:00 PM",
+      "location": "CHS, multiple classrooms"
     },
     {
       "date": "2027-03-24",
-      "label": "MSHSAA State Large Group Contest"
+      "label": "MSHSAA State Large Group Contest",
+      "time": "Time not set",
+      "location": "Platte County High School"
     },
     {
       "date": "2027-04-27",
-      "label": "6th/7th/8th Combined Rehearsals"
+      "label": "6th/7th/8th Combined Rehearsals",
+      "time": "5:30-6:30 PM and 7:00-8:00 PM",
+      "location": "Band room, choir room, and main gym"
     },
     {
       "date": "2027-05-01",
-      "label": "Solo/Small Ensemble State Festival"
+      "label": "Solo/Small Ensemble State Festival",
+      "time": "All Day",
+      "location": "MIZZOU"
     },
     {
       "date": "2027-05-04",
-      "label": "6th/7th/8th Combined Rehearsals"
+      "label": "6th/7th/8th Combined Rehearsals",
+      "time": "5:30-6:30 PM and 7:00-8:00 PM",
+      "location": "Band room, choir room, and main gym"
     },
     {
       "date": "2027-05-11",
-      "label": "Spring High School Band Concert"
+      "label": "Spring High School Band Concert",
+      "time": "6:30 PM",
+      "location": "CHS Auditorium"
     },
     {
       "date": "2027-05-13",
-      "label": "6th/7th/8th Spring Band Concert"
-    },
-    {
-      "date": "2027-01-27",
-      "label": "Tan-Tar-A"
-    },
-    {
-      "date": "2027-01-28",
-      "label": "Tan-Tar-A"
-    },
-    {
-      "date": "2027-01-29",
-      "label": "Tan-Tar-A"
-    },
-    {
-      "date": "2027-01-30",
-      "label": "Tan-Tar-A"
-    },
-    {
-      "date": "2027-01-11",
-      "label": "5:30 PM"
-    },
-    {
-      "date": "2027-01-08",
-      "label": "4:00-8:00 PM"
-    },
-    {
-      "date": "2027-02-25",
-      "label": "MWSU Potter Hall-6:00-9:00 PM"
-    },
-    {
-      "date": "2027-03-12",
-      "label": "CHS Multiple Classroom-3:00-10:00 PM"
-    },
-    {
-      "date": "2027-03-13",
-      "label": "CHS Multiple Classrooms-7:00-6:00 PM"
-    },
-    {
-      "date": "2027-03-24",
-      "label": "MSHSAA State Large Group Contest"
-    },
-    {
-      "date": "2027-04-27",
-      "label": "5:30-8:00 PM"
-    },
-    {
-      "date": "2027-05-01",
-      "label": "MIZZOU-All Day"
-    },
-    {
-      "date": "2027-05-04",
-      "label": "5:30-8:00 PM"
-    },
-    {
-      "date": "2027-05-11",
-      "label": "CHS Auditorium-6:30 PM"
-    },
-    {
-      "date": "2027-05-13",
-      "label": "CHS Main Gym-7:00 PM"
+      "label": "6th/7th/8th Spring Band Concert",
+      "time": "7:00 PM",
+      "location": "CHS Main Gym"
     },
     {
       "date": "2026-08-25",
@@ -849,10 +928,6 @@
       "date": "2027-05-26",
       "label": "Last day of school, 3 hour early out",
       "school": true
-    },
-    {
-      "date": "2026-12-07",
-      "label": "5:30 PM"
     }
   ],
   "panels": [
