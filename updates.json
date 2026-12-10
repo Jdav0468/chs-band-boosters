@@ -39,7 +39,8 @@
       "onHome": true,
       "homeText": "All day at Platte County High School. Call time 7:30 AM in the band room. Concert is free and starts at 5:30 PM.",
       "cal": "2026-12-12",
-      "calLabel": "All-District Band Clinic and Concert"
+      "calLabel": "All-District Band Clinic and Concert",
+      "calNote": "All Day: Platte County HS"
     },
     {
       "id": "winter",
@@ -500,7 +501,8 @@
     },
     {
       "date": "2026-12-12",
-      "label": "All-District Band Clinic and Concert"
+      "label": "All-District Band Clinic and Concert",
+      "note": "All Day: Platte County HS"
     },
     {
       "date": "2026-12-15",
@@ -568,7 +570,8 @@
     },
     {
       "date": "2026-12-12",
-      "label": "Platte City HS, All-Day"
+      "label": "Platte City HS, All-Day",
+      "note": ""
     },
     {
       "date": "2026-12-17",
