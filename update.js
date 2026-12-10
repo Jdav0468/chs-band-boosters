@@ -64,7 +64,24 @@
     if (kind === "photo") return "photos";
     return "news";
   }
+  function readCopy() {
+    data.copy = data.copy || {};
+    document.querySelectorAll("[data-copy]").forEach(function (el) {
+      data.copy[el.getAttribute("data-copy")] = el.value.replace(/^\s+|\s+$/g, "");
+    });
+  }
+  function copyBox(fields) {
+    data.copy = data.copy || {};
+    return '<section class="key-box">' + fields.map(function (field) {
+      var value = data.copy[field[0]] || "";
+      if (field[2] > 1) {
+        return "<label>" + esc(field[1]) + '<textarea data-copy="' + field[0] + '" rows="' + field[2] + '">' + esc(value) + "</textarea></label>";
+      }
+      return "<label>" + esc(field[1]) + '<input data-copy="' + field[0] + '" value="' + esc(value) + '"></label>';
+    }).join("") + "</section>";
+  }
   function harvest() {
+    readCopy();
     readStoreSwitch();
     readDayEditor();
     document.querySelectorAll("#preview article.live").forEach(function (card) {
@@ -449,7 +466,10 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
+      body = copyBox([
+        ["tagline", "The small line under CHS Band Boosters", 1],
+        ["homeLine", "The sentence in the blue bar on the home page", 2]
+      ]) + '<p class="preview-note">The Next dates list shows the calendar for the next two weeks. A box below is for something that is not a date. Then click Save the website.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
@@ -458,13 +478,24 @@
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. The home page Next dates list follows the calendar.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
-      body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
+      body = copyBox([
+        ["about", "About the boosters. Leave a blank line between paragraphs.", 6],
+        ["concert", "At a concert. Put one rule on each line.", 4],
+        ["facebookNote", "The words after Join the parent Facebook group", 2]
+      ]) + '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
         (data.panels || []).filter(function (item) {
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
         }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
-      body = '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Boosters email</h2><div class="grid cards">' +
+      body = copyBox([
+        ["facebookUrl", "Facebook link", 1],
+        ["schoolName", "School name", 1],
+        ["schoolAddress", "School address. One line for the street, the next line for the city.", 3],
+        ["schoolUrl", "School website", 1],
+        ["boardNote", "The note under the board", 2],
+        ["directorNote", "The note under the directors", 3]
+      ]) + '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Boosters email</h2><div class="grid cards">' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
@@ -477,7 +508,7 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = dayBox() + laterBox() +
+      body = copyBox([["calendarLine", "The line under the word Calendar", 2]]) + dayBox() + laterBox() +
         monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;
@@ -847,6 +878,7 @@
     if (!data.emails || !data.emails.length) {
       data.emails = [{ id: "info", label: "Boosters", address: "info@centralbandboosters.org" }];
     }
+    if (!data.copy) data.copy = {};
     if (!data.storeUrl) data.storeUrl = "https://www.zeffy.com/en-US/ticketing/chs-band-store";
     showStoreSwitch();
     if (!document.getElementById("ready").hidden) draw();
