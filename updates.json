@@ -3,28 +3,8 @@
   "storeOpen": false,
   "storeUrl": "https://www.zeffy.com/en-US/ticketing/chs-band-store",
   "calendarEnd": "2027-05",
-  "homeNotes": [
-    {
-      "id": "night-of-jazz",
-      "title": "Night of Jazz 2027",
-      "text": "Night of Jazz is in May 2027. Monica Beyer put together an interest form. She will still be involved, but she is not chairing the committee this year. If you want to be considered for committee chair, fill out the form. Email Monica at monicadee@gmail.com.",
-      "link": "https://docs.google.com/forms/d/e/1FAIpQLSec4tKbReG7SewRJZvUrglSS-3aCPs9UHo8JfOgRx_D8v6ZOg/viewform",
-      "linkLabel": "Open the Night of Jazz interest form"
-    }
-  ],
+  "homeNotes": [],
   "news": [
-    {
-      "id": "night-of-jazz",
-      "when": "May 2027",
-      "title": "Night of Jazz 2027",
-      "text": "Night of Jazz is in May 2027. Monica Beyer put together an interest form. She will still be involved, but she is not chairing the committee this year. If you want to be considered for committee chair, fill out the form. Email Monica at monicadee@gmail.com.",
-      "link": "https://docs.google.com/forms/d/e/1FAIpQLSec4tKbReG7SewRJZvUrglSS-3aCPs9UHo8JfOgRx_D8v6ZOg/viewform",
-      "linkLabel": "Open the Night of Jazz interest form",
-      "onHome": false,
-      "homeText": "",
-      "cal": "",
-      "calLabel": ""
-    },
     {
       "id": "meeting-jan",
       "when": "Monday, January 11, 2027",
