@@ -443,7 +443,9 @@
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = '<p class="preview-note">These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
-        (data.panels || []).filter(function (item) { return item.id !== "store" && item.id !== "membership"; }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
+        (data.panels || []).filter(function (item) {
+          return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
+        }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
     } else if (view === "contact") {
       body = '<p class="preview-note">These names are on the Contacts page. Drag a box by the blue bar to change the order. Then click Save the website.</p><h2>Board and committees</h2><div class="grid cards">' +
