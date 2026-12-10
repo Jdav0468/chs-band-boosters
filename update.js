@@ -3,6 +3,7 @@
   var KEY = "chsband-site-key";
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var PASS = "8f5a0e5308a0fa997c3bccd07e1a4db9c5bf16fd85d0b993cb1ec5c0d8e12067";
+  var DIRECTOR_PASS = "f5d8bc512525869da95598b9cdf947bd36f8708b6f7bd01a8278c43c53ad728a";
   var data = { helpUrl: "", news: [], fundraisers: [], notes: [] };
   var loadedCanon = "";
   function canon(text) {
@@ -860,7 +861,7 @@
   document.getElementById("gate-go").addEventListener("click", function () {
     var pw = document.getElementById("gate-pw").value;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
-      if (hex(buf) === PASS) unlock();
+      if (hex(buf) === PASS || hex(buf) === DIRECTOR_PASS) unlock();
       else {
         var el = document.getElementById("gate-status");
         el.textContent = "That password is not right. Look on the Logins sheet.";
