@@ -522,12 +522,40 @@
       });
       function drawMonth() {
         var pair = months[shown];
+        var year = pair[0];
+        var month = pair[1];
+        var first = new Date(year, month - 1, 1).getDay();
+        var count = new Date(year, month, 0).getDate();
+        var names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        var cells = "";
+        for (var i = 0; i < 7; i++) cells += '<div class="dow">' + names[i] + "</div>";
+        for (var b = 0; b < first; b++) cells += '<div class="day empty"></div>';
+        var lines = "";
+        for (var d = 1; d <= count; d++) {
+          var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+          var mark = marked[key];
+          if (mark) {
+            var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
+            var inner = "<b>" + d + "</b>";
+            if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
+            else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
+            var when = names[new Date(year, month - 1, d).getDay()] + ", " + MONTHS[month - 1] + " " + d;
+            var title = mark.href ? '<a href="' + esc(mark.href) + '">' + esc(mark.label) + "</a>" : esc(mark.label);
+            lines += "<li><b>" + esc(when) + "</b><span>" + title + "</span></li>";
+          } else {
+            cells += '<div class="day"><b>' + d + "</b></div>";
+          }
+        }
         calMonths.innerHTML =
-          '<div class="month-nav">' +
-          '<button type="button" class="month-btn" id="month-prev"' + (shown === 0 ? " disabled" : "") + ">Previous month</button>" +
-          '<button type="button" class="month-btn" id="month-next"' + (shown === months.length - 1 ? " disabled" : "") + ">Next month</button>" +
+          '<div class="cal-board">' +
+          '<div class="cal-head">' +
+          '<button type="button" class="month-btn" id="month-prev" aria-label="Previous month"' + (shown === 0 ? " disabled" : "") + ">&#8249;</button>" +
+          "<h2>" + MONTHS[month - 1] + " " + year + "</h2>" +
+          '<button type="button" class="month-btn" id="month-next" aria-label="Next month"' + (shown === months.length - 1 ? " disabled" : "") + ">&#8250;</button>" +
           "</div>" +
-          monthBlock(pair[0], pair[1], marked);
+          '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div>" +
+          (lines ? '<ul class="month-list">' + lines + "</ul>" : '<p class="month-empty">Nothing is listed this month.</p>') +
+          "</div>";
         var prev = document.getElementById("month-prev");
         var next = document.getElementById("month-next");
         if (prev) prev.addEventListener("click", function () {
