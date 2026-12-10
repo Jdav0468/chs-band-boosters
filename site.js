@@ -183,6 +183,9 @@
     var storeOpen = !!data.storeOpen && !!storeUrl;
     document.querySelectorAll("a.store").forEach(function (link) {
       link.setAttribute("href", storeOpen ? storeUrl : "parents.html#store");
+      link.textContent = storeOpen ? "Band store" : "Store closed";
+      if (storeOpen) link.classList.remove("closed");
+      else link.classList.add("closed");
     });
     var homeStore = document.getElementById("store-home");
     if (homeStore) {
@@ -356,12 +359,18 @@
 
     var monthBox = document.getElementById("this-month");
     if (monthBox) {
-      var lines = news.concat(funds).filter(function (item) { return item.cal && current(item); }).map(function (item) {
+      var now = new Date();
+      var monthPrefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      var lines = news.concat(funds).filter(function (item) {
+        return item.cal && item.cal.indexOf(monthPrefix) === 0 && current(item);
+      }).sort(bySoonest).map(function (item) {
         var page = news.indexOf(item) >= 0 ? "news.html#" : "fundraising.html#";
         var detail = item.homeText && item.homeText !== item.title ? item.homeText : "";
         return "<p><a href=\"" + page + esc(item.id) + "\"><strong>" + esc(item.title) + "</strong></a>. " +
           esc(item.when) + (detail ? ". " + esc(detail) : "") + "</p>";
       });
+      if (!lines.length) lines.push("<p>Nothing else is listed this month.</p>");
+      lines.push('<p><a href="calendar.html">Full list of dates</a></p>');
       monthBox.innerHTML = lines.join("");
     }
 
@@ -396,10 +405,7 @@
     }
     var concertBox = document.getElementById("concert-list");
     if (concertBox) {
-      concertBox.innerHTML = shows.length ? shows.map(function (item) {
-        var detail = item.homeText && item.homeText !== item.title ? ". " + esc(item.homeText) : "";
-        return '<p><a href="news.html#' + esc(item.id) + '"><strong>' + esc(item.title) + "</strong></a>. " + esc(item.when) + detail + "</p>";
-      }).join("") : '<p>The next concerts are on the <a href="calendar.html">dates page</a>.</p>';
+      concertBox.innerHTML = '<p>Times and places are on the <a href="calendar.html">dates page</a>.</p>';
     }
 
     if (data.helpUrl) {
