@@ -530,18 +530,14 @@
         var cells = "";
         for (var i = 0; i < 7; i++) cells += '<div class="dow">' + names[i] + "</div>";
         for (var b = 0; b < first; b++) cells += '<div class="day empty"></div>';
-        var lines = "";
         for (var d = 1; d <= count; d++) {
           var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
           var mark = marked[key];
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-            var inner = "<b>" + d + "</b>";
+            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + "</span>";
             if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
-            var when = names[new Date(year, month - 1, d).getDay()] + ", " + MONTHS[month - 1] + " " + d;
-            var title = mark.href ? '<a href="' + esc(mark.href) + '">' + esc(mark.label) + "</a>" : esc(mark.label);
-            lines += "<li><b>" + esc(when) + "</b><span>" + title + "</span></li>";
           } else {
             cells += '<div class="day"><b>' + d + "</b></div>";
           }
@@ -554,7 +550,6 @@
           '<button type="button" class="month-btn" id="month-next" aria-label="Next month"' + (shown === months.length - 1 ? " disabled" : "") + ">&#8250;</button>" +
           "</div>" +
           '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div>" +
-          (lines ? '<ul class="month-list">' + lines + "</ul>" : '<p class="month-empty">Nothing is listed this month.</p>') +
           "</div>";
         var prev = document.getElementById("month-prev");
         var next = document.getElementById("month-next");
