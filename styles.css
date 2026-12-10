@@ -434,7 +434,18 @@ footer p { margin: 0 0 6px; }
 .card.live .mini .text-btn { font-size: 16px; }
 .day.can-edit { cursor: pointer; }
 #home-notes .card { margin: 0 0 12px; }
-.preview-note { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; color: var(--muted); }
+.drag-bar {
+  cursor: grab;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #e8eef8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 10px;
+}
+.card.live.dragging { opacity: 0.45; }
 [contenteditable="true"] {
   outline: none;
   border-radius: 4px;
