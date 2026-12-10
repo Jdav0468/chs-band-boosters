@@ -567,7 +567,7 @@
         ["schoolUrl", "School website", 1],
         ["boardNote", "The note under the board", 2],
         ["directorNote", "The note under the directors", 3]
-      ]) + '<p class="preview-note">These names are on the Contacts page and on the home page. Change a name, a job, or the order, then click Save the website. Both pages update.</p><h2>Boosters email</h2><div class="grid cards">' +
+      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then click Save the website.</p><h2>Boosters email</h2><div class="grid cards">' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
