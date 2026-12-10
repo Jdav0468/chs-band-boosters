@@ -251,7 +251,7 @@
   }
   function blankCard(kind) {
     if (kind === "letter") {
-      return '<article class="card live add-card" data-kind="letter" data-id="new"><p class="preview-note">Add a newsletter. Paste the Canva link. Move the newest one to the top.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Month<input class="f-words" value=""></label><label>Newsletter link<input class="f-link" value=""></label></article>';
+      return '<article class="card live add-card" data-kind="letter" data-id="new"><p class="preview-note">Add a newsletter. Type the month, like December 2026, and paste the Canva link. The newest month shows on the home page.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Month<input class="f-words" value=""></label><label>Newsletter link<input class="f-link" value=""></label></article>';
     }
     var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var home = "";
@@ -501,7 +501,7 @@
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "letter") {
-      body = '<p class="preview-note">The first one is the newsletter parents see at the top. Paste the Canva link. Then click Save the website.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Type the month, like December 2026, and paste the Canva link. The newest month shows on the home page. Older ones stay on this page.</p><div class="grid cards">' +
         (data.newsletters || []).map(function (item) { return liveCard(item, "letter"); }).join("") + blankCard("letter") + "</div>";
     } else if (view === "fund") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened.</p><div class="grid cards">' +

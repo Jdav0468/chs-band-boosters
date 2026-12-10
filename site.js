@@ -416,10 +416,26 @@
       }
     }
 
+    function letterKey(item) {
+      var text = String((item && item.when) || "").toLowerCase();
+      var names = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+      var month = -1;
+      names.forEach(function (name, i) {
+        if (new RegExp("\\b" + name + "\\b").test(text)) month = i;
+      });
+      var year = text.match(/\b(20\d{2})\b/);
+      if (month >= 0 && year) return Number(year[1]) * 12 + month;
+      return -1;
+    }
+    function newestFirst(list) {
+      return list.slice().sort(function (a, b) { return letterKey(b) - letterKey(a); });
+    }
+
     var homeLetter = document.getElementById("home-letter-card");
     var homeLetterBox = document.getElementById("home-letter");
     if (homeLetter) {
-      var newest = (data.newsletters || [])[0];
+      var letters = newestFirst(data.newsletters || []);
+      var newest = letters[0];
       if (!newest) {
         if (homeLetterBox) homeLetterBox.hidden = true;
         homeLetter.innerHTML = "";
@@ -433,7 +449,7 @@
 
     var letterList = document.getElementById("letter-list");
     if (letterList) {
-      var letters = data.newsletters || [];
+      var letters = newestFirst(data.newsletters || []);
       letterList.innerHTML = letters.length ? letters.map(function (item) {
         var href = safeLink(item.link);
         var open = href ? '<p><a class="help-link" href="' + esc(href) + '" target="_blank" rel="noopener">Open the newsletter</a></p>' : "";
