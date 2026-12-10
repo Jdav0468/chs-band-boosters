@@ -416,6 +416,21 @@
       }
     }
 
+    var homeLetter = document.getElementById("home-letter-card");
+    var homeLetterBox = document.getElementById("home-letter");
+    if (homeLetter) {
+      var newest = (data.newsletters || [])[0];
+      if (!newest) {
+        if (homeLetterBox) homeLetterBox.hidden = true;
+        homeLetter.innerHTML = "";
+      } else {
+        if (homeLetterBox) homeLetterBox.hidden = false;
+        var href = safeLink(newest.link);
+        var open = href ? '<p><a class="help-link" href="' + esc(href) + '" target="_blank" rel="noopener">Open the newsletter</a></p>' : "";
+        homeLetter.innerHTML = '<article class="card"><p class="kicker">' + esc(newest.when || "") + "</p><h3>" + esc(newest.title || "Newsletter") + "</h3>" + open + "</article>";
+      }
+    }
+
     var letterList = document.getElementById("letter-list");
     if (letterList) {
       var letters = data.newsletters || [];

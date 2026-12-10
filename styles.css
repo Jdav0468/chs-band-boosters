@@ -528,8 +528,8 @@ footer p { margin: 0 0 6px; }
   .bar-inner { display: flex; }
   nav {
     flex: 1 0 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow: visible;
     margin-left: 0;
     padding: 8px 0 4px;
     border-top: 1px solid rgba(255, 255, 255, 0.28);
