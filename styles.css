@@ -89,7 +89,11 @@ nav a.store {
   padding: 7px 12px;
   text-decoration: none;
 }
-nav a.store:hover { background: #e8eef8; }
+nav a.store.closed {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
 .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
 .hero {
   background: var(--navy);
