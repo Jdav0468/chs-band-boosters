@@ -480,15 +480,18 @@
     },
     {
       "date": "2026-12-08",
-      "label": "Jazz Lab 6:30am"
+      "label": "Jazz Lab",
+      "note": "6:30 AM"
     },
     {
       "date": "2026-12-08",
-      "label": "7th grade 5:30–6:30 PM"
+      "label": "7th/8th combined rehearsals",
+      "note": "7th Grade: 5:30-6:30 PM"
     },
     {
       "date": "2026-12-08",
-      "label": "8th grade 7:00–8:00 PM"
+      "label": "7th/8th combined rehearsals",
+      "note": "8th Grade: 7:00-8:00 PM"
     },
     {
       "date": "2026-12-10",
