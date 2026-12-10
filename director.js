@@ -277,7 +277,10 @@
     var seen = {};
     function add(date, label) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !label) return;
-      var id = date + "-chs-band-" + slug(label);
+      var school = (data.dates || []).some(function (item) {
+        return item.date === date && item.label === label && item.school;
+      });
+      var id = date + "-" + (school ? "school-" : "chs-band-") + slug(label);
       if (seen[id]) return;
       seen[id] = true;
       lines.push("BEGIN:VEVENT");
@@ -285,7 +288,7 @@
       lines.push("DTSTAMP:" + stamp());
       lines.push("DTSTART;VALUE=DATE:" + date.replace(/-/g, ""));
       lines.push("DTEND;VALUE=DATE:" + nextDay(date));
-      lines.push("SUMMARY:CHS Band: " + String(label).replace(/[,;\\]/g, " "));
+      lines.push("SUMMARY:" + (school ? "School: " : "CHS Band: ") + String(label).replace(/[,;\\]/g, " "));
       lines.push("END:VEVENT");
     }
     rows().forEach(function (item) { add(item.date, item.label); });

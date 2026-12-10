@@ -151,22 +151,24 @@
   }
   function marks(data) {
     var out = {};
+    function put(date, label, href, school) {
+      if (!date || !label) return;
+      var prev = out[date];
+      if (!prev) {
+        out[date] = { href: href || "", label: label, school: !!school, band: !school };
+        return;
+      }
+      prev.label = fold(prev.label, label);
+      if (href) prev.href = href;
+      if (school) prev.school = true;
+      else prev.band = true;
+    }
     (data.dates || []).forEach(function (item) {
-      if (!item.date || !item.label) return;
-      var prev = out[item.date];
-      if (!prev) out[item.date] = { href: "", label: item.label };
-      else out[item.date].label = fold(prev.label, item.label);
+      put(item.date, item.label, "", !!item.school);
     });
     function add(item, page) {
       if (!item.cal) return;
-      var label = withTime(item.calLabel || item.title, item);
-      var prev = out[item.cal];
-      if (!prev) {
-        out[item.cal] = { href: page + ".html#" + item.id, label: label };
-        return;
-      }
-      prev.href = page + ".html#" + item.id;
-      prev.label = fold(prev.label, label);
+      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false);
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
@@ -184,9 +186,10 @@
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var mark = marked[key];
       if (mark) {
+        var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
         var inner = "<b>" + d + "</b><span>" + esc(mark.label) + "</span>";
-        if (mark.href) cells += '<a class="day mark" href="' + esc(mark.href) + '">' + inner + "</a>";
-        else cells += '<div class="day mark">' + inner + "</div>";
+        if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
+        else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
       } else {
         cells += '<div class="day"><b>' + d + "</b></div>";
       }

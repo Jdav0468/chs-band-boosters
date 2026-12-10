@@ -294,7 +294,7 @@
       if (item.date !== key || !item.label) return;
       var covered = list.some(function (row) { return loose(row.oldLabel, item.label) || loose(row.show, item.label); });
       if (covered) return;
-      list.push({ source: "date", index: index, oldDate: item.date, oldLabel: item.label, show: item.label });
+      list.push({ source: "date", index: index, oldDate: item.date, oldLabel: item.label, show: item.label, school: !!item.school });
     });
     return list;
   }
@@ -462,7 +462,9 @@
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var items = dayEvents(key);
       var label = items.map(function (item) { return item.show; }).filter(Boolean).join(" · ");
-      var cls = "day can-edit" + (label ? " mark" : "") + (key === pickedDay ? " picked" : "");
+      var school = items.length && items.every(function (item) { return item.school; });
+      var both = items.some(function (item) { return item.school; }) && items.some(function (item) { return !item.school; });
+      var cls = "day can-edit" + (label ? " mark" : "") + (school ? " school" : "") + (both ? " both" : "") + (key === pickedDay ? " picked" : "");
       cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + d + "</b>" +
         (label ? "<span>" + esc(label) + "</span>" : "") + "</button>";
     }

@@ -641,6 +641,211 @@
     {
       "date": "2027-05-13",
       "label": "CHS Main Gym-7:00 PM"
+    },
+    {
+      "date": "2026-08-25",
+      "label": "First day of school",
+      "school": true
+    },
+    {
+      "date": "2026-09-07",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-09-18",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-10-23",
+      "label": "End of quarter, 3 hour early out",
+      "school": true
+    },
+    {
+      "date": "2026-10-26",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2026-10-27",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2026-10-28",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2026-10-29",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2026-10-30",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-11-02",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-11-25",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-11-26",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-11-27",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-18",
+      "label": "End of quarter",
+      "school": true
+    },
+    {
+      "date": "2026-12-21",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-22",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-23",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-24",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-25",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-28",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-29",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-30",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2026-12-31",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-01-01",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-01-04",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-01-18",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-02-12",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-02-15",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-12",
+      "label": "End of quarter, 3 hour early out",
+      "school": true
+    },
+    {
+      "date": "2027-03-15",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2027-03-16",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2027-03-17",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2027-03-18",
+      "label": "Parent conferences",
+      "school": true
+    },
+    {
+      "date": "2027-03-19",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-22",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-23",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-24",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-25",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-26",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-03-29",
+      "label": "No school",
+      "school": true
+    },
+    {
+      "date": "2027-05-26",
+      "label": "Last day of school, 3 hour early out",
+      "school": true
     }
   ],
   "panels": [
@@ -789,7 +994,7 @@
     "schoolUrl": "https://central.sjsd.k12.mo.us",
     "boardNote": "Use the boosters email. Personal phone numbers are not listed here.",
     "directorNote": "Questions about music, attendance, and call times go to the directors at the school. Booster questions go to the email above.",
-    "calendarLine": "A blue day has something on it.",
+    "calendarLine": "Blue is a band date. Gold is a St. Joseph School District date. A blue day with a gold bar has both.",
     "homeIntro": "The CHS Band Boosters are families who work together to raise money and support the Central bands. The money comes from memberships, fundraisers through the year, and the band store when it is open. It pays for trips, equipment, and other band needs the school district may not cover.",
     "changesNote": "If a time changes or something is called off, it will be on the calendar and in the Facebook group.",
     "marching": "Band camp is required for every marching student. The dates change each summer and are posted on the calendar when they are set. Percussion also has drumline camp on those days.\n\nMarching season usually runs from late July through October. Band camp is in late July and early August. Evening rehearsals and home football games follow. Competitions usually start in late September and go through October.\n\nOutside, the only shoes allowed are tennis shoes or marching shoes. Bring your instrument, music, a pencil, a hat or sunglasses, sunscreen, a refillable water bottle, and lunch.\n\nMSHSAA requires an up-to-date physical. A physical is good for two years. If you had one last year, it is still good. Upload it in Final Forms. Every student must be registered there.\n[How to register in Final Forms](https://gocentralindians.com/2025/05/14/finalforms-new-registration-process-for-2025-26-now-open/)\n[MSHSAA physical form](https://www.mshsaa.org/resources/SportsMedicine/MSHSAA-PPE-MH-SSMB.pdf)\n\nQuestions go to Ms. Wootten at LynneaWootten@sjsd.k12.mo.us.",
