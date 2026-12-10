@@ -214,6 +214,8 @@
         marchingCopy.innerHTML = "";
       }
     }
+    var yearBox = document.getElementById("year-copy");
+    if (yearBox && copy.year) yearBox.innerHTML = paragraphs(copy.year);
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
     putText("director-note", "directorNote");
