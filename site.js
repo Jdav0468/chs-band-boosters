@@ -200,7 +200,6 @@
       if (el && copy[key]) el.textContent = copy[key];
     }
     putText("home-line", "homeLine");
-    putText("home-intro", "homeIntro");
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
     putText("director-note", "directorNote");
