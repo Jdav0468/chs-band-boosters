@@ -569,7 +569,8 @@ body.easy input[data-copy] {
   padding: 16px 18px 8px;
   margin: 0 0 22px;
 }
-#marching {
+#marching,
+#band-year {
   background: #fff;
   border: 1px solid #e1e8f4;
   border-top: 4px solid var(--navy);
