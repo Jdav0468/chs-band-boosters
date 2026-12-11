@@ -14,6 +14,7 @@
   }
   var view = "home";
   var pickedDay = "";
+  var shownMonth = -1;
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -477,16 +478,26 @@
     (data.news || []).forEach(function (item) { keep(item.cal); });
     (data.fundraisers || []).forEach(function (item) { keep(item.cal); });
     pairs.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-    var now = new Date();
-    var year = now.getFullYear();
-    var month = now.getMonth() + 1;
-    var later = [];
-    var earlier = [];
-    pairs.forEach(function (pair) {
-      if (pair[0] > year || (pair[0] === year && pair[1] >= month)) later.push(pair);
-      else earlier.push(pair);
-    });
-    return later.concat(earlier);
+    return pairs;
+  }
+  function calendarBoard() {
+    var months = monthList();
+    if (!months.length) return "";
+    if (shownMonth < 0 || shownMonth >= months.length) {
+      var now = new Date();
+      var y = now.getFullYear();
+      var m = now.getMonth() + 1;
+      shownMonth = 0;
+      months.forEach(function (pair, index) {
+        if (pair[0] < y || (pair[0] === y && pair[1] <= m)) shownMonth = index;
+      });
+    }
+    var pair = months[shownMonth];
+    return '<div class="cal-board" id="edit-cal"><div class="cal-head">' +
+      '<button type="button" class="month-btn" id="edit-prev" aria-label="Previous month"' + (shownMonth === 0 ? " disabled" : "") + ">&#8249;</button>" +
+      "<h2>" + MONTHS[pair[1] - 1] + " " + pair[0] + "</h2>" +
+      '<button type="button" class="month-btn" id="edit-next" aria-label="Next month"' + (shownMonth === months.length - 1 ? " disabled" : "") + ">&#8250;</button>" +
+      "</div>" + monthGrid(pair[0], pair[1]) + "</div>";
   }
   function monthGrid(year, month) {
     var first = new Date(year, month - 1, 1).getDay();
@@ -507,7 +518,7 @@
       cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + d + "</b>" +
         (label ? "<span>" + esc(label) + "</span>" : "") + "</button>";
     }
-    return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
+    return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
     var names = [["home", "Home"], ["calendar", "Calendar"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"]];
@@ -579,8 +590,7 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = '<p class="preview-note">Blue days are band dates. Gold days are school district dates. A blue day with a gold bar has both. Click a day to change it or add one.</p>' + dayBox() + laterBox() +
-        monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
+      body = '<p class="preview-note">Blue days are band dates. Gold days are school district dates. A blue day with a gold bar has both. Use the arrows to change the month. Click a day to change it or add one.</p>' + calendarBoard() + dayBox() + laterBox();
     }
     box.innerHTML = tabs() + body;
     bindDrag();
@@ -786,10 +796,19 @@
       readDayEditor();
       if (event.target.id === "add-month") pushEnd(1);
       else pushSchoolYear();
+      shownMonth = monthList().length - 1;
       draw();
       say("Added. Click Save the website.");
-      var later = document.getElementById("later-months");
-      if (later) later.scrollIntoView({ behavior: "smooth", block: "start" });
+      var board = document.getElementById("edit-cal");
+      if (board) board.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var monthMove = event.target.closest("#edit-prev, #edit-next");
+    if (monthMove && !monthMove.disabled) {
+      readDayEditor();
+      if (monthMove.id === "edit-prev" && shownMonth > 0) shownMonth -= 1;
+      if (monthMove.id === "edit-next" && shownMonth < monthList().length - 1) shownMonth += 1;
+      draw();
       return;
     }
     var dayBtn = event.target.closest("button.day");
