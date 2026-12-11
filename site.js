@@ -256,7 +256,15 @@
     putText("director-note", "directorNote");
     putText("facebook-join", "facebookNote");
     var about = document.getElementById("about-copy");
-    if (about && copy.about) about.innerHTML = paragraphs(copy.about);
+    if (about && copy.about) {
+      about.innerHTML = String(copy.about).split(/\n\n+/).filter(Boolean).map(function (block, index) {
+        if (index === 0) return "<p>" + esc(block) + "</p>";
+        var lines = block.split(/\n/);
+        var title = lines.length > 1 ? lines.shift() : "";
+        var body = "<p>" + esc(lines.join(" ")) + "</p>";
+        return '<div class="about-point">' + (title ? "<h3>" + esc(title) + "</h3>" : "") + body + "</div>";
+      }).join("");
+    }
     var rules = document.getElementById("concert-rules");
     if (rules && copy.concert) {
       rules.innerHTML = String(copy.concert).split(/\n+/).filter(Boolean).map(function (line) {

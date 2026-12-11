@@ -667,11 +667,17 @@ body.easy input[data-copy] {
   font-weight: 650;
   color: var(--navy-2);
 }
-#about-copy p:not(:first-child) {
+#about-copy .about-point {
   background: #f4f7fd;
   border-top: 3px solid #d4a017;
   padding: 12px 14px;
 }
+#about-copy .about-point h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--navy);
+}
+#about-copy .about-point p { margin: 0; font-size: 16px; font-weight: 400; color: var(--ink); }
 #home-member.next-meet {
   margin: 0 0 18px;
   background: #fff8e8;
