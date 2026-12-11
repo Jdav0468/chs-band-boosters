@@ -1,13 +1,13 @@
 :root {
-  --navy: #0033a0;
-  --navy-2: #002868;
+  --navy: #002892;
+  --navy-2: #002892;
   --cream: #ffffff;
   --paper: #ffffff;
   --ink: #102033;
   --muted: #3d5275;
   --line: #d5deee;
   --silver: #d7e2f2;
-  --gold: #0033a0;
+  --gold: #d4a017;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -31,7 +31,7 @@ img { max-width: 100%; display: block; }
 .bar {
   background: var(--navy-2);
   color: #fff;
-  border-bottom: 4px solid var(--navy);
+  border-bottom: 4px solid #fff;
 }
 .bar-inner {
   width: min(1080px, calc(100% - 32px));
@@ -127,7 +127,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(135deg, #0033a0, #001e63);
+  background: linear-gradient(135deg, #002892, #00206e);
   color: #fff;
   border-radius: 16px;
   padding: 14px 16px;
@@ -173,7 +173,7 @@ button.share-fund, a.share-fund {
 .two { grid-template-columns: 1.25fr 0.75fr; }
 .cards { grid-template-columns: 1fr 1fr; }
 .band-banner {
-  background: #0033a0;
+  background: #002892;
   line-height: 0;
 }
 .band-banner img {
@@ -360,7 +360,7 @@ button.day.picked { box-shadow: inset 0 0 0 3px #e0b84a; }
 }
 .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .shot { margin: 0; background: #fff; border: 1px solid #e1e8f4; border-radius: 4px; overflow: hidden; }
-.shot img, .card.live img { width: 100%; max-height: 320px; object-fit: contain; background: #0033a0; }
+.shot img, .card.live img { width: 100%; max-height: 320px; object-fit: contain; background: #002892; }
 .shot figcaption { padding: 10px 12px; font-weight: 700; }
 .logo-row {
   display: grid;
