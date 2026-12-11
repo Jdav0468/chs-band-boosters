@@ -328,8 +328,8 @@
     var homeMember = document.getElementById("home-member");
     if (homeMember) {
       homeMember.textContent = storeOpen
-        ? "Family membership is $15. It is optional. Members can vote at meetings. Pay it on the band store."
-        : "Family membership is $15. It is optional. Members can vote at meetings. The band store is closed right now, so membership cannot be paid until the store opens.";
+        ? "You do not have to pay to be in band. A $15 family membership is optional. It only lets you vote at booster meetings. Pay it on the band store if you want that vote."
+        : "You do not have to pay to be in band. A $15 family membership is optional. It only lets you vote at booster meetings. The band store is closed, so there is nothing to pay right now.";
     }
     var homeBoard = document.getElementById("home-board");
     if (homeBoard && data.people && data.people.length) {
@@ -346,7 +346,7 @@
     if (storeNote) {
       storeNote.textContent = storeOpen
         ? "The band store is open. Membership, shirts, and other band payments are paid here."
-        : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. Membership, shirts, and other band payments are paid there when it is open.";
+        : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. Nothing needs to be paid while it is closed.";
       var storeLink = document.getElementById("store-note-link");
       if (storeOpen) {
         if (!storeLink) {
@@ -362,8 +362,8 @@
     var storeStart = document.getElementById("store-start");
     if (storeStart) {
       storeStart.innerHTML = storeOpen
-        ? '<a href="' + esc(storeUrl) + '">Pay the $15 membership</a> if you want to vote at meetings. It is optional.'
-        : "Family membership is $15 if you want to vote at meetings. It is optional. It is paid on the band store. The store is closed right now.";
+        ? "You do not have to pay to be in band. A membership is optional and is only for voting at meetings."
+        : "You do not have to pay anything to be in band or to use this site.";
     }
 
     var newsList = document.getElementById("news-list");
