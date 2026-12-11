@@ -182,7 +182,7 @@
       if (!editing) return;
       var root = visiblePaper();
       if (!root) return;
-      root.querySelectorAll("h1, h2, p, li, td").forEach(function (el) {
+      root.querySelectorAll("h1, h2, p, li, td, .bylaws").forEach(function (el) {
         el.setAttribute("contenteditable", "true");
       });
     }
