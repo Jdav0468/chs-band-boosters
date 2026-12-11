@@ -896,10 +896,10 @@
     },
     {
       "date": "2027-03-22",
-      "label": "Community Band",
+      "label": "No School",
       "school": true,
-      "time": "6:30-8:00 PM",
-      "location": "Band Room",
+      "time": "",
+      "location": "",
       "note": ""
     },
     {
