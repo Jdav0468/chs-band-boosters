@@ -328,8 +328,8 @@
     var homeMember = document.getElementById("home-member");
     if (homeMember) {
       homeMember.textContent = storeOpen
-        ? "You do not have to pay to be in band. A $15 family membership is optional. It only lets you vote at booster meetings. Pay it on the band store if you want that vote."
-        : "You do not have to pay to be in band. A $15 family membership is optional. It only lets you vote at booster meetings. The band store is closed, so there is nothing to pay right now.";
+        ? "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. Pay it for each student on the band store. A $15 booster membership is separate and optional. It only lets you vote at meetings."
+        : "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. Pay the fee for each student. The band store is closed, so it cannot be paid until the store opens. A $15 booster membership is separate and optional. It only lets you vote at meetings.";
     }
     var homeBoard = document.getElementById("home-board");
     if (homeBoard && data.people && data.people.length) {
@@ -345,8 +345,8 @@
     var storeNote = document.getElementById("store-note");
     if (storeNote) {
       storeNote.textContent = storeOpen
-        ? "The band store is open. Membership, shirts, and other band payments are paid here."
-        : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. Nothing needs to be paid while it is closed.";
+        ? "The band store is open. Pay the $35 band fee here. The show shirt is included. Pay it for each student. The $15 booster membership is optional and is also paid here."
+        : "The band store is closed right now. The $35 band fee is paid here when the store is open. The show shirt is included in that fee.";
       var storeLink = document.getElementById("store-note-link");
       if (storeOpen) {
         if (!storeLink) {
@@ -362,8 +362,8 @@
     var storeStart = document.getElementById("store-start");
     if (storeStart) {
       storeStart.innerHTML = storeOpen
-        ? "You do not have to pay to be in band. A membership is optional and is only for voting at meetings."
-        : "You do not have to pay anything to be in band or to use this site.";
+        ? "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. Pay it for each student on the band store."
+        : "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. Pay it for each student. The band store is closed, so it cannot be paid until the store opens.";
     }
 
     var newsList = document.getElementById("news-list");
