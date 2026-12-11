@@ -462,7 +462,7 @@
       var keys = Object.keys(marked).filter(function (key) {
         var mark = marked[key];
         return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= soonest && mark && mark.band;
-      }).sort().slice(0, 8);
+      }).sort().slice(0, 9);
       function storyForHome(href) {
         if (!href || href.indexOf("#") < 0) return null;
         var id = href.split("#")[1];
