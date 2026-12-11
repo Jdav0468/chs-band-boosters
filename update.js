@@ -548,8 +548,8 @@
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
-        ["about", "The words under the menu on the home page. The first paragraph is the opening line. For each box after that, put a short title on the first line, then the words. Leave a blank line between boxes.", 8]
-      ]) + '<p class="preview-note">The announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements. For a box with a title, type the title, press Enter, then type the words. Leave a blank line before the next box.</p><div class="grid cards">' +
+        ["about", "The words under the menu on the home page. The first paragraph is the opening line. For each box after that, put a short title on the first line, then the words. Start a line with a dash to make a list. Leave a blank line between boxes.", 8]
+      ]) + '<p class="preview-note">The announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements. For a box with a title, type the title, press Enter, then type the words. Start a line with a dash to make a list. Leave a blank line before the next box.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +

@@ -120,6 +120,9 @@
   function labelHasTime(label) {
     return /\d{1,2}:\d{2}/.test(label) || /\d\s*(am|pm)/i.test(label) || /\d[–-]\d/.test(label);
   }
+  function lineIsItem(line) {
+    return /^[-•]\s+/.test(line);
+  }
   function splitDash(label) {
     var text = String(label || "");
     var bits = text.split(/\s+[—–]\s+/);
@@ -270,9 +273,17 @@
     if (about && copy.about) {
       about.innerHTML = String(copy.about).split(/\n\n+/).filter(Boolean).map(function (block, index) {
         if (index === 0) return "<p>" + esc(block) + "</p>";
-        var lines = block.split(/\n/);
-        var title = lines.length > 1 ? lines.shift() : "";
-        var body = "<p>" + esc(lines.join(" ")) + "</p>";
+        var lines = block.split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+        var title = lines.length && lineIsItem(lines[0]) ? "" : (lines.shift() || "");
+        var items = [];
+        var prose = [];
+        lines.forEach(function (line) {
+          if (lineIsItem(line)) items.push(line.replace(/^[-•]\s+/, ""));
+          else prose.push(line);
+        });
+        var body = "";
+        if (prose.length) body += "<p>" + esc(prose.join(" ")) + "</p>";
+        if (items.length) body += '<ul class="about-list">' + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
         return '<div class="about-point">' + (title ? "<h3>" + esc(title) + "</h3>" : "") + body + "</div>";
       }).join("");
     }

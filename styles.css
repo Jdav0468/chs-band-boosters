@@ -692,6 +692,8 @@ body.easy input[data-copy] {
   color: var(--navy);
 }
 #about-copy .about-point p { margin: 0; font-size: 16px; font-weight: 400; color: var(--ink); }
+#about-copy .about-list { margin: 8px 0 0; padding-left: 1.15em; }
+#about-copy .about-list li { margin: 6px 0; font-size: 16px; }
 #home-member.next-meet {
   margin: 0 0 18px;
   background: #fff8e8;
