@@ -666,6 +666,9 @@ body.easy input[data-copy] {
   line-height: 1.35;
   font-weight: 650;
   color: var(--navy-2);
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto 4px;
 }
 #about-copy .about-point {
   background: #f4f7fd;
