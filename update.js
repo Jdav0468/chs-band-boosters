@@ -401,7 +401,7 @@
     if (moved) pickedDay = moved;
   }
   function dayBox() {
-    if (!pickedDay) return '<p class="preview-note">Click a day. Change the date or the words, or type a new one. Then click Save the website.</p>';
+    if (!pickedDay) return '<p class="preview-note">Click a day. Change the date or the words, or type a new one. Then click Save.</p>';
     var rows = dayEvents(pickedDay).map(function (item) {
       return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-old-date="' + esc(item.oldDate) + '" data-old-label="' + esc(item.oldLabel) + '">' +
         '<label>Date<input class="day-date" type="date" value="' + esc(item.oldDate) + '"></label>' +
@@ -417,7 +417,7 @@
       '<label>Time<input id="day-new-time" placeholder="5:30 PM"></label>' +
       '<label>Location<input id="day-new-where" placeholder="Band room"></label>' +
       '<label>Notes<input id="day-new-note" placeholder="Anything else parents should know"></label>' +
-      '<p class="preview-note">The name, time, and location show on that day. Notes show under them. Then click Save the website.</p></section>';
+      '<p class="preview-note">The name, time, and location show on that day. Notes show under them. Then click Save.</p></section>';
   }
   function endParts() {
     var match = String(data.calendarEnd || "2027-05").match(/^(\d{4})-(\d{2})$/);
@@ -444,7 +444,7 @@
     return '<section class="key-box" id="later-months"><h2>Later months</h2><p>The calendar goes through ' +
       MONTHS[end[1] - 1] + " " + end[0] + ".</p>" +
       '<p class="mini"><button type="button" class="gold-btn" id="add-month">Add the next month</button> <button type="button" class="text-btn" id="add-year">Add the next school year</button></p>' +
-      '<p class="preview-note">Then click Save the website. The new months show on the dates page.</p></section>';
+      '<p class="preview-note">Then click Save. The new months show on the dates page.</p></section>';
   }
   function monthList() {
     var end = endParts();
@@ -577,7 +577,7 @@
         ["schoolUrl", "School website", 1],
         ["boardNote", "The note under the board", 2],
         ["directorNote", "The note under the directors", 3]
-      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then click Save the website.</p><h2>Boosters email</h2><div class="grid cards">' +
+      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then click Save.</p><h2>Boosters email</h2><div class="grid cards">' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
@@ -617,7 +617,7 @@
         dragged = null;
         applyOrder(kind);
         draw();
-        say("Moved. Click Save the website.");
+        say("Moved. Click Save.");
       });
       card.addEventListener("dragover", function (event) {
         if (!dragged || dragged === card) return;
@@ -798,7 +798,7 @@
       else pushSchoolYear();
       shownMonth = monthList().length - 1;
       draw();
-      say("Added. Click Save the website.");
+      say("Added. Click Save.");
       var board = document.getElementById("edit-cal");
       if (board) board.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -831,7 +831,7 @@
       if (!row) return;
       removeDayRow(row);
       draw();
-      say("Taken off that day. Click Save the website.");
+      say("Taken off that day. Click Save.");
       return;
     }
     if (event.target.id === "add-photo") {
@@ -956,7 +956,7 @@
     var urlLabel = document.getElementById("store-url-label");
     var note = document.getElementById("store-switch-note");
     if (urlLabel) urlLabel.hidden = !this.checked;
-    if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Click Save the website." : "The store is closed. Parents cannot buy or pay. Click Save the website.";
+    if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Click Save." : "The store is closed. Parents cannot buy or pay. Click Save.";
   });
   document.getElementById("gate-go").addEventListener("click", function () {
     var nameField = document.getElementById("editor-name");

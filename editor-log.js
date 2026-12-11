@@ -66,7 +66,7 @@
     el = el || document.getElementById("last-change");
     if (!el) return;
     var log = await load();
-    el.innerHTML = [line("website change", log.website), line("paper change", log.papers)].map(escapeHtml).join("<br>");
+    el.innerHTML = [line("update", log.website), line("paper", log.papers)].map(escapeHtml).join("<br>");
   }
   function decode64(b64) {
     return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
