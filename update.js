@@ -718,12 +718,17 @@
     var put = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", {
       method: "PUT",
       headers: headers,
-      body: JSON.stringify({ message: "Update the band site", content: content, sha: sha })
+      body: JSON.stringify({ message: "Update the band site" + (window.EditorLog && EditorLog.readBox() ? " (" + EditorLog.readBox() + ")" : ""), content: content, sha: sha })
     });
     if (!put.ok) { say("It did not save. Wait a minute and click Save again.", true); return; }
     loadedCanon = canon(body);
     document.getElementById("key-setup").hidden = true;
-    say("Saved. The website will show it in about a minute.");
+    var who = window.EditorLog ? EditorLog.readBox() : "";
+    if (who) {
+      try { await EditorLog.write(token, "website", who); } catch (err) {}
+    }
+    if (window.EditorLog) EditorLog.show();
+    say("Saved" + (who ? " by " + who : "") + ". The website will show it in about a minute.");
     draw();
   }
   document.getElementById("save-all").addEventListener("click", function () {
@@ -736,6 +741,12 @@
       document.getElementById("key-setup").hidden = false;
       say("One time on this computer: follow the steps, paste the letters, then click Save again.", true);
       document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (window.EditorLog && !EditorLog.readBox()) {
+      say("Type your name so we know who saved this.", true);
+      var nameBox = document.getElementById("editor-name-save");
+      if (nameBox) nameBox.focus();
       return;
     }
     harvest();
@@ -916,6 +927,10 @@
     document.getElementById("gate").hidden = true;
     document.getElementById("ready").hidden = false;
     localStorage.setItem("chsband-edit-ok", "1");
+    if (window.EditorLog) {
+      EditorLog.fillBox();
+      EditorLog.show();
+    }
     if (data.news) draw();
   }
   document.getElementById("store-open").addEventListener("change", function () {
@@ -925,6 +940,16 @@
     if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Click Save the website." : "The store is closed. Parents cannot buy or pay. Click Save the website.";
   });
   document.getElementById("gate-go").addEventListener("click", function () {
+    var nameField = document.getElementById("editor-name");
+    var who = nameField ? nameField.value.trim() : "";
+    var el = document.getElementById("gate-status");
+    if (!who) {
+      el.textContent = "Type your name, then open the page.";
+      el.className = "status bad";
+      if (nameField) nameField.focus();
+      return;
+    }
+    if (window.EditorLog) EditorLog.setName(who);
     var pw = document.getElementById("gate-pw").value;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
       if (hex(buf) === PASS || hex(buf) === DIRECTOR_PASS) unlock();

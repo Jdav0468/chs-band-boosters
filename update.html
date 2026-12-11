@@ -32,6 +32,9 @@
     <section class="key-box" id="gate">
       <h2>Website password</h2>
       <p>An officer or a band director can use this page. Use the password on the Logins sheet. Do not post it on Facebook.</p>
+      <label>Your name
+        <input id="editor-name" autocomplete="name">
+      </label>
       <label>Password
         <input id="gate-pw" type="password" autocomplete="current-password">
       </label>
@@ -51,7 +54,11 @@
         </label>
         <p class="preview-note">Check the box when parents can buy or pay. Uncheck it when the store closes. Then tap Save the website.</p>
       </section>
+      <p id="last-change" class="preview-note"></p>
       <div class="save-bar">
+        <label>Your name
+          <input id="editor-name-save" autocomplete="name">
+        </label>
         <button class="gold-btn" id="save-all" type="button">Save the website</button>
         <p id="status" class="status"></p>
       </div>
@@ -85,6 +92,7 @@
       <p class="footer-school">Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="update.js?v=63"></script>
+  <script src="editor-log.js?v=1"></script>
+  <script src="update.js?v=64"></script>
 </body>
 </html>

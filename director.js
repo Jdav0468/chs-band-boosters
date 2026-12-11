@@ -342,13 +342,24 @@
       document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
       return false;
     }
+    if (window.EditorLog && !EditorLog.readBox()) {
+      say("Type your name so we know who saved this.", true);
+      var nameBox = document.getElementById("editor-name");
+      if (nameBox) nameBox.focus();
+      return false;
+    }
     say("Saving. Please wait.");
     var body = JSON.stringify(data, null, 2) + "\n";
     if (!await putFile("updates.json", body, "Update the band calendar")) return false;
     loadedCanon = canon(body);
     if (!await putFile("band-calendar.ics", ics(), "Update the band calendar file")) return false;
     document.getElementById("key-setup").hidden = true;
-    say("Saved. The website will show it in about a minute.");
+    var who = window.EditorLog ? EditorLog.readBox() : "";
+    if (who) {
+      try { await EditorLog.write(localStorage.getItem(KEY), "website", who); } catch (err) {}
+    }
+    if (window.EditorLog) EditorLog.show();
+    say("Saved" + (who ? " by " + who : "") + ". The website will show it in about a minute.");
     draw();
     return true;
   }
@@ -410,6 +421,16 @@
     save();
   });
   document.getElementById("gate-go").addEventListener("click", function () {
+    var nameField = document.getElementById("editor-name");
+    var who = nameField ? nameField.value.trim() : "";
+    var el = document.getElementById("gate-status");
+    if (!who) {
+      el.textContent = "Type your name, then log in.";
+      el.className = "status bad";
+      if (nameField) nameField.focus();
+      return;
+    }
+    if (window.EditorLog) EditorLog.setName(who);
     var pw = document.getElementById("gate-pw").value;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
       if (hex(buf) === PASS) unlock();

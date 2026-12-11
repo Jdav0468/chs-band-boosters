@@ -29,6 +29,9 @@
     <section class="key-box" id="gate">
       <h1>Directors</h1>
       <p>This is for the band directors. Use the director password from the Logins sheet. After you log in, you can change the same things the committee can change.</p>
+      <label>Your name
+        <input id="editor-name" autocomplete="name">
+      </label>
       <label>Password
         <input id="gate-pw" type="password" autocomplete="current-password">
       </label>
@@ -39,6 +42,7 @@
     <section id="ready" hidden>
       <h1>The calendar</h1>
       <p class="lede">Click a day. Add something new, or change what is already there. Then click Save this date.</p>
+      <p id="last-change" class="preview-note"></p>
       <div id="date-list"></div>
       <p id="status" class="status"></p>
       <section class="key-box" id="key-setup" hidden>
@@ -68,6 +72,7 @@
       <p class="footer-school">Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="director.js?v=9"></script>
+  <script src="editor-log.js?v=1"></script>
+  <script src="director.js?v=10"></script>
 </body>
 </html>
