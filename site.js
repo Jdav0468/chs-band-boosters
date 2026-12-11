@@ -120,6 +120,12 @@
   function labelHasTime(label) {
     return /\d{1,2}:\d{2}/.test(label) || /\d\s*(am|pm)/i.test(label) || /\d[–-]\d/.test(label);
   }
+  function splitDash(label) {
+    var text = String(label || "");
+    var bits = text.split(/\s+[—–]\s+/);
+    if (bits.length < 2) return { name: text, time: "" };
+    return { name: bits[0], time: bits.slice(1).join(" ") };
+  }
   function withTime(label, item) {
     if (!label || labelHasTime(label)) return label;
     var time = timePhrase(item.homeText) || timePhrase(item.text);
@@ -186,8 +192,10 @@
     });
     function add(item, page) {
       if (!item.cal) return;
-      put(item.cal, withTime(item.calLabel || item.title, item), page + ".html#" + item.id, false, {
-        time: item.calTime,
+      var label = item.calLabel || item.title;
+      var time = String(item.calTime || "").trim() || timePhrase(item.homeText) || timePhrase(item.text);
+      put(item.cal, label, page + ".html#" + item.id, false, {
+        time: time,
         location: item.calLocation,
         note: item.calNote
       });
@@ -209,7 +217,10 @@
       var mark = marked[key];
       if (mark) {
         var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-        var inner = "<b>" + d + "</b><span>" + esc(mark.label) + "</span>";
+        var parts = splitDash(mark.label);
+        var time = mark.time || parts.time;
+        var detail = [time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
+        var inner = "<b>" + d + "</b><span>" + esc(parts.name) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
         if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
         else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
       } else {
@@ -576,8 +587,10 @@
           var mark = marked[key];
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-            var detail = [mark.time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
-            var inner = "<b>" + d + "</b><span>" + esc(mark.label) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
+            var parts = splitDash(mark.label);
+            var time = mark.time || parts.time;
+            var detail = [time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
+            var inner = "<b>" + d + "</b><span>" + esc(parts.name) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
             if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
           } else {

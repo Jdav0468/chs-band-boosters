@@ -508,15 +508,17 @@
     for (var d = 1; d <= count; d++) {
       var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       var items = dayEvents(key);
-      var label = items.map(function (item) {
-        var extra = [item.time, item.location].filter(Boolean).join(", ");
-        return extra ? item.show + " — " + extra : item.show;
-      }).filter(Boolean).join(" · ");
+      var blocks = items.map(function (item) {
+        var html = esc(item.show || "");
+        if (item.time) html += "<br>" + esc(item.time);
+        if (item.location) html += "<br>" + esc(item.location);
+        return html;
+      }).filter(Boolean);
       var school = items.length && items.every(function (item) { return item.school; });
       var both = items.some(function (item) { return item.school; }) && items.some(function (item) { return !item.school; });
-      var cls = "day can-edit" + (label ? " mark" : "") + (school ? " school" : "") + (both ? " both" : "") + (key === pickedDay ? " picked" : "");
+      var cls = "day can-edit" + (blocks.length ? " mark" : "") + (school ? " school" : "") + (both ? " both" : "") + (key === pickedDay ? " picked" : "");
       cells += '<button type="button" class="' + cls + '" data-date="' + key + '"><b>' + d + "</b>" +
-        (label ? "<span>" + esc(label) + "</span>" : "") + "</button>";
+        (blocks.length ? "<span>" + blocks.join("<br>") + "</span>" : "") + "</button>";
     }
     return '<div class="cal">' + cells + "</div>";
   }
