@@ -510,7 +510,7 @@
     return '<section class="section"><h2>' + MONTHS[month - 1] + " " + year + '</h2><div class="cal">' + cells + "</div></section>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["fund", "Fundraising"], ["parents", "Parents"], ["contact", "Contacts"], ["calendar", "Calendar"]];
+    var names = [["home", "Home"], ["calendar", "Calendar"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -536,7 +536,7 @@
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under the menu on the home page. The first paragraph is the opening line. For each box after that, put a short title on the first line, then the words. Leave a blank line between boxes.", 8]
-      ]) + '<p class="preview-note">The home page lists the next 8 band dates, soonest first. A meeting shows on its own date. It does not jump ahead of earlier events. School district days are not listed there. After an event, update the calendar and put the new sign-up link on the Parents page. A box below is only for something that is not a date.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">The announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements. For a box with a title, type the title, press Enter, then type the words. Leave a blank line before the next box.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
