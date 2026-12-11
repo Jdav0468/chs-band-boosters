@@ -579,7 +579,7 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = copyBox([["calendarLine", "The line under the word Calendar", 2]]) + dayBox() + laterBox() +
+      body = '<p class="preview-note">Blue days are band dates. Gold days are school district dates. A blue day with a gold bar has both. Click a day to change it or add one.</p>' + dayBox() + laterBox() +
         monthList().map(function (pair) { return monthGrid(pair[0], pair[1]); }).join("");
     }
     box.innerHTML = tabs() + body;

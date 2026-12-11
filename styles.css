@@ -115,6 +115,13 @@ h1 {
   color: var(--navy-2);
 }
 .lede { font-size: 16px; max-width: 40rem; margin: 0 0 18px; color: var(--muted); }
+.same-day { max-width: 40rem; margin: 0 0 18px; }
+.cal-key { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0 0 18px; }
+.cal-key li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.swatch { width: 18px; height: 18px; border-radius: 4px; flex: none; }
+.swatch.band { background: var(--navy); }
+.swatch.school { background: #f6e7c1; border: 1px solid #d7b56a; }
+.swatch.both { background: var(--navy); box-shadow: inset 5px 0 0 #e0b84a; }
 h2 {
   font-size: 20px;
   letter-spacing: 0;
