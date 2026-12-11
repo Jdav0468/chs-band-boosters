@@ -84,6 +84,7 @@ nav a {
   border-radius: 999px;
 }
 nav a[aria-current="page"] { background: rgba(255,255,255,0.18); box-shadow: none; }
+nav a.fb { color: #f6e7c1; font-weight: 750; }
 nav a.store {
   background: #fff;
   color: var(--navy);
