@@ -464,8 +464,15 @@
           var when = dayName + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
           var featured = index === 0 ? " next-event" : "";
           var body = "";
-          if (featured && story && story.text) body = paragraphs(story.text);
-          else if (blurb) body = "<p>" + esc(blurb) + "</p>";
+          if (featured && story && story.text) {
+            var chunks = String(story.text).split(/\n\n+/).filter(Boolean);
+            body = "<p>" + esc(chunks[0]) + "</p>";
+            if (chunks.length > 1) {
+              body += '<details class="more-details"><summary>Show the details</summary>' +
+                chunks.slice(1).map(function (part) { return "<p>" + esc(part) + "</p>"; }).join("") +
+                "</details>";
+            }
+          } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
           return '<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + body + "</article>";
         }).join("");
       }
