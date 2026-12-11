@@ -138,7 +138,7 @@
           homeText: (text || title).split("\n")[0],
           cal: picked,
           calLabel: picked ? (title || "") : "",
-          name: kind === "job" ? (text || "Open") : (title || "New person"),
+          name: kind === "job" ? text : (title || "New person"),
           role: kind === "job" ? (title || "New job") : text
         };
         data[name].push(made);
@@ -154,7 +154,7 @@
       var item = data[name][index];
       if (kind === "job") {
         item.role = title || item.role;
-        item.name = text || "Open";
+        item.name = text;
         return;
       }
       if (kind === "person" || kind === "director") {
@@ -237,7 +237,7 @@
     if (kind === "job") {
       return '<article class="card live" data-kind="job" data-id="' + esc(item.id) + '">' +
         '<label>Job<h3 contenteditable="true">' + esc(item.role || "New job") + "</h3></label>" +
-        '<label>Who has it. Type Open if nobody does yet.<p class="body" contenteditable="true">' + esc(item.name || "Open") + "</p></label>" +
+        '<label>Who has it<p class="body" contenteditable="true">' + esc(item.name || "") + "</p></label>" +
         moves() + "</article>";
     }
     if (kind === "person" || kind === "director") {
@@ -597,9 +597,6 @@
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
-        '<h2 class="section">Other jobs</h2><p class="preview-note">These are the hands-on jobs. Type Open when nobody has that job yet.</p><div class="grid cards">' +
-        (data.jobs || []).map(function (item) { return liveCard(item, "job"); }).join("") +
-        '<article class="card live add-card" data-kind="job" data-id="new"><p class="preview-note">Add a job</p><label>Job<h3 contenteditable="true">Type the job</h3></label><label>Who has it<p class="body" contenteditable="true">Open</p></label></article></div>' +
         '<h2 class="section">Band directors</h2><div class="grid cards">' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';

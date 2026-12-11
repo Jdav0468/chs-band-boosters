@@ -986,7 +986,7 @@
     {
       "id": "help",
       "title": "Sign up to help",
-      "text": "Each event that needs help gets its own new SignUpGenius. That includes concerts and marching band season. The link below is only for the current event. When that event is over, this link comes down and the next event gets a new sign-up.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for the time you can do.",
+      "text": "Each event that needs help gets its own new SignUpGenius. That includes concerts and marching band season. Help is food, uniforms, and loading equipment. The link below is only for the current event. When that event is over, this link comes down and the next event gets a new sign-up.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for the time you can do.",
       "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
       "linkLabel": "Open the Winter Concert sign-up"
     },
@@ -1142,22 +1142,5 @@
       "link": "https://canva.link/cki25bcm0t13vgo"
     }
   ],
-  "notes": [],
-  "jobs": [
-    {
-      "id": "food",
-      "role": "Food",
-      "name": "Sarah and Jimmy Brewer"
-    },
-    {
-      "id": "uniforms",
-      "role": "Uniforms",
-      "name": "Open"
-    },
-    {
-      "id": "equipment",
-      "role": "Equipment",
-      "name": "Open"
-    }
-  ]
+  "notes": []
 }
