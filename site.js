@@ -689,6 +689,13 @@
         return "<div><b>" + esc(item.name) + "</b><span>" + esc(item.role) + "</span></div>";
       }).join("");
     }
+    var jobs = document.getElementById("jobs");
+    if (jobs && data.jobs && data.jobs.length) {
+      jobs.innerHTML = data.jobs.map(function (item) {
+        var who = item.name || "Open";
+        return "<div><b>" + esc(item.role) + "</b><span>" + esc(who) + "</span></div>";
+      }).join("");
+    }
 
     var photoList = document.getElementById("photo-list");
     if (photoList && data.photos && data.photos.length) {

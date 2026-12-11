@@ -61,6 +61,7 @@
     if (kind === "homenote") return "homeNotes";
     if (kind === "panel") return "panels";
     if (kind === "person") return "people";
+    if (kind === "job") return "jobs";
     if (kind === "director") return "directors";
     if (kind === "email") return "emails";
     if (kind === "photo") return "photos";
@@ -124,7 +125,7 @@
           if (!link) return;
         } else if (!title && !text) return;
         var made = {
-          id: (kind === "homenote" ? "home-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : kind === "email" ? "email-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          id: (kind === "homenote" ? "home-" : kind === "job" ? "job-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : kind === "email" ? "email-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
@@ -137,11 +138,11 @@
           homeText: (text || title).split("\n")[0],
           cal: picked,
           calLabel: picked ? (title || "") : "",
-          name: title || "New person",
-          role: text
+          name: kind === "job" ? (text || "Open") : (title || "New person"),
+          role: kind === "job" ? (title || "New job") : text
         };
         data[name].push(made);
-        if (kind !== "person" && kind !== "panel" && onHome) {
+        if (kind !== "person" && kind !== "panel" && kind !== "job" && onHome) {
           data.homeOrder = data.homeOrder || [];
           data.homeOrder.push(made.id);
         }
@@ -151,6 +152,11 @@
       var index = data[name].findIndex(function (row) { return row.id === id; });
       if (index < 0) return;
       var item = data[name][index];
+      if (kind === "job") {
+        item.role = title || item.role;
+        item.name = text || "Open";
+        return;
+      }
       if (kind === "person" || kind === "director") {
         item.name = title || item.name;
         item.role = text;
@@ -226,6 +232,12 @@
       return '<article class="card live" data-kind="email" data-id="' + esc(item.id) + '">' +
         '<label>Who it is for<h3 contenteditable="true">' + esc(item.label || "Boosters") + "</h3></label>" +
         '<label>Email address<input class="f-link" value="' + esc(item.address || "") + '"></label>' +
+        moves() + "</article>";
+    }
+    if (kind === "job") {
+      return '<article class="card live" data-kind="job" data-id="' + esc(item.id) + '">' +
+        '<label>Job<h3 contenteditable="true">' + esc(item.role || "New job") + "</h3></label>" +
+        '<label>Who has it. Type Open if nobody does yet.<p class="body" contenteditable="true">' + esc(item.name || "Open") + "</p></label>" +
         moves() + "</article>";
     }
     if (kind === "person" || kind === "director") {
@@ -585,6 +597,9 @@
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
+        '<h2 class="section">Other jobs</h2><p class="preview-note">These are the hands-on jobs. Type Open when nobody has that job yet.</p><div class="grid cards">' +
+        (data.jobs || []).map(function (item) { return liveCard(item, "job"); }).join("") +
+        '<article class="card live add-card" data-kind="job" data-id="new"><p class="preview-note">Add a job</p><label>Job<h3 contenteditable="true">Type the job</h3></label><label>Who has it<p class="body" contenteditable="true">Open</p></label></article></div>' +
         '<h2 class="section">Band directors</h2><div class="grid cards">' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';

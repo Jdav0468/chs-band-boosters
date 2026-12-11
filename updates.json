@@ -1142,5 +1142,22 @@
       "link": "https://canva.link/cki25bcm0t13vgo"
     }
   ],
-  "notes": []
+  "notes": [],
+  "jobs": [
+    {
+      "id": "food",
+      "role": "Food",
+      "name": "Sarah and Jimmy Brewer"
+    },
+    {
+      "id": "uniforms",
+      "role": "Uniforms",
+      "name": "Open"
+    },
+    {
+      "id": "equipment",
+      "role": "Equipment",
+      "name": "Open"
+    }
+  ]
 }
