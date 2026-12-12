@@ -156,7 +156,7 @@
     if (same) return label.length < prev.length ? label : prev;
     if (covers(prev, label)) return prev;
     if (covers(label, prev)) return label;
-    return label + " · " + prev;
+    return prev + " · " + label;
   }
   function marks(data) {
     var out = {};
