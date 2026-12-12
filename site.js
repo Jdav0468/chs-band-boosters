@@ -158,37 +158,82 @@
     if (covers(label, prev)) return label;
     return prev + " · " + label;
   }
+  function eventName(label) {
+    return splitDash(label).name;
+  }
+  function summarize(mark) {
+    mark.label = mark.events.map(function (ev) { return eventName(ev.label); }).join(" · ");
+    mark.time = mark.events.map(function (ev) { return ev.time; }).filter(Boolean).join(" · ");
+    mark.location = mark.events.map(function (ev) { return ev.location; }).filter(function (value, index, list) {
+      return value && list.indexOf(value) === index;
+    }).join(" · ");
+    mark.note = mark.events.map(function (ev) { return ev.note; }).filter(Boolean).join(" · ");
+    var linked = mark.events.filter(function (ev) { return ev.href; })[0];
+    mark.href = linked ? linked.href : "";
+  }
+  function dayEventsHtml(mark, dayNum) {
+    var events = mark.events && mark.events.length ? mark.events : [{
+      label: mark.label,
+      time: mark.time,
+      location: mark.location,
+      note: mark.note
+    }];
+    var blocks = events.map(function (ev) {
+      var parts = splitDash(ev.label);
+      var time = ev.time || parts.time;
+      var extra = [time, ev.location, ev.note].filter(Boolean).map(esc).join("<br>");
+      return '<span class="ev">' + esc(parts.name) + (extra ? "<small>" + extra + "</small>" : "") + "</span>";
+    }).join("");
+    return "<b>" + dayNum + "</b><span>" + blocks + "</span>";
+  }
   function marks(data) {
     var out = {};
     function put(date, label, href, school, extra) {
       if (!date || !label) return;
       extra = extra || {};
+      var ev = {
+        label: label,
+        time: String(extra.time || "").trim(),
+        location: String(extra.location || "").trim(),
+        note: String(extra.note || "").trim(),
+        href: href || "",
+        school: !!school
+      };
       var prev = out[date];
-      function addBit(key, value) {
-        value = String(value || "").trim();
-        if (!value) return;
-        if (!prev[key]) prev[key] = value;
-        else if (prev[key].indexOf(value) === -1) prev[key] += " · " + value;
-      }
       if (!prev) {
         out[date] = {
-          href: href || "",
-          label: label,
-          school: !!school,
-          band: !school,
-          time: String(extra.time || "").trim(),
-          location: String(extra.location || "").trim(),
-          note: String(extra.note || "").trim()
+          href: ev.href,
+          label: eventName(ev.label),
+          school: ev.school,
+          band: !ev.school,
+          time: ev.time,
+          location: ev.location,
+          note: ev.note,
+          events: [ev]
         };
         return;
       }
-      prev.label = fold(prev.label, label);
-      if (href) prev.href = href;
+      var merged = false;
+      prev.events.forEach(function (old) {
+        if (merged) return;
+        var same = covers(old.label, ev.label) && covers(ev.label, old.label);
+        var oldBroader = covers(old.label, ev.label);
+        var evBroader = covers(ev.label, old.label);
+        if (!(same || oldBroader || evBroader)) return;
+        if (same) {
+          if (eventName(ev.label).length < eventName(old.label).length) old.label = ev.label;
+        } else if (evBroader) old.label = ev.label;
+        if (!old.time && ev.time) old.time = ev.time;
+        if (!old.location && ev.location) old.location = ev.location;
+        if (!old.note && ev.note) old.note = ev.note;
+        if (ev.href) old.href = ev.href;
+        if (ev.school) old.school = true;
+        merged = true;
+      });
+      if (!merged) prev.events.push(ev);
       if (school) prev.school = true;
       else prev.band = true;
-      addBit("time", extra.time);
-      addBit("location", extra.location);
-      addBit("note", extra.note);
+      summarize(prev);
     }
     (data.dates || []).forEach(function (item) {
       put(item.date, item.label, "", !!item.school, { time: item.time, location: item.location, note: item.note });
@@ -220,10 +265,7 @@
       var mark = marked[key];
       if (mark) {
         var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-        var parts = splitDash(mark.label);
-        var time = mark.time || parts.time;
-        var detail = [time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
-        var inner = "<b>" + d + "</b><span>" + esc(parts.name) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
+        var inner = dayEventsHtml(mark, d);
         if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
         else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
       } else {
@@ -446,9 +488,15 @@
       homeCards.innerHTML = upcoming.map(function (key) {
         var mark = marked[key];
         var story = storyFor(mark.href);
+        var titleText = mark.events && mark.events.length > 1
+          ? mark.events.map(function (ev) {
+              var name = eventName(ev.label);
+              return ev.time ? name + ", " + ev.time : name;
+            }).join(" · ")
+          : mark.label;
         var title = mark.href
-          ? '<a href="' + esc(mark.href) + '">' + esc(mark.label) + "</a>"
-          : esc(mark.label);
+          ? '<a href="' + esc(mark.href) + '">' + esc(titleText) + "</a>"
+          : esc(titleText);
         var detail = story && story.homeText && story.homeText !== mark.label ? "<p>" + esc(story.homeText) + "</p>" : "";
         return '<article class="card"><p class="kicker">' + esc(weekdayDate(key)) + "</p><h3>" + title + "</h3>" + detail + "</article>";
       }).join("");
@@ -477,7 +525,12 @@
         homeNews.innerHTML = keys.map(function (key, index) {
           var mark = marked[key];
           var story = storyForHome(mark.href);
-          var title = story ? story.title : mark.label;
+          var title = story ? story.title : (mark.events && mark.events.length > 1
+            ? mark.events.map(function (ev) {
+                var name = eventName(ev.label);
+                return ev.time ? name + ", " + ev.time : name;
+              }).join(" · ")
+            : mark.label);
           var href = mark.href || "calendar.html";
           var blurb = story && story.homeText ? story.homeText : "";
           var parts = key.split("-");
@@ -598,10 +651,7 @@
           var mark = marked[key];
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
-            var parts = splitDash(mark.label);
-            var time = mark.time || parts.time;
-            var detail = [time, mark.location, mark.note].filter(Boolean).map(esc).join("<br>");
-            var inner = "<b>" + d + "</b><span>" + esc(parts.name) + (detail ? "<small>" + detail + "</small>" : "") + "</span>";
+            var inner = dayEventsHtml(mark, d);
             if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
           } else {
