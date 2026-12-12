@@ -353,6 +353,9 @@ h3 a { text-decoration: none; }
 .month-empty { margin: 12px 0 4px; }
 .day b { display: block; font-weight: 750; }
 .day span { display: block; font-size: 11px; line-height: 1.2; margin-top: 4px; }
+.day .ev { display: block; }
+.day .ev + .ev { margin-top: 6px; }
+.day .ev small { display: block; margin-top: 1px; }
 .day.mark { background: var(--navy); color: #fff; border-color: var(--navy); }
 .day.mark.school { background: #f6e7c1; color: #1c2d4a; border-color: #d7b56a; }
 .day.mark.both { box-shadow: inset 5px 0 0 #e0b84a; }
