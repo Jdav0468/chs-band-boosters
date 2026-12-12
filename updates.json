@@ -113,8 +113,8 @@
     {
       "id": "cookie",
       "when": "February",
-      "title": "Country cookie",
-      "text": "We will do Country cookie again in February. The date is not set yet.",
+      "title": "Country Cookie",
+      "text": "We will sell Country Cookie again in February. The date is not set yet.",
       "link": "",
       "linkLabel": "",
       "onHome": false,
@@ -151,14 +151,14 @@
     {
       "id": "cookie-2026",
       "when": "Monday, February 2, 2026",
-      "title": "Country cookie",
-      "text": "The Valentine's Country cookie sale was February 2, 2026.",
+      "title": "Country Cookie",
+      "text": "The Valentine's Country Cookie sale was February 2, 2026.",
       "link": "",
       "linkLabel": "",
       "onHome": false,
       "homeText": "Valentine's sale on February 2, 2026.",
       "cal": "2026-02-02",
-      "calLabel": "Country cookie",
+      "calLabel": "Country Cookie",
       "past": true
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "date": "2026-12-08",
-      "label": "7th rehearsal",
+      "label": "7th grade rehearsal",
       "note": "",
       "time": "5:30-6:30 PM",
       "location": "Band room"
@@ -969,7 +969,7 @@
     },
     {
       "date": "2026-12-08",
-      "label": "8th rehearsal",
+      "label": "8th grade rehearsal",
       "time": "7:00-8:00 PM",
       "location": "Band Room",
       "note": ""
@@ -993,7 +993,7 @@
     {
       "id": "help",
       "title": "Sign up to help",
-      "text": "Each event that needs help gets its own new SignUpGenius. That includes concerts and marching band season. Help is food, uniforms, and loading equipment. The link below is only for the current event. When that event is over, this link comes down and the next event gets a new sign-up.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for the time you can do.",
+      "text": "Each event that needs help gets its own new SignUpGenius. That includes concerts and marching band season. Help is food, uniforms, and loading equipment. The link below is only for the current event. When that event is over, this link comes down and the next event gets a new sign-up.\n\nRight now: refreshments at the Winter Concert. Two times are open. Sign up for a time you can work.",
       "link": "https://www.signupgenius.com/go/10C0444AAAE2BA5FEC70-68102997-refreshments",
       "linkLabel": "Open the Winter Concert sign-up"
     },
@@ -1098,7 +1098,7 @@
     {
       "id": "chad",
       "name": "Chad Lippincott",
-      "role": "Assistant Director of Bands at Central High School. Also teaches middle school band and percussion and jazz ensembles.",
+      "role": "Assistant Director of Bands at Central High School. Also teaches middle school band, percussion, and jazz ensembles.",
       "email": "ChadLippincott@sjsd.k12.mo.us"
     },
     {
@@ -1133,7 +1133,7 @@
     "schoolUrl": "https://central.sjsd.k12.mo.us",
     "boardNote": "Use the boosters email. Personal phone numbers are not listed here.",
     "directorNote": "Questions about music, attendance, and call times go to the directors at the school. Booster questions go to the email above.",
-    "calendarLine": "Blue is a band date. Gold is a St. Joseph School District date. A blue day with a gold bar has both.",
+    "calendarLine": "Blue is a band date. Gold is a St. Joseph School District date. A blue day with a gold bar has both a band date and a school date.",
     "homeIntro": "The CHS Band Boosters are families who work together to raise money and support the Central bands. The money comes from memberships, fundraisers through the year, and the band store when it is open. It pays for trips, equipment, and other band needs the school district may not cover.",
     "changesNote": "If a time changes or something is called off, it will be on the calendar and in the Facebook group.",
     "marching": "Marching season usually runs from late July through October.\n\nNew marchers and student leaders come in first. Then every marching student goes to band camp. Camp is required. The dates are posted on the calendar when they are set. Percussion also has drumline camp, and color guard has its own camp.\n\nAfter camp, the band rehearses on weekday evenings and plays at home football games. Competitions usually start in late September and go through October. Parents help at the games and competitions with the field, food, and loading equipment.\n\nOutside, the only shoes allowed are tennis shoes or marching shoes. Bring your instrument, music, a pencil, a hat or sunglasses, sunscreen, a refillable water bottle, and lunch.\n\nMissouri high school rules, called MSHSAA, require an up-to-date sports physical. A physical is good for two years. If you had one last year, it is still good. Upload it in Final Forms. That is the school\u2019s online form site. Every student must be registered there.\n[How to register in Final Forms](https://gocentralindians.com/2025/05/14/finalforms-new-registration-process-for-2025-26-now-open/)\n[MSHSAA physical form](https://www.mshsaa.org/resources/SportsMedicine/MSHSAA-PPE-MH-SSMB.pdf)\n\nQuestions go to Ms. Wootten at LynneaWootten@sjsd.k12.mo.us.",
