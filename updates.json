@@ -589,9 +589,17 @@
     },
     {
       "date": "2026-12-01",
-      "label": "Middle school rehearsal",
-      "time": "5:30-6:30 PM and 7:00-8:00 PM",
-      "location": "Band room"
+      "label": "7th grade rehearsal",
+      "time": "5:30-6:30 PM",
+      "location": "Band room",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "label": "8th grade rehearsal",
+      "time": "7:00-8:00 PM",
+      "location": "Band room",
+      "note": ""
     },
     {
       "date": "2026-12-05",
@@ -613,6 +621,13 @@
       "note": "",
       "time": "5:30-6:30 PM",
       "location": "Band room"
+    },
+    {
+      "date": "2026-12-08",
+      "label": "8th grade rehearsal",
+      "time": "7:00-8:00 PM",
+      "location": "Band room",
+      "note": ""
     },
     {
       "date": "2026-12-10",
@@ -965,13 +980,6 @@
       "label": "Community Band Concert",
       "time": "TBD",
       "location": "TBD",
-      "note": ""
-    },
-    {
-      "date": "2026-12-08",
-      "label": "8th grade rehearsal",
-      "time": "7:00-8:00 PM",
-      "location": "Band Room",
       "note": ""
     },
     {
