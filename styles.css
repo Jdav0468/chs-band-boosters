@@ -459,8 +459,8 @@ footer p { margin: 0 0 6px; }
   background: #fff;
   font: inherit;
 }
-.edit-card label.check { display: flex; gap: 8px; align-items: center; }
-.edit-card label.check input { width: auto; }
+.edit-card label.check, .key-box label.check { display: flex; gap: 8px; align-items: flex-start; }
+.edit-card label.check input, .key-box label.check input { width: auto; margin-top: 4px; flex: 0 0 auto; }
 .gold-btn, .text-btn {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 15px;
@@ -565,6 +565,55 @@ footer p { margin: 0 0 6px; }
   padding: 12px 0 8px;
   margin-top: 18px;
 }
+body.easy .save-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  background: #fff;
+  border-top: 3px solid #d4a017;
+  box-shadow: 0 -6px 18px rgba(0, 20, 60, 0.12);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  margin: 0;
+}
+body.easy:has(.save-bar) { padding-bottom: 150px; }
+body.easy .save-bar .gold-btn { margin: 0; min-height: 48px; }
+body.easy .save-bar input { font-size: 16px; min-height: 44px; }
+body.easy .save-bar .status { flex: 1 1 100%; margin: 0; }
+body.easy .key-box input,
+body.easy .key-box textarea { font-size: 18px; min-height: 44px; }
+body.easy .day-remove,
+body.easy .upcoming-list button { min-height: 44px; }
+body.easy .day-remove {
+  font-size: 16px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #8a2a2a;
+  border-radius: 8px;
+  color: #8a2a2a;
+}
+.upcoming-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 0 0 8px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.upcoming-list button strong { display: block; font-size: 18px; font-weight: 700; color: var(--navy); }
+.upcoming-list button span { display: block; font-size: 16px; line-height: 1.35; }
+body.easy .cal button.day { min-height: 52px; }
+body.easy .day span { font-size: 13px; line-height: 1.25; }
 .save-bar .gold-btn { font-size: 20px; padding: 12px 22px; }
 .card .mini { margin-top: 8px; }
 .card .mini .text-btn { font-size: 14px; }

@@ -246,7 +246,7 @@
   function unlock() {
     localStorage.setItem("chsband-director-ok", "1");
     localStorage.setItem("chsband-edit-ok", "1");
-    location.href = "update.html";
+    location.href = "update.html#calendar";
   }
   function hex(buf) {
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");

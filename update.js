@@ -12,7 +12,7 @@
   function decode64(b64) {
     return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
   }
-  var view = "home";
+  var view = location.hash === "#calendar" ? "calendar" : "home";
   var pickedDay = "";
   var shownMonth = -1;
 
@@ -245,14 +245,14 @@
         ? '<label>School email<input class="f-link" value="' + esc(item.email || "") + '"></label>'
         : "";
       return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
-        "<h3 contenteditable=\"true\">" + esc(item.name) + "</h3>" +
-        '<p class="body" contenteditable="true">' + esc(item.role) + "</p>" + mail + moves() + "</article>";
+        '<label>Name<h3 contenteditable="true">' + esc(item.name) + "</h3></label>" +
+        '<label>Job<p class="body" contenteditable="true">' + esc(item.role) + "</p></label>" + mail + moves() + "</article>";
     }
     if (kind === "panel") {
       var link = item.id === "month" ? "" : '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>';
-      var body = item.id === "month" ? '<p class="preview-note">This box fills itself with the dates.</p>' : '<p class="body" contenteditable="true">' + esc(item.text) + "</p>";
+      var body = item.id === "month" ? '<p class="preview-note">This box fills itself with the dates.</p>' : '<label>Words<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>";
       return '<article class="card live" data-kind="panel" data-id="' + esc(item.id) + '">' +
-        "<h3 contenteditable=\"true\">" + esc(item.title) + "</h3>" + body + link + moves() + "</article>";
+        '<label>Title<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" + body + link + moves() + "</article>";
     }
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
       dateFields(item) +
@@ -317,6 +317,64 @@
     });
     return list;
   }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function clockLabel(value) {
+    if (!/^\d{2}:\d{2}$/.test(value || "")) return "";
+    var h = Number(value.slice(0, 2));
+    var mi = value.slice(3, 5);
+    if (h > 23 || Number(mi) > 59) return "";
+    var ap = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + ":" + mi + " " + ap;
+  }
+  function joinTime(start, end) {
+    var a = clockLabel(start);
+    var b = clockLabel(end);
+    if (!a) return "";
+    if (!b || a === b) return a;
+    return a + "–" + b;
+  }
+  function to24(chunk, fallbackAp) {
+    var match = String(chunk || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+    if (!match) return "";
+    var h = Number(match[1]);
+    var mi = match[2] || "00";
+    var ap = (match[3] || fallbackAp || "").toLowerCase();
+    if (!ap || h > 12 || Number(mi) > 59) return "";
+    if (ap === "pm" && h < 12) h += 12;
+    if (ap === "am" && h === 12) h = 0;
+    if (h > 23) return "";
+    return String(h).padStart(2, "0") + ":" + mi;
+  }
+  function splitTime(text) {
+    var raw = String(text || "").trim();
+    if (!raw || /^(all day|tbd|time not set)$/i.test(raw)) return { start: "", end: "", extra: "" };
+    if (/\sand\s/i.test(raw)) return { start: "", end: "", extra: raw };
+    var parts = raw.split(/\s*(?:-|–|—|to)\s*/);
+    if (parts.length > 2) return { start: "", end: "", extra: raw };
+    if (parts.length === 1) {
+      var only = to24(parts[0], "");
+      return only ? { start: only, end: "", extra: "" } : { start: "", end: "", extra: raw };
+    }
+    var endAp = (parts[1].match(/am|pm/i) || [""])[0];
+    var startAp = (parts[0].match(/am|pm/i) || [""])[0] || endAp;
+    var start = to24(parts[0], startAp);
+    var end = to24(parts[1], endAp || startAp);
+    if (!start || !end) return { start: "", end: "", extra: raw };
+    return { start: start, end: end, extra: "" };
+  }
+  function timeInputs(classPrefix, time) {
+    var parts = splitTime(time);
+    if (parts.extra) {
+      return '<label>Time. Write it the way parents should read it.<input class="' + classPrefix + '-time" value="' + esc(time) + '" placeholder="5:30–6:30 PM and 7:00–8:00 PM"></label>';
+    }
+    return '<label>Starts<input class="' + classPrefix + '-start" type="time" value="' + esc(parts.start) + '"></label>' +
+      '<label>Ends. Leave this empty if you do not know when it ends.<input class="' + classPrefix + '-end" type="time" value="' + esc(parts.end) + '"></label>';
+  }
   function applyDayRow(rowEl) {
     var source = rowEl.getAttribute("data-source");
     var id = rowEl.getAttribute("data-id");
@@ -324,7 +382,12 @@
     var oldLabel = rowEl.getAttribute("data-old-label");
     var newDate = (rowEl.querySelector(".day-date").value || "").trim();
     var newLabel = (rowEl.querySelector(".day-name").value || "").trim();
-    var newTime = (rowEl.querySelector(".day-time") || { value: "" }).value.trim();
+    var textTime = rowEl.querySelector(".day-time");
+    var newTime = textTime ? textTime.value.trim() : joinTime((rowEl.querySelector(".day-start") || {}).value, (rowEl.querySelector(".day-end") || {}).value);
+    if (!newTime) {
+      var originalTime = (rowEl.getAttribute("data-old-time") || "").trim();
+      if (/^(all day|tbd|time not set)$/i.test(originalTime)) newTime = originalTime;
+    }
     var newWhere = (rowEl.querySelector(".day-where") || { value: "" }).value.trim();
     var newNote = (rowEl.querySelector(".day-note") || { value: "" }).value.trim();
     if (!newDate || !newLabel) return;
@@ -336,6 +399,8 @@
           item.time = newTime;
           item.location = newWhere;
           item.note = newNote;
+          var schoolBox = rowEl.querySelector(".day-school");
+          if (schoolBox) item.school = schoolBox.checked;
         }
       });
       return;
@@ -384,52 +449,133 @@
       return !(entry.date === oldDate && (entry.label === oldLabel || loose(entry.label, oldLabel) || loose(entry.label, previous)));
     });
   }
+  function readQuickAdd() {
+    var nameEl = document.getElementById("quick-name");
+    var dateEl = document.getElementById("quick-date");
+    if (!nameEl || !dateEl) return;
+    var name = nameEl.value.trim();
+    var date = (dateEl.value || "").trim();
+    if (!name || !date) return;
+    var time = joinTime((document.getElementById("quick-start") || {}).value, (document.getElementById("quick-end") || {}).value);
+    var where = (document.getElementById("quick-where").value || "").trim();
+    var note = (document.getElementById("quick-note").value || "").trim();
+    var school = document.getElementById("quick-school");
+    data.dates = data.dates || [];
+    var same = data.dates.some(function (item) { return item.date === date && item.label === name; });
+    if (!same) {
+      var made = { date: date, label: name, time: time, location: where, note: note };
+      if (school && school.checked) made.school = true;
+      data.dates.push(made);
+    }
+    nameEl.value = "";
+    dateEl.value = "";
+    document.getElementById("quick-start").value = "";
+    document.getElementById("quick-end").value = "";
+    document.getElementById("quick-where").value = "";
+    document.getElementById("quick-note").value = "";
+    if (school) school.checked = false;
+    pickedDay = date;
+    showMonthOf(date);
+  }
   function readDayEditor() {
     var box = document.getElementById("day-edit");
-    if (!box) return;
-    var moved = "";
-    box.querySelectorAll(".day-row").forEach(function (rowEl) {
-      var next = rowEl.querySelector(".day-date");
-      if (next && next.value) moved = next.value;
-      applyDayRow(rowEl);
-    });
-    var added = box.querySelector("#day-new");
-    var addedTime = box.querySelector("#day-new-time");
-    var addedWhere = box.querySelector("#day-new-where");
-    var addedNote = box.querySelector("#day-new-note");
-    var name = added ? added.value.trim() : "";
-    var time = addedTime ? addedTime.value.trim() : "";
-    var where = addedWhere ? addedWhere.value.trim() : "";
-    var note = addedNote ? addedNote.value.trim() : "";
-    if (name && pickedDay) {
-      data.dates = data.dates || [];
-      var same = data.dates.some(function (item) { return item.date === pickedDay && item.label === name; });
-      if (!same) data.dates.push({ date: pickedDay, label: name, time: time, location: where, note: note });
-      added.value = "";
-      if (addedTime) addedTime.value = "";
-      if (addedWhere) addedWhere.value = "";
-      if (addedNote) addedNote.value = "";
+    if (box) {
+      var moved = "";
+      box.querySelectorAll(".day-row").forEach(function (rowEl) {
+        var next = rowEl.querySelector(".day-date");
+        if (next && next.value) moved = next.value;
+        applyDayRow(rowEl);
+      });
+      var added = box.querySelector("#day-new");
+      var name = added ? added.value.trim() : "";
+      var time = joinTime((box.querySelector("#day-new-start") || {}).value, (box.querySelector("#day-new-end") || {}).value);
+      var whereEl = box.querySelector("#day-new-where");
+      var noteEl = box.querySelector("#day-new-note");
+      var school = box.querySelector("#day-new-school");
+      var where = whereEl ? whereEl.value.trim() : "";
+      var note = noteEl ? noteEl.value.trim() : "";
+      if (name && pickedDay) {
+        data.dates = data.dates || [];
+        var same = data.dates.some(function (item) { return item.date === pickedDay && item.label === name; });
+        if (!same) {
+          var made = { date: pickedDay, label: name, time: time, location: where, note: note };
+          if (school && school.checked) made.school = true;
+          data.dates.push(made);
+        }
+        added.value = "";
+        var startEl = box.querySelector("#day-new-start");
+        var endEl = box.querySelector("#day-new-end");
+        if (startEl) startEl.value = "";
+        if (endEl) endEl.value = "";
+        if (whereEl) whereEl.value = "";
+        if (noteEl) noteEl.value = "";
+        if (school) school.checked = false;
+      }
+      if (moved) pickedDay = moved;
     }
-    if (moved) pickedDay = moved;
+    readQuickAdd();
   }
   function dayBox() {
-    if (!pickedDay) return '<p class="preview-note">Click a day. Change the date or the words, or type a new one. Then click Save.</p>';
+    if (!pickedDay) return "";
     var rows = dayEvents(pickedDay).map(function (item) {
-      return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-old-date="' + esc(item.oldDate) + '" data-old-label="' + esc(item.oldLabel) + '">' +
+      var school = item.school
+        ? '<label class="check"><input class="day-school" type="checkbox" checked> School district day, not a band event</label>'
+        : "";
+      return '<div class="day-row" data-source="' + esc(item.source) + '" data-id="' + esc(item.id || "") + '" data-old-date="' + esc(item.oldDate) + '" data-old-label="' + esc(item.oldLabel) + '" data-old-time="' + esc(item.time || "") + '">' +
         '<label>Date<input class="day-date" type="date" value="' + esc(item.oldDate) + '"></label>' +
-        '<label>What the calendar says<input class="day-name" value="' + esc(item.show) + '"></label>' +
-        '<label>Time<input class="day-time" value="' + esc(item.time || "") + '" placeholder="5:30 PM"></label>' +
-        '<label>Location<input class="day-where" value="' + esc(item.location || "") + '" placeholder="Band room"></label>' +
-        '<label>Notes<input class="day-note" value="' + esc(item.note || "") + '" placeholder="Anything else parents should know"></label>' +
-        '<p class="mini"><button type="button" class="text-btn day-remove">Take this off this day</button></p></div>';
+        '<label>Event name<input class="day-name" value="' + esc(item.show) + '"></label>' +
+        timeInputs("day", item.time || "") +
+        '<label>Place<input class="day-where" value="' + esc(item.location || "") + '" placeholder="Band room"></label>' +
+        '<label>Note for parents. Leave this empty if you do not need one.<input class="day-note" value="' + esc(item.note || "") + '"></label>' +
+        school +
+        '<p class="mini"><button type="button" class="text-btn day-remove">Take this off the calendar</button></p></div>';
     }).join("");
     return '<section class="key-box" id="day-edit"><h2>' + esc(spoken(pickedDay)) + "</h2>" +
       (rows || "<p>Nothing is on this day yet.</p>") +
-      '<label>Add something on this day<input id="day-new" placeholder="Booster meeting"></label>' +
-      '<label>Time<input id="day-new-time" placeholder="5:30 PM"></label>' +
-      '<label>Location<input id="day-new-where" placeholder="Band room"></label>' +
-      '<label>Notes<input id="day-new-note" placeholder="Anything else parents should know"></label>' +
-      '<p class="preview-note">The name, time, and location show on that day. Notes show under them. Then click Save.</p></section>';
+      (rows ? '<p><button type="button" class="gold-btn" id="day-add-more">Add another thing on this day</button></p>' : "") +
+      '<div id="day-more"' + (rows ? " hidden" : "") + ">" +
+      '<label>Event name<input id="day-new" placeholder="Booster meeting"></label>' +
+      '<label>Starts<input id="day-new-start" type="time"></label>' +
+      '<label>Ends. Leave this empty if you do not know when it ends.<input id="day-new-end" type="time"></label>' +
+      '<label>Place<input id="day-new-where" placeholder="Band room"></label>' +
+      '<label>Note for parents. Leave this empty if you do not need one.<input id="day-new-note"></label>' +
+      '<label class="check"><input id="day-new-school" type="checkbox"> This is a school district day, like no school. Leave it off for band events.</label>' +
+      '<p class="preview-note">Then tap Save and publish.</p></div></section>';
+  }
+  function comingUpBox() {
+    var today = todayKey();
+    var keys = {};
+    function consider(date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") || date < today) return;
+      var events = dayEvents(date).filter(function (item) { return !item.school; });
+      if (events.length) keys[date] = events;
+    }
+    (data.dates || []).forEach(function (item) { consider(item.date); });
+    (data.news || []).forEach(function (item) { consider(item.cal); });
+    (data.fundraisers || []).forEach(function (item) { consider(item.cal); });
+    var dates = Object.keys(keys).sort().slice(0, 8);
+    if (!dates.length) return '<section class="key-box"><h2>Change a date</h2><p>No band dates are left. Add one below.</p></section>';
+    var buttons = dates.map(function (key) {
+      var line = keys[key].map(function (item) {
+        var bits = [item.show];
+        if (item.time && !/^(all day|tbd|time not set)$/i.test(item.time)) bits.push(item.time);
+        if (item.location && !/^(tbd|none|n\/a)$/i.test(String(item.location).trim())) bits.push(item.location);
+        return bits.join(", ");
+      }).join(" · ");
+      return '<button type="button" class="upcoming-day" data-date="' + esc(key) + '"><strong>' + esc(spoken(key)) + "</strong><span>" + esc(line) + "</span></button>";
+    }).join("");
+    return '<section class="key-box"><h2>Change a date</h2><p class="preview-note">Tap the date. Change the words, then tap Save and publish. School days are on the month below.</p><div class="upcoming-list">' + buttons + "</div></section>";
+  }
+  function quickAddBox() {
+    return '<section class="key-box" id="quick-add"><h2>Add an event</h2>' +
+      '<label>Date<input id="quick-date" type="date"></label>' +
+      '<label>Event name<input id="quick-name" placeholder="Winter Band Concert"></label>' +
+      '<label>Starts<input id="quick-start" type="time"></label>' +
+      '<label>Ends. Leave this empty if you do not know when it ends.<input id="quick-end" type="time"></label>' +
+      '<label>Place<input id="quick-where" placeholder="CHS Auditorium"></label>' +
+      '<label>Note for parents. Leave this empty if you do not need one.<input id="quick-note"></label>' +
+      '<label class="check"><input id="quick-school" type="checkbox"> This is a school district day, like no school. Leave it off for band events.</label>' +
+      '<p class="preview-note">Leave the times empty for an all-day date. Then tap Save and publish. Phone calendars update from this too.</p></section>';
   }
   function endParts() {
     var match = String(data.calendarEnd || "2027-05").match(/^(\d{4})-(\d{2})$/);
@@ -456,7 +602,7 @@
     return '<section class="key-box" id="later-months"><h2>Later months</h2><p>The calendar goes through ' +
       MONTHS[end[1] - 1] + " " + end[0] + ".</p>" +
       '<p class="mini"><button type="button" class="gold-btn" id="add-month">Add the next month</button> <button type="button" class="text-btn" id="add-year">Add the next school year</button></p>' +
-      '<p class="preview-note">Then click Save. The new months show on the dates page.</p></section>';
+      '<p class="preview-note">Then tap Save and publish. The new months show on the dates page.</p></section>';
   }
   function monthList() {
     var end = endParts();
@@ -491,6 +637,14 @@
     (data.fundraisers || []).forEach(function (item) { keep(item.cal); });
     pairs.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     return pairs;
+  }
+  function showMonthOf(date) {
+    if (!/^\d{4}-\d{2}/.test(date || "")) return;
+    var y = Number(date.slice(0, 4));
+    var m = Number(date.slice(5, 7));
+    monthList().forEach(function (pair, index) {
+      if (pair[0] === y && pair[1] === m) shownMonth = index;
+    });
   }
   function calendarBoard() {
     var months = monthList();
@@ -535,7 +689,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["calendar", "Calendar"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"]];
+    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["photos", "Photos"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -560,8 +714,8 @@
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
-        ["about", "The words under the menu on the home page. The first paragraph is the opening line. For each box after that, put a short title on the first line, then the words. Start a line with a dash to make a list. Leave a blank line between boxes.", 8]
-      ]) + '<p class="preview-note">The announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements. For a box with a title, type the title, press Enter, then type the words. Start a line with a dash to make a list. Leave a blank line before the next box.</p><div class="grid cards">' +
+        ["about", "The words under the menu on the home page. The first paragraph is the opening line. After that, each box needs a title on the first line, then the words. Start a line with a dash to make a list. Leave a blank line between boxes.", 8]
+      ]) + '<p class="preview-note">Announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
@@ -591,7 +745,7 @@
         ["schoolUrl", "School website", 1],
         ["boardNote", "The note under the board", 2],
         ["directorNote", "The note under the directors", 3]
-      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then click Save.</p><h2>Boosters email</h2><div class="grid cards">' +
+      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then tap Save and publish.</p><h2>Boosters email</h2><div class="grid cards">' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
@@ -604,7 +758,7 @@
       body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
         (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
-      body = '<p class="preview-note">Blue days are band dates. Gold days are school district dates. A blue day with a gold bar has both. Use the arrows to change the month. Click a day to change it or add one.</p>' + calendarBoard() + dayBox() + laterBox();
+      body = '<p class="preview-note">Tap a date in the list, or fill in Add an event. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + quickAddBox() + calendarBoard() + laterBox();
     }
     box.innerHTML = tabs() + body;
     bindDrag();
@@ -631,7 +785,7 @@
         dragged = null;
         applyOrder(kind);
         draw();
-        say("Moved. Click Save.");
+        say("Moved. Tap Save and publish.");
       });
       card.addEventListener("dragover", function (event) {
         if (!dragged || dragged === card) return;
@@ -914,9 +1068,9 @@
         if (sent.status === 401) {
           localStorage.removeItem(KEY);
           document.getElementById("key-setup").hidden = false;
-          say("Those letters did not work. Do the steps under the button, then click Save again.", true);
+          say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
         } else {
-          say("The photo did not send. Click Save again.", true);
+          say("The photo did not send. Tap Save and publish again.", true);
         }
         return;
       }
@@ -934,7 +1088,7 @@
     if (!current.ok) {
       localStorage.removeItem(KEY);
       document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps under the button, then click Save again.", true);
+      say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
       return;
     }
     var file = await current.json();
@@ -949,7 +1103,7 @@
       headers: headers,
       body: JSON.stringify({ message: "Update the band site" + (window.EditorLog && EditorLog.readBox() ? " (" + EditorLog.readBox() + ")" : ""), content: content, sha: sha })
     });
-    if (!put.ok) { say("It did not save. Wait a minute and click Save again.", true); return; }
+    if (!put.ok) { say("It did not save. Wait a minute and tap Save and publish again.", true); return; }
     var icsPut = await fetch("https://api.github.com/repos/" + REPO + "/contents/band-calendar.ics", {
       method: "PUT",
       headers: headers,
@@ -959,7 +1113,7 @@
         sha: (await (await fetch("https://api.github.com/repos/" + REPO + "/contents/band-calendar.ics", { headers: headers })).json()).sha
       })
     });
-    if (!icsPut.ok) { say("The website saved, but the phone calendar did not. Click Save again.", true); return; }
+    if (!icsPut.ok) { say("The website saved, but the phone calendar did not. Tap Save and publish again.", true); return; }
     loadedCanon = canon(body);
     document.getElementById("key-setup").hidden = true;
     var who = window.EditorLog ? EditorLog.readBox() : "";
@@ -978,7 +1132,7 @@
     }
     if (!localStorage.getItem(KEY)) {
       document.getElementById("key-setup").hidden = false;
-      say("One time on this computer: follow the steps, paste the letters, then click Save again.", true);
+      say("One time on this computer: follow the steps, paste the letters, then tap Save and publish again.", true);
       document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -1018,6 +1172,8 @@
     if (pick) {
       harvest();
       view = pick.getAttribute("data-view");
+      var nextHash = view === "calendar" ? "#calendar" : "";
+      history.replaceState(null, "", location.pathname + location.search + nextHash);
       draw();
       return;
     }
@@ -1027,7 +1183,7 @@
       else pushSchoolYear();
       shownMonth = monthList().length - 1;
       draw();
-      say("Added. Click Save.");
+      say("Month added. Tap Save and publish.");
       var board = document.getElementById("edit-cal");
       if (board) board.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -1040,10 +1196,11 @@
       draw();
       return;
     }
-    var dayBtn = event.target.closest("button.day");
+    var dayBtn = event.target.closest("button.day, button.upcoming-day");
     if (dayBtn && dayBtn.getAttribute("data-date")) {
       readDayEditor();
       pickedDay = dayBtn.getAttribute("data-date");
+      showMonthOf(pickedDay);
       draw();
       var open = document.getElementById("day-edit");
       if (open) open.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1055,12 +1212,20 @@
       } else if (typed) typed.focus();
       return;
     }
+    if (event.target.id === "day-add-more") {
+      var more = document.getElementById("day-more");
+      if (more) more.hidden = false;
+      event.target.hidden = true;
+      var addedName = document.getElementById("day-new");
+      if (addedName) addedName.focus();
+      return;
+    }
     if (event.target.classList.contains("day-remove")) {
       var row = event.target.closest(".day-row");
       if (!row) return;
       removeDayRow(row);
       draw();
-      say("Taken off that day. Click Save.");
+      say("Taken off that day. Tap Save and publish.");
       return;
     }
     if (event.target.id === "add-photo") {
@@ -1090,7 +1255,7 @@
         arr[i2] = arr[j2];
         arr[j2] = swap2;
       draw();
-      say("Moved. Click Save.");
+      say("Moved. Tap Save and publish.");
       return;
     }
     if (!event.target.classList.contains("remove")) return;
@@ -1099,7 +1264,7 @@
     var listName2 = listFor(kind);
     data[listName2] = (data[listName2] || []).filter(function (item) { return item.id !== id; });
     draw();
-    say("Taken off. Click Save.");
+    say("Taken off. Tap Save and publish.");
   });
   document.getElementById("photo-file").addEventListener("change", function () {
     var file = this.files && this.files[0];
@@ -1116,7 +1281,7 @@
       });
       view = "photos";
       draw();
-      say("Photo added. Type a caption, then click Save.");
+      say("Photo added. Type a caption, then tap Save and publish.");
     }).catch(function () {
       say("That picture did not open. Try a different one.", true);
     });
@@ -1140,21 +1305,9 @@
     data.storeOpen = box.checked;
     data.storeUrl = url;
     (data.panels || []).forEach(function (item) {
-      if (item.id === "store") {
-        item.title = "Band store";
-        item.text = box.checked
-          ? "The band store is open. Membership, shirts, and other band payments are paid here."
-          : "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. The link will be posted here and in the parent Facebook group.";
-        item.link = box.checked ? url : "";
-        item.linkLabel = box.checked ? "Open the band store" : "";
-      }
-      if (item.id === "membership") {
-        item.text = box.checked
-          ? "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. Pay it on the band store."
-          : "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. It is paid on the band store. The store is closed right now, so membership cannot be paid until the store opens.";
-        item.link = box.checked ? url : "";
-        item.linkLabel = box.checked ? "Pay membership" : "";
-      }
+      if (item.id !== "store" && item.id !== "membership") return;
+      item.link = box.checked ? url : "";
+      item.linkLabel = box.checked ? (item.id === "store" ? "Open the band store" : "Pay membership") : "";
     });
   }
   function showStoreSwitch() {
@@ -1185,7 +1338,7 @@
     var urlLabel = document.getElementById("store-url-label");
     var note = document.getElementById("store-switch-note");
     if (urlLabel) urlLabel.hidden = !this.checked;
-    if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Click Save." : "The store is closed. Parents cannot buy or pay. Click Save.";
+    if (note) note.textContent = this.checked ? "The store is open. Parents can buy and pay. Tap Save and publish." : "The store is closed. Parents cannot buy or pay. Tap Save and publish.";
   });
   document.getElementById("gate-go").addEventListener("click", function () {
     var nameField = document.getElementById("editor-name");
