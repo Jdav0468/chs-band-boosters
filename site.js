@@ -693,7 +693,7 @@
           if (pair[0] === Number(focusDate.slice(0, 4)) && pair[1] === Number(focusDate.slice(5, 7))) shown = index;
         } else if (pair[0] < year || (pair[0] === year && pair[1] <= month)) shown = index;
       });
-      var listView = window.matchMedia("(max-width: 700px)").matches;
+      var listView = false;
       function drawMonth(restoreId) {
         var pair = months[shown];
         var year = pair[0];
