@@ -154,6 +154,7 @@ h2 {
 .store-card { display: block; width: min(240px, 100%); margin: 0 0 20px; border-radius: 16px; overflow: hidden; }
 .store-card img { width: 100%; height: auto; }
 .card img.flyer { width: 100%; max-width: 420px; height: auto; margin-top: 10px; }
+.card img.fund-logo { display: block; width: 220px; max-width: 100%; height: auto; margin: 8px 0 12px; }
 button.share-fund, a.share-fund {
   font: inherit;
   font-weight: 700;
