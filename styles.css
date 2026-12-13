@@ -831,6 +831,10 @@ body.home main.page { display: flex; flex-direction: column; }
 body.home #home-announce { order: -1; }
 .event-facts { margin: 0 0 6px; font-weight: 650; }
 @media (max-width: 700px) {
+  .cal-views { display: none; }
+  .cal-board.view-list .cal { display: grid; }
+  .cal-board.view-list .dow { display: block; }
+  .cal-board .cal-agenda { display: block; margin-top: 16px; border-top: 1px solid #e1e8f4; padding-top: 8px; }
   .cal { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .day, .dow { min-width: 0; overflow-wrap: anywhere; }
   .month-btn, .cal-views button, .agenda-row a { min-height: 44px; }
