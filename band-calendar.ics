@@ -683,6 +683,15 @@ DESCRIPTION:Honor band for students who auditioned\, not the whole band. Al
 URL:https://centralbandboosters.org/calendar.html?d=2026-12-12
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-14-chs-band-community-band-concert@centralbandboosters.org
+DTSTAMP:20261213T170000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:CHS Band: Community Band Concert
+LOCATION:CHS Auditorium
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-14
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-15-chs-band-winter-band-concert@centralbandboosters.org
 DTSTAMP:20261213T112736Z
 DTSTART;TZID=America/Chicago:20261215T190000
