@@ -65,6 +65,16 @@
     return 0;
   }
 
+  function byFund(a, b) {
+    function ongoing(item) {
+      return /^ongoing$/i.test(String(item.when || "").trim());
+    }
+    var ao = ongoing(a) ? 0 : 1;
+    var bo = ongoing(b) ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    return bySoonest(a, b);
+  }
+
   function byLatest(a, b) {
     var da = dateOf(a);
     var db = dateOf(b);
@@ -444,6 +454,7 @@
     var fundList = document.getElementById("fund-list");
     if (fundList) {
       var fundSplit = splitByDate(funds);
+      fundSplit.soon.sort(byFund);
       var fundHtml = fundSplit.soon.map(function (item) { return card(item, "", true); }).join("");
       if (fundSplit.past.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundSplit.past.map(function (item) { return card(item); }).join("");
       fundList.innerHTML = fundHtml;
