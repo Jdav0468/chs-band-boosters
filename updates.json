@@ -86,11 +86,11 @@
       "id": "raiseright",
       "when": "Ongoing",
       "title": "RaiseRight",
-      "text": "This does not end. Buy gift cards through RaiseRight and part of what you spend comes back to the band. It runs all year.",
+      "text": "Buy gift cards for stores, gas, and restaurants you already use. You pay the card amount and get the full card. The store sends part of that purchase to the band. Most stores send about 6 percent. Some send more.\n\nIt is free to join. There is nothing to sell, and it runs all year.",
       "link": "https://www.raiseright.com/enroll/8J83VQV27D5Z",
       "linkLabel": "Sign up for RaiseRight",
       "onHome": true,
-      "homeText": "Ongoing. It does not end. Part of each gift card purchase comes back to the band.",
+      "homeText": "Buy gift cards you already use. You get the full card. Most stores send about 6 percent to the band.",
       "cal": "",
       "calLabel": ""
     },
