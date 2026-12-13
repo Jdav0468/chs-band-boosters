@@ -104,7 +104,7 @@
     if (item.image && String(item.image).indexOf("images/") === 0) {
       var file = esc(item.image);
       if (item.imageKind === "logo") {
-        pic = '<img class="fund-logo" src="' + file + '" alt="' + esc(item.title) + ' logo">';
+        pic = '<img class="fund-logo' + (item.imageWide ? " wide" : "") + '" src="' + file + '" alt="' + esc(item.title) + ' logo">';
       } else {
         pic = '<a href="' + file + '" target="_blank" rel="noopener"><img class="flyer" src="' + file + '" alt="' + esc(item.title) + ' flyer"></a>' +
           '<p><a href="' + file + '" target="_blank" rel="noopener">Open, save, or share the flyer</a></p>';
