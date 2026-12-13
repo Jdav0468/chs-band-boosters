@@ -336,7 +336,7 @@ h3 a { text-decoration: none; }
 #cal-months .day b { font-size: 14px; }
 #cal-months .day small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1.15;
   margin-top: 2px;
@@ -652,6 +652,7 @@ footer p { margin: 0 0 6px; }
   .day.mark span { display: block; }
   #cal-months .day { min-height: 64px; aspect-ratio: auto; }
   #cal-months .day.mark span { display: block; font-size: 13px; line-height: 1.25; }
+  #cal-months .day small { font-size: 13px; }
 }
 
 body.easy textarea[data-copy],

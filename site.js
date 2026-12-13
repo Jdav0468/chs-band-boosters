@@ -714,7 +714,7 @@
           var blocks = aMark.events.map(function (ev) {
             var bits = [];
             if (ev.time) bits.push(ev.time);
-            if (ev.location) bits.push(ev.location);
+            if (ev.location && !/^(tbd|none|n\/a)$/i.test(ev.location)) bits.push(ev.location);
             var more = ev.href ? '<a href="' + esc(ev.href) + '">Details</a>' : "";
             return '<span class="agenda-ev"><strong>' + esc(eventName(ev.label)) + "</strong>" + (bits.length ? "<small>" + esc(bits.join(" · ")) + "</small>" : "") + more + "</span>";
           }).join("");
