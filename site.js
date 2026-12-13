@@ -389,12 +389,15 @@
       if (storeOpen) link.classList.remove("closed");
       else link.classList.add("closed");
     });
-    var homeMember = document.getElementById("home-member");
-    if (homeMember) {
-      homeMember.textContent = storeOpen
-        ? "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. Pay it for each student on the band store. A $15 booster membership is separate and optional. It only lets you vote at meetings."
-        : "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. Pay the fee for each student. The band store is closed, so it cannot be paid until the store opens. A $15 booster membership is separate and optional. It only lets you vote at meetings.";
+    function feeCopy(open) {
+      var fee = "Every band student pays a $35 band fee, including Color Guard. Pay the fee for each student. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees.";
+      var member = " The $15 booster membership is optional. It is one payment for the family, and it lets you vote at booster meetings. It does not take the place of the band fee.";
+      var closed = " The band store is where both are paid. The store is closed right now, and no reopening date is set. Questions about paying go to info@centralbandboosters.org.";
+      var opened = " The band store is open. Pay the band fee for each student there. The optional family membership is paid there too.";
+      return fee + member + (open ? opened : closed);
     }
+    var homeMember = document.getElementById("home-member");
+    if (homeMember) homeMember.textContent = feeCopy(storeOpen);
     var homeBoard = document.getElementById("home-board");
     if (homeBoard && data.people && data.people.length) {
       homeBoard.innerHTML = data.people.map(function (item) {
@@ -408,9 +411,7 @@
     }
     var storeNote = document.getElementById("store-note");
     if (storeNote) {
-      storeNote.textContent = storeOpen
-        ? "The band store is open. Pay the $35 band fee here. The show shirt is included. Pay it for each student. The $15 booster membership is optional and is also paid here."
-        : "The band store is closed right now. The $35 band fee is paid here when the store is open. The show shirt is included in that fee.";
+      storeNote.textContent = feeCopy(storeOpen);
       var storeLink = document.getElementById("store-note-link");
       if (storeOpen) {
         if (!storeLink) {
@@ -425,9 +426,7 @@
     }
     var storeStart = document.getElementById("store-start");
     if (storeStart) {
-      storeStart.innerHTML = storeOpen
-        ? "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. Pay it for each student on the band store."
-        : "Every band student pays a $35 band fee, including Color Guard. The show shirt is included. Pay it for each student. The band store is closed, so it cannot be paid until the store opens.";
+      storeStart.textContent = feeCopy(storeOpen);
     }
 
     var newsList = document.getElementById("news-list");
@@ -510,7 +509,7 @@
       var keys = Object.keys(marked).filter(function (key) {
         var mark = marked[key];
         return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= soonest && mark && mark.band;
-      }).sort().slice(0, 9);
+      }).sort();
       function storyForHome(href) {
         if (!href || href.indexOf("#") < 0) return null;
         var id = href.split("#")[1];
@@ -522,7 +521,29 @@
         homeNews.innerHTML = "";
       } else {
         if (announce) announce.hidden = false;
-        homeNews.innerHTML = keys.map(function (key, index) {
+        function nextDay(iso) {
+          var parts = iso.split("-");
+          var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1));
+          return d.toISOString().slice(0, 10);
+        }
+        function oneLabel(mark) {
+          if (!mark || !mark.events || mark.events.length !== 1) return "";
+          return eventName(mark.events[0].label);
+        }
+        var groups = [];
+        keys.forEach(function (key) {
+          var mark = marked[key];
+          var label = oneLabel(mark);
+          var prev = groups[groups.length - 1];
+          if (prev && label && prev.label === label && nextDay(prev.end) === key && oneLabel(marked[prev.end]) === label) {
+            prev.end = key;
+            return;
+          }
+          groups.push({ start: key, end: key, label: label, mark: mark });
+        });
+        groups = groups.slice(0, 8);
+        homeNews.innerHTML = groups.map(function (group, index) {
+          var key = group.start;
           var mark = marked[key];
           var story = storyForHome(mark.href);
           var title = story ? story.title : (mark.events && mark.events.length > 1
@@ -531,13 +552,27 @@
                 return ev.time ? name + ", " + ev.time : name;
               }).join(" · ")
             : mark.label);
-          var href = mark.href || "calendar.html";
+          var href = mark.href || ("calendar.html?d=" + key);
           var blurb = story && story.homeText ? story.homeText : "";
           var parts = key.split("-");
           var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
           var dayName = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
           var when = dayName + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
+          if (group.end !== group.start) {
+            var endParts = group.end.split("-");
+            when = MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + "–" + Number(endParts[2]) + ", " + parts[0];
+          }
           var featured = index === 0 ? " next-event" : "";
+          var facts = "";
+          (mark.events || []).forEach(function (ev) {
+            var bits = [];
+            if (ev.time && !/^(all day|tbd|time not set)$/i.test(ev.time)) bits.push(ev.time);
+            if (ev.location) bits.push(ev.location);
+            if (!bits.length) return;
+            facts += "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>";
+          });
+          if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Volunteer sign-up") + "</a></p>";
+          if (featured) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
           var body = "";
           if (featured && story && story.text) {
             var chunks = String(story.text).split(/\n\n+/).filter(Boolean);
@@ -548,7 +583,7 @@
                 "</details>";
             }
           } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
-          return '<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + body + "</article>";
+          return '<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + facts + body + "</article>";
         }).join("");
       }
     }
@@ -633,10 +668,18 @@
       var year = now.getFullYear();
       var month = now.getMonth() + 1;
       var shown = 0;
+      var focusDate = "";
+      try {
+        var asked = new URLSearchParams(window.location.search).get("d") || "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(asked)) focusDate = asked;
+      } catch (err) {}
       months.forEach(function (pair, index) {
-        if (pair[0] < year || (pair[0] === year && pair[1] <= month)) shown = index;
+        if (focusDate) {
+          if (pair[0] === Number(focusDate.slice(0, 4)) && pair[1] === Number(focusDate.slice(5, 7))) shown = index;
+        } else if (pair[0] < year || (pair[0] === year && pair[1] <= month)) shown = index;
       });
-      function drawMonth() {
+      var listView = window.matchMedia("(max-width: 700px)").matches;
+      function drawMonth(restoreId) {
         var pair = months[shown];
         var year = pair[0];
         var month = pair[1];
@@ -649,32 +692,73 @@
         for (var d = 1; d <= count; d++) {
           var key = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
           var mark = marked[key];
+          var dayId = ' id="day-' + key + '"';
+          var focus = key === focusDate ? " focus-day" : "";
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
             var inner = dayEventsHtml(mark, d);
-            if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
-            else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
+            if (mark.href) cells += '<a class="day mark' + kind + focus + '"' + dayId + ' href="' + esc(mark.href) + '">' + inner + "</a>";
+            else cells += '<div class="day mark' + kind + focus + '"' + dayId + '>' + inner + "</div>";
           } else {
-            cells += '<div class="day"><b>' + d + "</b></div>";
+            cells += '<div class="day"' + dayId + "><b>" + d + "</b></div>";
           }
         }
+        var agenda = "";
+        for (var ad = 1; ad <= count; ad++) {
+          var aKey = year + "-" + String(month).padStart(2, "0") + "-" + String(ad).padStart(2, "0");
+          var aMark = marked[aKey];
+          if (!aMark || !aMark.events) continue;
+          var aParts = aKey.split("-");
+          var aNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+          var aWhen = aNames[new Date(Number(aParts[0]), Number(aParts[1]) - 1, Number(aParts[2])).getDay()] + ", " + MONTHS[month - 1] + " " + ad;
+          var blocks = aMark.events.map(function (ev) {
+            var bits = [];
+            if (ev.time) bits.push(ev.time);
+            if (ev.location) bits.push(ev.location);
+            var more = ev.href ? '<a href="' + esc(ev.href) + '">Details</a>' : "";
+            return '<span class="agenda-ev"><strong>' + esc(eventName(ev.label)) + "</strong>" + (bits.length ? "<small>" + esc(bits.join(" · ")) + "</small>" : "") + more + "</span>";
+          }).join("");
+          var rowFocus = aKey === focusDate ? " focus-day" : "";
+          agenda += '<div class="agenda-row' + rowFocus + '" id="agenda-' + aKey + '"><b>' + esc(aWhen) + "</b><span>" + blocks + "</span></div>";
+        }
+        var monthName = MONTHS[month - 1] + " " + year;
         calMonths.innerHTML =
-          '<div class="cal-board">' +
+          '<div class="cal-board' + (listView ? " view-list" : " view-month") + '">' +
           '<div class="cal-head">' +
           '<button type="button" class="month-btn" id="month-prev" aria-label="Previous month"' + (shown === 0 ? " disabled" : "") + ">&#8249;</button>" +
-          "<h2>" + MONTHS[month - 1] + " " + year + "</h2>" +
+          '<h2 id="month-title" aria-live="polite">' + monthName + "</h2>" +
           '<button type="button" class="month-btn" id="month-next" aria-label="Next month"' + (shown === months.length - 1 ? " disabled" : "") + ">&#8250;</button>" +
           "</div>" +
-          '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div>" +
+          '<div class="cal-views" role="group" aria-label="Calendar view">' +
+          '<button type="button" id="view-month" aria-pressed="' + (listView ? "false" : "true") + '">Month</button>' +
+          '<button type="button" id="view-list" aria-pressed="' + (listView ? "true" : "false") + '">List</button>' +
+          "</div>" +
+          '<div class="cal" aria-label="' + monthName + '">' + cells + "</div>" +
+          '<div class="cal-agenda" aria-label="' + monthName + ' list">' + (agenda || "<p>Nothing is on this month.</p>") + "</div>" +
           "</div>";
         var prev = document.getElementById("month-prev");
         var next = document.getElementById("month-next");
         if (prev) prev.addEventListener("click", function () {
-          if (shown > 0) { shown -= 1; drawMonth(); }
+          if (shown > 0) { shown -= 1; drawMonth("month-prev"); }
         });
         if (next) next.addEventListener("click", function () {
-          if (shown < months.length - 1) { shown += 1; drawMonth(); }
+          if (shown < months.length - 1) { shown += 1; drawMonth("month-next"); }
         });
+        var monthBtn = document.getElementById("view-month");
+        var listBtn = document.getElementById("view-list");
+        if (monthBtn) monthBtn.addEventListener("click", function () { listView = false; drawMonth("view-month"); });
+        if (listBtn) listBtn.addEventListener("click", function () { listView = true; drawMonth("view-list"); });
+        if (restoreId) {
+          var again = document.getElementById(restoreId);
+          if (again && !again.disabled) again.focus();
+        }
+        if (focusDate) {
+          var hit = document.getElementById((listView ? "agenda-" : "day-") + focusDate);
+          if (hit && !window.__scrolledDay) {
+            hit.scrollIntoView({ block: "center" });
+            window.__scrolledDay = true;
+          }
+        }
       }
       drawMonth();
     }
@@ -694,6 +778,12 @@
         return '<section class="panel" id="' + esc(item.id) + '"><h2>' + esc(item.title) + "</h2>" +
           paragraphs(item.text) + linkHtml(item) + "</section>";
       }).join("");
+    }
+    var storeSec = document.getElementById("store");
+    if (storeSec) {
+      var storeHead = storeSec.querySelector("h2");
+      var storeTitle = storeHead ? storeHead.textContent : "Band store";
+      storeSec.innerHTML = "<h2>" + esc(storeTitle) + "</h2><p>" + esc(feeCopy(storeOpen)) + "</p>";
     }
 
     var monthBox = document.getElementById("this-month");

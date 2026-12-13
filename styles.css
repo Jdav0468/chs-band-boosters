@@ -651,7 +651,7 @@ footer p { margin: 0 0 6px; }
   .day span { display: none; }
   .day.mark span { display: block; }
   #cal-months .day { min-height: 64px; aspect-ratio: auto; }
-  #cal-months .day.mark span { display: block; font-size: 10px; }
+  #cal-months .day.mark span { display: block; font-size: 13px; line-height: 1.25; }
 }
 
 body.easy textarea[data-copy],
@@ -738,3 +738,51 @@ body.easy input[data-copy] {
 .next-meet .help-list li { margin: 6px 0; }
 .meet-when { font-weight: 750; color: var(--navy-2); }
 .panel { border-top: 4px solid var(--navy); }
+
+.month-btn:focus-visible, .cal-views button:focus-visible { outline: 3px solid #e0b84a; outline-offset: 2px; }
+.cal-views { display: flex; gap: 8px; margin: 0 0 10px; }
+.cal-views button {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 14px;
+  border: 1px solid #d5deee;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+}
+.cal-views button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.cal-agenda { display: none; }
+.cal-board.view-list .cal,
+.cal-board.view-list .dow { display: none; }
+.cal-board.view-list .cal-agenda { display: block; }
+.agenda-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 10px;
+  padding: 12px 2px;
+  border-top: 1px solid #e1e8f4;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.agenda-row b { font-weight: 750; }
+.agenda-row span { display: block; }
+.agenda-ev { display: block; margin: 0 0 8px; }
+.agenda-ev:last-child { margin-bottom: 0; }
+.agenda-row strong, .agenda-row small, .agenda-row a { display: block; }
+.agenda-row a { min-height: 44px; padding-top: 6px; }
+.day.focus-day, .agenda-row.focus-day { outline: 3px solid #e0b84a; outline-offset: 2px; }
+.fallback-list { display: block; }
+.fallback-list .agenda-row { grid-template-columns: 11rem 1fr; }
+body.home main.page { display: flex; flex-direction: column; }
+body.home #home-announce { order: -1; }
+.event-facts { margin: 0 0 6px; font-weight: 650; }
+@media (max-width: 700px) {
+  .cal { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .day, .dow { min-width: 0; overflow-wrap: anywhere; }
+  .month-btn, .cal-views button, .agenda-row a { min-height: 44px; }
+}
+@media (max-width: 430px) {
+  .agenda-row { grid-template-columns: 1fr; gap: 2px; }
+}

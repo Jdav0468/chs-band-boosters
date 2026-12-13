@@ -7,996 +7,1140 @@ X-WR-CALNAME:CHS Band Boosters
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-02-02-chs-band-country-cookie-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-02-02-chs-band-country-cookie@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
 SUMMARY:CHS Band: Country Cookie
+DESCRIPTION:Valentine's sale on February 2\, 2026.
+URL:https://centralbandboosters.org/calendar.html?d=2026-02-02
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-13-chs-band-brass-impact-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260713T220000Z
-DTEND:20260714T040000Z
+UID:2026-07-13-chs-band-brass-impact@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260713T170000
+DTEND;TZID=America/Chicago:20260713T230000
 SUMMARY:CHS Band: Brass Impact
 LOCATION:Olathe\, KS
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-13
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-23-chs-band-leadership-retreat-1000@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260723T150000Z
-DTEND:20260723T220000Z
+UID:2026-07-23-chs-band-leadership-retreat@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260723T100000
+DTEND;TZID=America/Chicago:20260723T170000
 SUMMARY:CHS Band: Leadership retreat
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-23
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-27-chs-band-drumline-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260727T130000Z
-DTEND:20260727T200000Z
+UID:2026-07-27-chs-band-drumline-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260727T080000
+DTEND;TZID=America/Chicago:20260727T150000
 SUMMARY:CHS Band: Drumline camp
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-27-chs-band-new-marchers-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260727T130000Z
-DTEND:20260727T170000Z
+UID:2026-07-27-chs-band-new-marchers@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260727T080000
+DTEND;TZID=America/Chicago:20260727T120000
 SUMMARY:CHS Band: New marchers
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-28-chs-band-drumline-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260728T130000Z
-DTEND:20260728T200000Z
+UID:2026-07-28-chs-band-drumline-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260728T080000
+DTEND;TZID=America/Chicago:20260728T150000
 SUMMARY:CHS Band: Drumline camp
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-28-chs-band-fundamentals-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260728T130000Z
-DTEND:20260728T190000Z
+UID:2026-07-28-chs-band-fundamentals@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260728T080000
+DTEND;TZID=America/Chicago:20260728T140000
 SUMMARY:CHS Band: Fundamentals
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-29-chs-band-drumline-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260729T130000Z
-DTEND:20260729T200000Z
+UID:2026-07-29-chs-band-drumline-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260729T080000
+DTEND;TZID=America/Chicago:20260729T150000
 SUMMARY:CHS Band: Drumline camp
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-29-chs-band-fundamentals-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260729T130000Z
-DTEND:20260729T190000Z
+UID:2026-07-29-chs-band-fundamentals@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260729T080000
+DTEND;TZID=America/Chicago:20260729T140000
 SUMMARY:CHS Band: Fundamentals
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-30-chs-band-drumline-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260730T130000Z
-DTEND:20260730T200000Z
+UID:2026-07-30-chs-band-drumline-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260730T080000
+DTEND;TZID=America/Chicago:20260730T150000
 SUMMARY:CHS Band: Drumline camp
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-07-30-chs-band-fundamentals-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260730T130000Z
-DTEND:20260730T190000Z
+UID:2026-07-30-chs-band-fundamentals@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260730T080000
+DTEND;TZID=America/Chicago:20260730T140000
 SUMMARY:CHS Band: Fundamentals
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-07-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-03-chs-band-band-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260803T130000Z
-DTEND:20260803T220000Z
+UID:2026-08-03-chs-band-band-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260803T080000
+DTEND;TZID=America/Chicago:20260803T170000
 SUMMARY:CHS Band: Band camp
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-03
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-04-chs-band-band-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260804T130000Z
-DTEND:20260804T220000Z
+UID:2026-08-04-chs-band-band-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260804T080000
+DTEND;TZID=America/Chicago:20260804T170000
 SUMMARY:CHS Band: Band camp
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-04
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-05-chs-band-band-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260805T130000Z
-DTEND:20260805T220000Z
+UID:2026-08-05-chs-band-band-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260805T080000
+DTEND;TZID=America/Chicago:20260805T170000
 SUMMARY:CHS Band: Band camp
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-05
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-06-chs-band-band-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260806T130000Z
-DTEND:20260806T220000Z
+UID:2026-08-06-chs-band-band-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260806T080000
+DTEND;TZID=America/Chicago:20260806T170000
 SUMMARY:CHS Band: Band camp
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-06
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-07-chs-band-band-camp-0800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260807T130000Z
-DTEND:20260807T220000Z
+UID:2026-08-07-chs-band-band-camp@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260807T080000
+DTEND;TZID=America/Chicago:20260807T170000
 SUMMARY:CHS Band: Band camp
 LOCATION:Practice field and band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-07-chs-band-parent-preview-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260807T223000Z
-DTEND:20260807T233000Z
+UID:2026-08-07-chs-band-parent-preview@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260807T173000
 SUMMARY:CHS Band: Parent preview
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-11-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260811T233000Z
-DTEND:20260812T013000Z
+UID:2026-08-11-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260811T183000
+DTEND;TZID=America/Chicago:20260811T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-11
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-13-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260813T233000Z
-DTEND:20260814T013000Z
+UID:2026-08-13-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260813T183000
+DTEND;TZID=America/Chicago:20260813T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-13
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-18-chs-band-rehearsal-pictures-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260818T233000Z
-DTEND:20260819T013000Z
+UID:2026-08-18-chs-band-rehearsal-pictures@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260818T183000
+DTEND;TZID=America/Chicago:20260818T203000
 SUMMARY:CHS Band: Rehearsal & pictures
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-20-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260820T233000Z
-DTEND:20260821T013000Z
+UID:2026-08-20-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260820T183000
+DTEND;TZID=America/Chicago:20260820T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-20
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-25-school-first-day-of-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-08-25-school-first-day-of-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20260825
 DTEND;VALUE=DATE:20260826
 SUMMARY:School: First day of school
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-25-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260825T233000Z
-DTEND:20260826T013000Z
+UID:2026-08-25-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260825T183000
+DTEND;TZID=America/Chicago:20260825T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-27-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260827T233000Z
-DTEND:20260828T013000Z
+UID:2026-08-27-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260827T183000
+DTEND;TZID=America/Chicago:20260827T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-08-28-chs-band-home-football-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260828T220000Z
-DTEND:20260829T030000Z
+UID:2026-08-28-chs-band-home-football@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260828T170000
+DTEND;TZID=America/Chicago:20260828T220000
 SUMMARY:CHS Band: Home football
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-08-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-01-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260901T233000Z
-DTEND:20260902T013000Z
+UID:2026-09-01-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260901T183000
+DTEND;TZID=America/Chicago:20260901T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-03-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260903T233000Z
-DTEND:20260904T013000Z
+UID:2026-09-03-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260903T183000
+DTEND;TZID=America/Chicago:20260903T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-03
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-07-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-09-07-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20260907
 DTEND;VALUE=DATE:20260908
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-09-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260909T233000Z
-DTEND:20260910T013000Z
+UID:2026-09-09-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260909T183000
+DTEND;TZID=America/Chicago:20260909T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-09
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-10-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260910T233000Z
-DTEND:20260911T013000Z
+UID:2026-09-10-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260910T183000
+DTEND;TZID=America/Chicago:20260910T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-10
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-15-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260915T233000Z
-DTEND:20260916T013000Z
+UID:2026-09-15-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260915T183000
+DTEND;TZID=America/Chicago:20260915T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-15
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-17-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260917T233000Z
-DTEND:20260918T013000Z
+UID:2026-09-17-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260917T183000
+DTEND;TZID=America/Chicago:20260917T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-17
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-18-chs-band-home-football-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260918T220000Z
-DTEND:20260919T030000Z
+UID:2026-09-18-chs-band-home-football@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260918T170000
+DTEND;TZID=America/Chicago:20260918T220000
 SUMMARY:CHS Band: Home football
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-18-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-09-18-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20260918
 DTEND;VALUE=DATE:20260919
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-22-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260922T233000Z
-DTEND:20260923T013000Z
+UID:2026-09-22-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260922T183000
+DTEND;TZID=America/Chicago:20260922T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-22
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-24-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260924T233000Z
-DTEND:20260925T013000Z
+UID:2026-09-24-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260924T183000
+DTEND;TZID=America/Chicago:20260924T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-24
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-25-chs-band-home-football-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260925T220000Z
-DTEND:20260926T030000Z
+UID:2026-09-25-chs-band-home-football@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260925T170000
+DTEND;TZID=America/Chicago:20260925T220000
 SUMMARY:CHS Band: Home football
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-26-chs-band-carrollton-festival-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-09-26-chs-band-carrollton-festival@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20260926
 DTEND;VALUE=DATE:20260927
 SUMMARY:CHS Band: Carrollton festival
 LOCATION:Carrollton High School
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-26
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-29-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20260929T233000Z
-DTEND:20260930T013000Z
+UID:2026-09-29-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20260929T183000
+DTEND;TZID=America/Chicago:20260929T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-09-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-01-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261001T233000Z
-DTEND:20261002T013000Z
+UID:2026-10-01-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261001T183000
+DTEND;TZID=America/Chicago:20261001T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-07-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261007T233000Z
-DTEND:20261008T013000Z
+UID:2026-10-07-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261007T183000
+DTEND;TZID=America/Chicago:20261007T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-08-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261008T233000Z
-DTEND:20261009T013000Z
+UID:2026-10-08-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261008T183000
+DTEND;TZID=America/Chicago:20261008T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-10-chs-band-lee-s-summit-north-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-10-chs-band-lee-s-summit-north@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
 SUMMARY:CHS Band: Lee's Summit North
 LOCATION:Lee's Summit North or Odessa
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-10
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-13-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261013T233000Z
-DTEND:20261014T013000Z
+UID:2026-10-13-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261013T183000
+DTEND;TZID=America/Chicago:20261013T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-13
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-15-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261015T233000Z
-DTEND:20261016T013000Z
+UID:2026-10-15-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261015T183000
+DTEND;TZID=America/Chicago:20261015T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-15
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-16-chs-band-football-light-show-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261016T220000Z
-DTEND:20261017T030000Z
+UID:2026-10-16-chs-band-football-light-show@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261016T170000
+DTEND;TZID=America/Chicago:20261016T220000
 SUMMARY:CHS Band: Football light show
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-16
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-17-chs-band-cameron-marchfest-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-17-chs-band-cameron-marchfest@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
 SUMMARY:CHS Band: Cameron MarchFest
 LOCATION:Cameron High School
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-17
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-20-chs-band-drumline-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261020T233000Z
-DTEND:20261021T013000Z
+UID:2026-10-20-chs-band-drumline@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261020T183000
+DTEND;TZID=America/Chicago:20261020T203000
 SUMMARY:CHS Band: Drumline
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-20
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-22-chs-band-marching-rehearsal-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261022T233000Z
-DTEND:20261023T013000Z
+UID:2026-10-22-chs-band-marching-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261022T183000
+DTEND;TZID=America/Chicago:20261022T203000
 SUMMARY:CHS Band: Marching rehearsal
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-22
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-23-school-end-of-quarter-3-hour-early-out-day@centralbandboos
- ters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-23-school-end-of-quarter-3-hour-early-out@centralbandboosters.o
+ rg
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261024
 SUMMARY:School: End of quarter\, 3 hour early out
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-23
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-24-chs-band-macon-competition-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-24-chs-band-macon-competition@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261024
 DTEND;VALUE=DATE:20261025
 SUMMARY:CHS Band: Macon competition
 LOCATION:Macon\, MO
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-24
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-26-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-26-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-26
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-27-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-27-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-28-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-28-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-29-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-29-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-29-chs-band-placement-auditions-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261029T223000Z
-DTEND:20261030T010000Z
+UID:2026-10-29-chs-band-placement-auditions@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261029T173000
+DTEND;TZID=America/Chicago:20261029T200000
 SUMMARY:CHS Band: Placement auditions
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-30-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-10-30-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-10-30-chs-band-possible-playoff-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261030T220000Z
-DTEND:20261031T030000Z
+UID:2026-10-30-chs-band-possible-playoff@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261030T170000
+DTEND;TZID=America/Chicago:20261030T220000
 SUMMARY:CHS Band: Possible playoff
 LOCATION:Main field
+URL:https://centralbandboosters.org/calendar.html?d=2026-10-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-02-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-11-02-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-02
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-07-chs-band-all-district-auditions-day@centralbandboosters.or
- g
-DTSTAMP:20261213T103021Z
+UID:2026-11-07-chs-band-all-district-auditions@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:CHS Band: All-District auditions
 LOCATION:CHS
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-11-chs-band-veterans-parade-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-11-11-chs-band-veterans-parade@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:CHS Band: Veterans parade
 LOCATION:Downtown
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-11
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-18-chs-band-all-district-jazz-1700@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261118T230000Z
-DTEND:20261119T010000Z
+UID:2026-11-18-chs-band-all-district-jazz@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261118T170000
+DTEND;TZID=America/Chicago:20261118T190000
 SUMMARY:CHS Band: All-District jazz
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-21-chs-band-jazz-clinic-0900@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261121T150000Z
-DTEND:20261122T003000Z
+UID:2026-11-21-chs-band-jazz-clinic@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261121T090000
+DTEND;TZID=America/Chicago:20261121T183000
 SUMMARY:CHS Band: Jazz clinic
 LOCATION:MWSU
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-21
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-25-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-11-25-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-26-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-11-26-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-26
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-27-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-11-27-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-11-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01-chs-band-7th-grade-rehearsal-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261201T233000Z
-DTEND:20261202T003000Z
+UID:2026-12-01-chs-band-7th-grade-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261201T173000
+DTEND;TZID=America/Chicago:20261201T183000
 SUMMARY:CHS Band: 7th grade rehearsal
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01-chs-band-8th-grade-rehearsal-1900@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261202T010000Z
-DTEND:20261202T020000Z
+UID:2026-12-01-chs-band-8th-grade-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261201T190000
+DTEND;TZID=America/Chicago:20261201T200000
 SUMMARY:CHS Band: 8th grade rehearsal
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-05-chs-band-all-state-band-auditions-day@centralbandboosters.
- org
-DTSTAMP:20261213T103021Z
+UID:2026-12-05-chs-band-all-state-band-auditions@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:CHS Band: All-State Band Auditions
 LOCATION:Hickman High School
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-05
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-07-chs-band-booster-meeting-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261207T233000Z
-DTEND:20261208T003000Z
+UID:2026-12-07-chs-band-booster-meeting@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261207T173000
 SUMMARY:CHS Band: Booster meeting
 LOCATION:Band room
+DESCRIPTION:It was 5:30 PM in the band room.
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-07
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-08-chs-band-7th-grade-rehearsal-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261208T233000Z
-DTEND:20261209T003000Z
+UID:2026-12-08-chs-band-7th-grade-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261208T173000
+DTEND;TZID=America/Chicago:20261208T183000
 SUMMARY:CHS Band: 7th grade rehearsal
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-08-chs-band-8th-grade-rehearsal-1900@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261209T010000Z
-DTEND:20261209T020000Z
+UID:2026-12-08-chs-band-8th-grade-rehearsal@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261208T190000
+DTEND;TZID=America/Chicago:20261208T200000
 SUMMARY:CHS Band: 8th grade rehearsal
 LOCATION:Band room
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-08-chs-band-jazz-lab-0630@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261208T123000Z
-DTEND:20261208T133000Z
+UID:2026-12-08-chs-band-jazz-lab@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261208T063000
 SUMMARY:CHS Band: Jazz Lab
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-10-chs-band-jazz-lab-0630@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261210T123000Z
-DTEND:20261210T133000Z
+UID:2026-12-10-chs-band-jazz-lab@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261210T063000
 SUMMARY:CHS Band: Jazz Lab
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-10
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-12-chs-band-all-district-band-clinic-and-concert-day@centralb
- andboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-12-chs-band-all-district-band-clinic-and-concert@centralbandboo
+ sters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:CHS Band: All-District Band Clinic and Concert
 LOCATION:Platte County HS
+DESCRIPTION:Honor band for students who auditioned\, not the whole band. Al
+ l day at Platte County High School. Call time 7:30 AM. The concert is free
+ .
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-12
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-15-chs-band-winter-band-concert-1900@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261216T010000Z
-DTEND:20261216T020000Z
+UID:2026-12-15-chs-band-winter-band-concert@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261215T190000
 SUMMARY:CHS Band: Winter Band Concert
 LOCATION:CHS Auditorium
+DESCRIPTION:7:00 PM in the CHS Auditorium.
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-15
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-17-chs-band-winter-jazz-concert-1800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20261218T000000Z
-DTEND:20261218T013000Z
+UID:2026-12-17-chs-band-winter-jazz-concert@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20261217T180000
+DTEND;TZID=America/Chicago:20261217T193000
 SUMMARY:CHS Band: Winter Jazz Concert
 LOCATION:CHS Auditorium
+DESCRIPTION:6:00 to 7:30 PM in the CHS Auditorium.
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-17
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-18-school-end-of-quarter-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-18-school-end-of-quarter@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:School: End of quarter
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-21-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-21-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-21
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-22-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-22-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-22
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-23-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-23-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-23
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-24-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-24-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-24
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-25-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-25-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-28-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-28-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-29-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-29-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-30-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-30-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-31-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2026-12-31-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-31
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-01-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-01-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-04-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-04-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-04
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-08-chs-band-chipotle-1600@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270108T220000Z
-DTEND:20270109T020000Z
+UID:2027-01-08-chs-band-chipotle@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270108T160000
+DTEND;TZID=America/Chicago:20270108T200000
 SUMMARY:CHS Band: Chipotle
 LOCATION:715 N Belt Highway
+DESCRIPTION:4:00 to 8:00 PM at 715 N Belt Highway. Use code RVCR6D7 for pic
+ kup\, or show the flyer.
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-11-chs-band-booster-meeting-1730@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270111T233000Z
-DTEND:20270112T003000Z
+UID:2027-01-11-chs-band-booster-meeting@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270111T173000
 SUMMARY:CHS Band: Booster Meeting
 LOCATION:Band room
+DESCRIPTION:5:30 PM in the band room.
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-11
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-18-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-18-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-27-chs-band-mmea-conference-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-27-chs-band-mmea-conference@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:CHS Band: MMEA Conference
 LOCATION:Tan-Tar-A
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-chs-band-mmea-conference-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-28-chs-band-mmea-conference@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:CHS Band: MMEA Conference
 LOCATION:Tan-Tar-A
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-28
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-chs-band-mmea-conference-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-29-chs-band-mmea-conference@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:CHS Band: MMEA Conference
 LOCATION:Tan-Tar-A
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-30-chs-band-mmea-conference-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-01-30-chs-band-mmea-conference@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:CHS Band: MMEA Conference
 LOCATION:Tan-Tar-A
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-30
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-12-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-02-12-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-02-12
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-15-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-02-15-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-02-15
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-25-chs-band-all-city-pre-contest-1800@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270226T000000Z
-DTEND:20270226T030000Z
+UID:2027-02-25-chs-band-all-city-pre-contest@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270225T180000
+DTEND;TZID=America/Chicago:20270225T210000
 SUMMARY:CHS Band: All-City pre-contest
 LOCATION:MWSU Potter Hall
+URL:https://centralbandboosters.org/calendar.html?d=2027-02-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-26-chs-band-trivia-night-1630@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270226T223000Z
-DTEND:20270227T023000Z
+UID:2027-02-26-chs-band-trivia-night@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270226T163000
+DTEND;TZID=America/Chicago:20270226T203000
 SUMMARY:CHS Band: Trivia Night
 LOCATION:CHS cafeteria
+URL:https://centralbandboosters.org/calendar.html?d=2027-02-26
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-01-chs-band-community-band-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270302T003000Z
-DTEND:20270302T020000Z
+UID:2027-03-01-chs-band-community-band@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270301T183000
+DTEND;TZID=America/Chicago:20270301T200000
 SUMMARY:CHS Band: Community Band
 LOCATION:Band Room
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-08-chs-band-community-band-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270309T003000Z
-DTEND:20270309T020000Z
+UID:2027-03-08-chs-band-community-band@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270308T183000
+DTEND;TZID=America/Chicago:20270308T200000
 SUMMARY:CHS Band: Community Band
 LOCATION:Band Room
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-08
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-school-end-of-quarter-3-hour-early-out-day@centralbandboos
- ters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-12-school-end-of-quarter-3-hour-early-out@centralbandboosters.o
+ rg
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:School: End of quarter\, 3 hour early out
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-12
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-chs-band-mshaa-district-solo-small-ensemble-1500@centralba
- ndboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270312T210000Z
-DTEND:20270313T040000Z
+UID:2027-03-12-chs-band-mshaa-district-solo-small-ensemble@centralbandboost
+ ers.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270312T150000
+DTEND;TZID=America/Chicago:20270312T220000
 SUMMARY:CHS Band: MSHAA District Solo/Small Ensemble
 LOCATION:CHS\, multiple classrooms
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-12
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-13-chs-band-mshaa-district-solo-small-ensemble-0700@centralba
- ndboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270313T130000Z
-DTEND:20270314T000000Z
+UID:2027-03-13-chs-band-mshaa-district-solo-small-ensemble@centralbandboost
+ ers.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270313T070000
+DTEND;TZID=America/Chicago:20270313T180000
 SUMMARY:CHS Band: MSHAA District Solo/Small Ensemble
 LOCATION:CHS\, multiple classrooms
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-13
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-15-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-15-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-15
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-16-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-16-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-16
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-17-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-17-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-17
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-18-school-parent-conferences-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-18-school-parent-conferences@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270318
 DTEND;VALUE=DATE:20270319
 SUMMARY:School: Parent conferences
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-18
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-19-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-19-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-19
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-22-chs-band-community-band-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270322T233000Z
-DTEND:20270323T010000Z
+UID:2027-03-22-chs-band-community-band@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270322T183000
+DTEND;TZID=America/Chicago:20270322T200000
 SUMMARY:CHS Band: Community Band
 LOCATION:Band Room
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-22
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-22-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-22-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:School: No School
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-22
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-23-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-23-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-23
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-24-chs-band-mshsaa-state-large-group-contest-day@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-24-chs-band-mshsaa-state-large-group-contest@centralbandbooster
+ s.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:CHS Band: MSHSAA State Large Group Contest
 LOCATION:Platte County High School
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-24
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-24-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-24-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-24
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-25-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-25-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-25
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-26-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-26-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-26
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-29-school-no-school-day@centralbandboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-03-29-school-no-school@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:School: No school
+URL:https://centralbandboosters.org/calendar.html?d=2027-03-29
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-05-chs-band-community-band-1830@centralbandboosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270405T233000Z
-DTEND:20270406T010000Z
+UID:2027-04-05-chs-band-community-band@centralbandboosters.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270405T183000
+DTEND;TZID=America/Chicago:20270405T200000
 SUMMARY:CHS Band: Community Band
 LOCATION:Band Room
+URL:https://centralbandboosters.org/calendar.html?d=2027-04-05
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-12-chs-band-community-band-concert-day@centralbandboosters.or
- g
-DTSTAMP:20261213T103021Z
+UID:2027-04-12-chs-band-community-band-concert@centralbandboosters.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:CHS Band: Community Band Concert
-LOCATION:TBD
+URL:https://centralbandboosters.org/calendar.html?d=2027-04-12
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-chs-band-6th-7th-8th-combined-rehearsals-1730@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270427T223000Z
-DTEND:20270427T233000Z
+UID:2027-04-27-chs-band-6th-7th-8th-combined-rehearsals@centralbandboosters
+ .org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270427T173000
+DTEND;TZID=America/Chicago:20270427T183000
 SUMMARY:CHS Band: 6th/7th/8th Combined Rehearsals
 LOCATION:Band room\, choir room\, and main gym
+URL:https://centralbandboosters.org/calendar.html?d=2027-04-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-chs-band-6th-7th-8th-combined-rehearsals-1900@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270428T000000Z
-DTEND:20270428T010000Z
+UID:2027-04-27-chs-band-6th-7th-8th-combined-rehearsals-2@centralbandbooste
+ rs.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270427T190000
+DTEND;TZID=America/Chicago:20270427T200000
 SUMMARY:CHS Band: 6th/7th/8th Combined Rehearsals
 LOCATION:Band room\, choir room\, and main gym
+URL:https://centralbandboosters.org/calendar.html?d=2027-04-27
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-01-chs-band-solo-small-ensemble-state-festival-day@centralban
- dboosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-05-01-chs-band-solo-small-ensemble-state-festival@centralbandboost
+ ers.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:CHS Band: Solo/Small Ensemble State Festival
 LOCATION:MIZZOU
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-01
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-04-chs-band-6th-7th-8th-combined-rehearsals-1730@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270504T223000Z
-DTEND:20270504T233000Z
+UID:2027-05-04-chs-band-6th-7th-8th-combined-rehearsals@centralbandboosters
+ .org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270504T173000
+DTEND;TZID=America/Chicago:20270504T183000
 SUMMARY:CHS Band: 6th/7th/8th Combined Rehearsals
 LOCATION:Band room\, choir room\, and main gym
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-04
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-04-chs-band-6th-7th-8th-combined-rehearsals-1900@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270505T000000Z
-DTEND:20270505T010000Z
+UID:2027-05-04-chs-band-6th-7th-8th-combined-rehearsals-2@centralbandbooste
+ rs.org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270504T190000
+DTEND;TZID=America/Chicago:20270504T200000
 SUMMARY:CHS Band: 6th/7th/8th Combined Rehearsals
 LOCATION:Band room\, choir room\, and main gym
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-04
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-11-chs-band-spring-high-school-band-concert-1830@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270511T233000Z
-DTEND:20270512T003000Z
+UID:2027-05-11-chs-band-spring-high-school-band-concert@centralbandboosters
+ .org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270511T183000
 SUMMARY:CHS Band: Spring High School Band Concert
 LOCATION:CHS Auditorium
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-11
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-13-chs-band-6th-7th-8th-spring-band-concert-1900@centralbandb
- oosters.org
-DTSTAMP:20261213T103021Z
-DTSTART:20270514T000000Z
-DTEND:20270514T010000Z
+UID:2027-05-13-chs-band-6th-7th-8th-spring-band-concert@centralbandboosters
+ .org
+DTSTAMP:20261213T104741Z
+DTSTART;TZID=America/Chicago:20270513T190000
 SUMMARY:CHS Band: 6th/7th/8th Spring Band Concert
 LOCATION:CHS Main Gym
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-13
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-26-school-last-day-of-school-3-hour-early-out-day@centralband
- boosters.org
-DTSTAMP:20261213T103021Z
+UID:2027-05-26-school-last-day-of-school-3-hour-early-out@centralbandbooste
+ rs.org
+DTSTAMP:20261213T104741Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:School: Last day of school\, 3 hour early out
+URL:https://centralbandboosters.org/calendar.html?d=2027-05-26
 END:VEVENT
 END:VCALENDAR

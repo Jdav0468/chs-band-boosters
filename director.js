@@ -287,8 +287,7 @@
     if (parts.length === 1) {
       var only = icsApply(start, start.ap);
       if (!only) return null;
-      var endMin = only.h * 60 + only.m + 60;
-      return { sh: only.h, sm: only.m, eh: Math.floor(endMin / 60) % 24, em: endMin % 60, next: endMin >= 1440 };
+      return { sh: only.h, sm: only.m, open: true };
     }
     var end = icsClock(parts[1]);
     if (!end) return null;
@@ -297,7 +296,7 @@
     var a = icsApply(start, sap);
     var b = icsApply(end, eap);
     if (!a || !b) return null;
-    return { sh: a.h, sm: a.m, eh: b.h, em: b.m, next: b.h * 60 + b.m <= a.h * 60 + a.m };
+    return { sh: a.h, sm: a.m, eh: b.h, em: b.m, next: b.h * 60 + b.m <= a.h * 60 + a.m, open: false };
   }
   function icsRanges(time) {
     var text = String(time || "").trim();
@@ -320,10 +319,9 @@
     for (var i = 0; i < existing.length; i++) {
       var other = icsWords(existing[i]);
       if (!other.length) continue;
-      var both = words.filter(function (word) { return other.indexOf(word) !== -1; });
       var wordsIn = words.every(function (word) { return other.indexOf(word) !== -1; });
       var otherIn = other.every(function (word) { return words.indexOf(word) !== -1; });
-      if (wordsIn || otherIn || both.length >= 2) return true;
+      if (wordsIn || otherIn) return true;
     }
     return false;
   }
@@ -356,9 +354,19 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(item.cal || "")) return;
       var label = item.calLabel || item.title || "";
       if (!label) return;
-      var same = events.filter(function (ev) { return ev.date === item.cal; }).map(function (ev) { return ev.label; });
-      if (icsCovered(label, same)) return;
-      events.push({ date: item.cal, label: label, time: item.calTime || "", location: item.calLocation || "", note: item.calNote || "", school: false });
+      var detail = item.calNote || item.homeText || "";
+      var same = events.filter(function (ev) { return ev.date === item.cal; });
+      var covered = null;
+      for (var i = 0; i < same.length; i++) {
+        if (icsCovered(label, [same[i].label])) { covered = same[i]; break; }
+      }
+      if (covered) {
+        if (!covered.time && item.calTime) covered.time = item.calTime;
+        if (!covered.location && item.calLocation) covered.location = item.calLocation;
+        if (!covered.note && detail) covered.note = detail;
+        return;
+      }
+      events.push({ date: item.cal, label: label, time: item.calTime || "", location: item.calLocation || "", note: detail, school: false });
     }
     (source.news || []).forEach(addStory);
     (source.fundraisers || []).forEach(addStory);
@@ -371,7 +379,25 @@
       "X-WR-CALNAME:CHS Band Boosters",
       "X-WR-TIMEZONE:America/Chicago",
       "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
-      "X-PUBLISHED-TTL:PT12H"
+      "X-PUBLISHED-TTL:PT12H",
+      "BEGIN:VTIMEZONE",
+      "TZID:America/Chicago",
+      "X-LIC-LOCATION:America/Chicago",
+      "BEGIN:DAYLIGHT",
+      "TZOFFSETFROM:-0600",
+      "TZOFFSETTO:-0500",
+      "TZNAME:CDT",
+      "DTSTART:19700308T020000",
+      "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+      "END:DAYLIGHT",
+      "BEGIN:STANDARD",
+      "TZOFFSETFROM:-0500",
+      "TZOFFSETTO:-0600",
+      "TZNAME:CST",
+      "DTSTART:19701101T020000",
+      "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+      "END:STANDARD",
+      "END:VTIMEZONE"
     ];
     var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     var seen = {};
@@ -384,24 +410,30 @@
       var pieces = slots.length ? slots : [null];
       pieces.forEach(function (slot) {
         var slug = String(ev.label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "event";
-        var bit = slot ? String(slot.sh).padStart(2, "0") + String(slot.sm).padStart(2, "0") : "day";
-        var uid = ev.date + "-" + (ev.school ? "school-" : "chs-band-") + slug + "-" + bit + "@centralbandboosters.org";
-        if (seen[uid]) return;
+        var base = ev.date + "-" + (ev.school ? "school-" : "chs-band-") + slug;
+        var uid = base + "@centralbandboosters.org";
+        var n = 2;
+        while (seen[uid]) { uid = base + "-" + n + "@centralbandboosters.org"; n += 1; }
         seen[uid] = true;
         lines.push("BEGIN:VEVENT");
         lines.push("UID:" + uid);
         lines.push("DTSTAMP:" + stamp);
         if (slot) {
-          lines.push("DTSTART:" + icsStamp(ev.date, slot.sh, slot.sm));
-          var endDate = ev.date;
-          var eh = slot.eh;
-          var em = slot.em;
-          if (slot.next || eh * 60 + em <= slot.sh * 60 + slot.sm) {
-            var parts = ev.date.split("-");
-            var next = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1));
-            endDate = next.toISOString().slice(0, 10);
+          function icsLocal(date, h, m) {
+            return date.replace(/-/g, "") + "T" + String(h).padStart(2, "0") + String(m).padStart(2, "0") + "00";
           }
-          lines.push("DTEND:" + icsStamp(endDate, eh, em));
+          lines.push("DTSTART;TZID=America/Chicago:" + icsLocal(ev.date, slot.sh, slot.sm));
+          if (!slot.open) {
+            var endDate = ev.date;
+            var eh = slot.eh;
+            var em = slot.em;
+            if (slot.next || eh * 60 + em <= slot.sh * 60 + slot.sm) {
+              var parts = ev.date.split("-");
+              var next = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1));
+              endDate = next.toISOString().slice(0, 10);
+            }
+            lines.push("DTEND;TZID=America/Chicago:" + icsLocal(endDate, eh, em));
+          }
         } else {
           var ymd = ev.date.replace(/-/g, "");
           var parts = ev.date.split("-");
@@ -410,13 +442,29 @@
           lines.push("DTEND;VALUE=DATE:" + nextDay.toISOString().slice(0, 10).replace(/-/g, ""));
         }
         lines.push("SUMMARY:" + icsEsc((ev.school ? "School: " : "CHS Band: ") + ev.label));
-        if (ev.location) lines.push("LOCATION:" + icsEsc(ev.location));
+        if (ev.location && !/^(tbd|none|n\/a)$/i.test(String(ev.location).trim())) lines.push("LOCATION:" + icsEsc(ev.location));
         if (ev.note) lines.push("DESCRIPTION:" + icsEsc(ev.note));
+        lines.push("URL:https://centralbandboosters.org/calendar.html?d=" + ev.date);
         lines.push("END:VEVENT");
       });
     });
     lines.push("END:VCALENDAR");
-    return lines.join("\r\n") + "\r\n";
+    function icsFoldAll(list) {
+      var out = [];
+      list.forEach(function (line) {
+        var s = String(line);
+        if (s.length <= 75) { out.push(s); return; }
+        out.push(s.slice(0, 75));
+        var rest = s.slice(75);
+        while (rest.length > 74) {
+          out.push(" " + rest.slice(0, 74));
+          rest = rest.slice(74);
+        }
+        if (rest) out.push(" " + rest);
+      });
+      return out;
+    }
+    return icsFoldAll(lines).join("\r\n") + "\r\n";
   }
 
   function ics() {
