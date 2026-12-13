@@ -949,7 +949,7 @@
     },
     {
       "date": "2027-03-01",
-      "label": "Community Band",
+      "label": "Community Band Rehearsal",
       "time": "6:30-8:00 PM",
       "location": "Band Room",
       "note": ""
@@ -994,7 +994,7 @@
     {
       "id": "membership",
       "title": "Booster membership",
-      "text": "Every band student pays a $35 band fee, including Color Guard. Pay the fee for each student. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. The $15 booster membership is optional. It is one payment for the family, and it lets you vote at booster meetings. It does not take the place of the band fee. The band store is where both are paid. The store is closed right now, and no reopening date is set. Questions about paying go to info@centralbandboosters.org.",
+      "text": "Family membership is $15. It is optional. You have to be a member to vote at booster meetings. It is paid on the band store. The store is closed right now, so membership cannot be paid until the store opens.",
       "link": "",
       "linkLabel": ""
     },
@@ -1029,7 +1029,7 @@
     {
       "id": "store",
       "title": "Band store",
-      "text": "Every band student pays a $35 band fee, including Color Guard. Pay the fee for each student. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees. The $15 booster membership is optional. It is one payment for the family, and it lets you vote at booster meetings. It does not take the place of the band fee. The band store is where both are paid. The store is closed right now, and no reopening date is set. Questions about paying go to info@centralbandboosters.org.",
+      "text": "The band store is closed right now. It is not open all the time. When there is something to buy or pay for, we open it. The link will be posted here and in the parent Facebook group.",
       "link": "",
       "linkLabel": ""
     }
