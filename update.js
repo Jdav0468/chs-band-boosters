@@ -689,7 +689,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["photos", "Photos"]];
+    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -754,9 +754,6 @@
         '<h2 class="section">Band directors</h2><div class="grid cards">' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';
-    } else if (view === "photos") {
-      body = '<p class="preview-note">Click Add a photo, pick a picture, then type the caption under it.</p><p><button type="button" class="gold-btn" id="add-photo">Add a photo</button></p><div class="grid cards">' +
-        (data.photos || []).map(function (item) { return liveCard(item, "photo"); }).join("") + "</div>";
     } else {
       body = '<p class="preview-note">Tap a date in the list, or fill in Add an event. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + quickAddBox() + calendarBoard() + laterBox();
     }
@@ -1228,10 +1225,6 @@
       say("Taken off that day. Tap Save and publish.");
       return;
     }
-    if (event.target.id === "add-photo") {
-      document.getElementById("photo-file").click();
-      return;
-    }
     if (event.target.classList.contains("add-link")) {
       var linkCard = event.target.closest("article");
       var box = linkCard && linkCard.querySelector(".link-box");
@@ -1265,26 +1258,6 @@
     data[listName2] = (data[listName2] || []).filter(function (item) { return item.id !== id; });
     draw();
     say("Taken off. Tap Save and publish.");
-  });
-  document.getElementById("photo-file").addEventListener("change", function () {
-    var file = this.files && this.files[0];
-    this.value = "";
-    if (!file) return;
-    shrinkPhoto(file).then(function (result) {
-      data.photos = data.photos || [];
-      data.photos.push({
-        id: "photo-" + Date.now(),
-        src: result.url,
-        caption: "",
-        pending: true,
-        fileData: result.b64
-      });
-      view = "photos";
-      draw();
-      say("Photo added. Type a caption, then tap Save and publish.");
-    }).catch(function () {
-      say("That picture did not open. Try a different one.", true);
-    });
   });
   document.getElementById("preview").addEventListener("focusin", function (event) {
     var t = event.target;

@@ -11,7 +11,6 @@ The words on that page are the files in this list. You do not need a special pro
 - The parents page, Facebook, Student Square, and the sign-up link: `parents.html`
 - Chipotle and Country cookie: `fundraising.html`
 - Officers, email, and the school address: `contact.html`
-- Pictures: `photos.html` and the `images` folder
 - The top of the home page: `index.html`
 - Colors and the logo size: `styles.css`
 
