@@ -470,37 +470,6 @@
   function ics() {
     return calendarIcs(data);
   }
-  async function putFile(path, text, message) {
-    var token = localStorage.getItem(KEY);
-    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
-    var content = btoa(unescape(encodeURIComponent(text)));
-    var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, { headers: headers });
-    if (!current.ok) {
-      localStorage.removeItem(KEY);
-      document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps, then click Save this date again.", true);
-      return false;
-    }
-    var file = await current.json();
-    if (path === "updates.json") {
-      var remote = decode64(file.content);
-      if (loadedCanon && canon(remote) !== loadedCanon) {
-        say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
-        return false;
-      }
-    }
-    var sha = file.sha;
-    var put = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, {
-      method: "PUT",
-      headers: headers,
-      body: JSON.stringify({ message: message, content: content, sha: sha })
-    });
-    if (!put.ok) {
-      say("It did not save. Wait a minute and try again.", true);
-      return false;
-    }
-    return true;
-  }
   async function save() {
     var typed = document.getElementById("token").value.trim();
     if (typed) {
@@ -520,15 +489,48 @@
       return false;
     }
     say("Saving. Please wait.");
+    var token = localStorage.getItem(KEY);
+    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
     var body = JSON.stringify(data, null, 2) + "\n";
-    if (!await putFile("updates.json", body, "Update the band calendar")) return false;
-    loadedCanon = canon(body);
-    if (!await putFile("band-calendar.ics", ics(), "Update the band calendar file")) return false;
-    document.getElementById("key-setup").hidden = true;
-    var who = window.EditorLog ? EditorLog.readBox() : "";
-    if (who) {
-      try { await EditorLog.write(localStorage.getItem(KEY), "website", who); } catch (err) {}
+    var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", { headers: headers });
+    if (!current.ok) {
+      localStorage.removeItem(KEY);
+      document.getElementById("key-setup").hidden = false;
+      say("Those letters did not work. Do the steps, then click Save this date again.", true);
+      return false;
     }
+    var file = await current.json();
+    var remote = decode64(file.content);
+    if (loadedCanon && canon(remote) !== loadedCanon) {
+      say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
+      return false;
+    }
+    var who = window.EditorLog ? EditorLog.readBox() : "";
+    var files = [
+      { path: "updates.json", content: body },
+      { path: "band-calendar.ics", content: ics() }
+    ];
+    if (who && window.EditorLog && EditorLog.logText) {
+      var log = await EditorLog.logText(token, "website", who);
+      if (log) files.push({ path: "last-edit.json", content: log });
+    }
+    var saved = window.EditorLog && EditorLog.commit
+      ? await EditorLog.commit(token, "Update the band calendar" + (who ? " (" + who + ")" : ""), files)
+      : { ok: false, status: 0 };
+    if (!saved.ok) {
+      if (saved.status === 401) {
+        localStorage.removeItem(KEY);
+        document.getElementById("key-setup").hidden = false;
+        say("Those letters did not work. Do the steps, then click Save this date again.", true);
+      } else if (saved.status === 422 || saved.status === 409) {
+        say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
+      } else {
+        say("It did not save. Wait a minute and try again.", true);
+      }
+      return false;
+    }
+    loadedCanon = canon(body);
+    document.getElementById("key-setup").hidden = true;
     if (window.EditorLog) EditorLog.show();
     say("Saved" + (who ? " by " + who : "") + ". The website will show it in about a minute.");
     draw();

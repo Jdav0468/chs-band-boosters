@@ -98,6 +98,61 @@
     });
     return put.ok;
   }
+  async function logText(token, kind, who) {
+    if (!token || !who) return "";
+    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+    var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/last-edit.json", { headers: headers });
+    var log = {};
+    if (current.ok) {
+      try { log = JSON.parse(decode64((await current.json()).content)); } catch (err) { log = {}; }
+    } else if (current.status !== 404) {
+      return "";
+    }
+    log[kind] = { name: who, at: new Date().toISOString() };
+    return JSON.stringify(log, null, 2) + "\n";
+  }
+  async function commit(token, message, files) {
+    var headers = {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    var refRes = await fetch("https://api.github.com/repos/" + REPO + "/git/ref/heads/main", { headers: headers });
+    if (!refRes.ok) return { ok: false, status: refRes.status };
+    var parent = (await refRes.json()).object.sha;
+    var parentRes = await fetch("https://api.github.com/repos/" + REPO + "/git/commits/" + parent, { headers: headers });
+    if (!parentRes.ok) return { ok: false, status: parentRes.status };
+    var base = (await parentRes.json()).tree.sha;
+    var tree = [];
+    for (var i = 0; i < files.length; i++) {
+      var blobRes = await fetch("https://api.github.com/repos/" + REPO + "/git/blobs", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ content: files[i].content, encoding: files[i].encoding || "utf-8" })
+      });
+      if (!blobRes.ok) return { ok: false, status: blobRes.status };
+      tree.push({ path: files[i].path, mode: "100644", type: "blob", sha: (await blobRes.json()).sha });
+    }
+    var treeRes = await fetch("https://api.github.com/repos/" + REPO + "/git/trees", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({ base_tree: base, tree: tree })
+    });
+    if (!treeRes.ok) return { ok: false, status: treeRes.status };
+    var madeRes = await fetch("https://api.github.com/repos/" + REPO + "/git/commits", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({ message: message, tree: (await treeRes.json()).sha, parents: [parent] })
+    });
+    if (!madeRes.ok) return { ok: false, status: madeRes.status };
+    var update = await fetch("https://api.github.com/repos/" + REPO + "/git/refs/heads/main", {
+      method: "PATCH",
+      headers: headers,
+      body: JSON.stringify({ sha: (await madeRes.json()).sha })
+    });
+    if (!update.ok) return { ok: false, status: update.status };
+    return { ok: true };
+  }
 
-  window.EditorLog = { readBox: readBox, fillBox: fillBox, setName: setName, show: show, write: write };
+  window.EditorLog = { readBox: readBox, fillBox: fillBox, setName: setName, show: show, write: write, logText: logText, commit: commit };
 })();

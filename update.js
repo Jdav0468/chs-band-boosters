@@ -1051,36 +1051,11 @@
   async function putData() {
     var token = localStorage.getItem(KEY);
     var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
-    var photos = data.photos || [];
-    for (var i = 0; i < photos.length; i++) {
-      var photo = photos[i];
-      if (!photo.pending || !photo.fileData) continue;
-      say("Sending a photo. Please wait.");
-      var sent = await fetch("https://api.github.com/repos/" + REPO + "/contents/images/" + photo.id + ".jpg", {
-        method: "PUT",
-        headers: headers,
-        body: JSON.stringify({ message: "Add a band photo", content: photo.fileData })
-      });
-      if (!sent.ok) {
-        if (sent.status === 401) {
-          localStorage.removeItem(KEY);
-          document.getElementById("key-setup").hidden = false;
-          say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
-        } else {
-          say("The photo did not send. Tap Save and publish again.", true);
-        }
-        return;
-      }
-      photo.src = "images/" + photo.id + ".jpg";
-      delete photo.pending;
-      delete photo.fileData;
-    }
     say("Saving. Please wait.");
     var body = JSON.stringify(data, function (key, value) {
       if (key === "fileData" || key === "pending") return undefined;
       return value;
     }, 2) + "\n";
-    var content = btoa(unescape(encodeURIComponent(body)));
     var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", { headers: headers });
     if (!current.ok) {
       localStorage.removeItem(KEY);
@@ -1094,29 +1069,44 @@
       say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
       return;
     }
-    var sha = file.sha;
-    var put = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", {
-      method: "PUT",
-      headers: headers,
-      body: JSON.stringify({ message: "Update the band site" + (window.EditorLog && EditorLog.readBox() ? " (" + EditorLog.readBox() + ")" : ""), content: content, sha: sha })
+    var files = [
+      { path: "updates.json", content: body },
+      { path: "band-calendar.ics", content: calendarIcs(data) }
+    ];
+    var photos = data.photos || [];
+    for (var i = 0; i < photos.length; i++) {
+      var photo = photos[i];
+      if (!photo.pending || !photo.fileData) continue;
+      files.push({ path: "images/" + photo.id + ".jpg", content: photo.fileData, encoding: "base64" });
+    }
+    var who = window.EditorLog ? EditorLog.readBox() : "";
+    if (who && window.EditorLog && EditorLog.logText) {
+      var log = await EditorLog.logText(token, "website", who);
+      if (log) files.push({ path: "last-edit.json", content: log });
+    }
+    var saved = window.EditorLog && EditorLog.commit
+      ? await EditorLog.commit(token, "Update the band site" + (who ? " (" + who + ")" : ""), files)
+      : { ok: false, status: 0 };
+    if (!saved.ok) {
+      if (saved.status === 401) {
+        localStorage.removeItem(KEY);
+        document.getElementById("key-setup").hidden = false;
+        say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
+      } else if (saved.status === 422 || saved.status === 409) {
+        say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
+      } else {
+        say("It did not save. Wait a minute and tap Save and publish again.", true);
+      }
+      return;
+    }
+    photos.forEach(function (photo) {
+      if (!photo.pending || !photo.fileData) return;
+      photo.src = "images/" + photo.id + ".jpg";
+      delete photo.pending;
+      delete photo.fileData;
     });
-    if (!put.ok) { say("It did not save. Wait a minute and tap Save and publish again.", true); return; }
-    var icsPut = await fetch("https://api.github.com/repos/" + REPO + "/contents/band-calendar.ics", {
-      method: "PUT",
-      headers: headers,
-      body: JSON.stringify({
-        message: "Update the phone calendar",
-        content: btoa(unescape(encodeURIComponent(calendarIcs(data)))),
-        sha: (await (await fetch("https://api.github.com/repos/" + REPO + "/contents/band-calendar.ics", { headers: headers })).json()).sha
-      })
-    });
-    if (!icsPut.ok) { say("The website saved, but the phone calendar did not. Tap Save and publish again.", true); return; }
     loadedCanon = canon(body);
     document.getElementById("key-setup").hidden = true;
-    var who = window.EditorLog ? EditorLog.readBox() : "";
-    if (who) {
-      try { await EditorLog.write(token, "website", who); } catch (err) {}
-    }
     if (window.EditorLog) EditorLog.show();
     say("Saved" + (who ? " by " + who : "") + ". The website will show it in about a minute.");
     draw();
