@@ -698,12 +698,29 @@ body.easy .day span { font-size: 13px; line-height: 1.25; }
   }
   .brand { white-space: normal; }
   #home-news { grid-template-columns: 1fr; }
-  .day { min-height: 54px; }
-  .day span { display: none; }
-  .day.mark span { display: block; }
-  #cal-months .day { min-height: 64px; aspect-ratio: auto; }
-  #cal-months .day.mark span { display: block; font-size: 13px; line-height: 1.25; }
-  #cal-months .day small { font-size: 13px; }
+  .day {
+    min-height: 0;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    overflow: hidden;
+  }
+  .day span,
+  .day.mark span,
+  #cal-months .day span,
+  #cal-months .day.mark span,
+  #cal-months .day small { display: none; }
+  #cal-months .day {
+    min-height: 0;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+  }
+  #cal-months .day b { font-size: 15px; }
 }
 
 body.easy textarea[data-copy],
@@ -832,8 +849,14 @@ body.home #home-announce { order: -1; }
 .event-facts { margin: 0 0 6px; font-weight: 650; }
 @media (max-width: 700px) {
   .cal { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .day, .dow { min-width: 0; overflow-wrap: anywhere; }
+  .day, .dow { min-width: 0; }
   .month-btn, .cal-views button, .agenda-row a { min-height: 44px; }
+  .cal-board.view-month .cal-agenda {
+    display: block;
+    margin-top: 18px;
+    border-top: 1px solid #e1e8f4;
+    padding-top: 8px;
+  }
 }
 @media (max-width: 430px) {
   .agenda-row { grid-template-columns: 1fr; gap: 2px; }
