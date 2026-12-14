@@ -691,13 +691,38 @@ LOCATION:CHS Auditorium
 URL:https://centralbandboosters.org/calendar.html?d=2026-12-14
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-15-chs-band-jazz-lab@centralbandboosters.org
+DTSTAMP:20261214T092800Z
+DTSTART;TZID=America/Chicago:20261215T063000
+SUMMARY:CHS Band: Jazz Lab
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-15
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-15-chs-band-winter-band-concert@centralbandboosters.org
 DTSTAMP:20261213T112736Z
 DTSTART;TZID=America/Chicago:20261215T190000
 SUMMARY:CHS Band: Winter Band Concert
 LOCATION:CHS Auditorium
-DESCRIPTION:7:00 PM in the CHS Auditorium.
+DESCRIPTION:High school call time is 6:50 PM in the auditorium\, in your
+  seat\, with your instrument and music. Wear concert blacks and black
+  shoes. Cookies after the concert.
 URL:https://centralbandboosters.org/calendar.html?d=2026-12-15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-chs-band-jazz-lab@centralbandboosters.org
+DTSTAMP:20261214T092800Z
+DTSTART;TZID=America/Chicago:20261217T063000
+SUMMARY:CHS Band: Jazz Lab
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-17
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-chs-band-optional-playing-test-due@centralbandboosters.org
+DTSTAMP:20261214T092800Z
+DTSTART;TZID=America/Chicago:20261217T235900
+SUMMARY:CHS Band: Optional playing test due
+DESCRIPTION:Only if you want to raise your grade. Email a recording to Ms.
+  Wootten. Late recordings are not accepted.
+URL:https://centralbandboosters.org/calendar.html?d=2026-12-17
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17-chs-band-winter-jazz-concert@centralbandboosters.org
@@ -706,7 +731,8 @@ DTSTART;TZID=America/Chicago:20261217T180000
 DTEND;TZID=America/Chicago:20261217T193000
 SUMMARY:CHS Band: Winter Jazz Concert
 LOCATION:CHS Auditorium
-DESCRIPTION:6:00 to 7:30 PM in the CHS Auditorium.
+DESCRIPTION:Call time is 4:45 PM for Jazz Ensemble and 5:00 PM for Jazz
+  Lab.
 URL:https://centralbandboosters.org/calendar.html?d=2026-12-17
 END:VEVENT
 BEGIN:VEVENT
@@ -714,7 +740,7 @@ UID:2026-12-18-school-end-of-quarter@centralbandboosters.org
 DTSTAMP:20261213T112736Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
-SUMMARY:School: End of quarter
+SUMMARY:School: Last day of the semester
 URL:https://centralbandboosters.org/calendar.html?d=2026-12-18
 END:VEVENT
 BEGIN:VEVENT
