@@ -12,7 +12,7 @@
   function decode64(b64) {
     return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
   }
-  var view = location.hash === "#calendar" ? "calendar" : "home";
+  var view = location.hash === "#calendar" ? "calendar" : location.hash === "#tabs" ? "tabs" : "home";
   var pickedDay = "";
   var shownMonth = -1;
 
@@ -66,6 +66,7 @@
     if (kind === "email") return "emails";
     if (kind === "photo") return "photos";
     if (kind === "letter") return "newsletters";
+    if (kind === "tab") return "tabs";
     return "news";
   }
   function readCopy() {
@@ -116,6 +117,34 @@
         data[name][letterAt].when = when;
         data[name][letterAt].title = title || "Newsletter";
         data[name][letterAt].link = link;
+        return;
+      }
+      if (kind === "tab") {
+        var showEl = card.querySelector(".f-show");
+        var labelEl = card.querySelector(".f-label");
+        var showing = showEl ? showEl.checked : true;
+        var linkWords = labelEl ? labelEl.value.trim() : "";
+        if (!data.tabs) data.tabs = [];
+        if (id === "new") {
+          if (!title) return;
+          data.tabs.push({
+            id: "tab-" + Date.now(),
+            title: title,
+            text: text,
+            link: link,
+            linkLabel: linkWords,
+            show: showing
+          });
+          card.setAttribute("data-id", data.tabs[data.tabs.length - 1].id);
+          return;
+        }
+        var tabAt = data.tabs.findIndex(function (row) { return row.id === id; });
+        if (tabAt < 0) return;
+        data.tabs[tabAt].title = title || data.tabs[tabAt].title;
+        data.tabs[tabAt].text = text;
+        data.tabs[tabAt].link = link;
+        data.tabs[tabAt].linkLabel = linkWords;
+        data.tabs[tabAt].show = showing;
         return;
       }
       var homeEl = card.querySelector(".f-home");
@@ -212,6 +241,15 @@
         '<label>Name<h3 contenteditable="true">' + esc(item.title || "Newsletter") + "</h3></label>" +
         '<label>Month<input class="f-words" value="' + esc(item.when || "") + '"></label>' +
         '<label>Newsletter link<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        moves() + "</article>";
+    }
+    if (kind === "tab") {
+      return '<article class="card live" data-kind="tab" data-id="' + esc(item.id) + '">' +
+        '<label>Name at the top<h3 contenteditable="true">' + esc(item.title || "") + "</h3></label>" +
+        '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text || "") + "</p></label>" +
+        '<label>Link, if this page should also open another site<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        '<label>Words on that link<input class="f-label" value="' + esc(item.linkLabel || "") + '"></label>' +
+        '<label class="check"><input class="f-show" type="checkbox"' + (item.show === false ? "" : " checked") + "> Show this tab</label>" +
         moves() + "</article>";
     }
     if (kind === "photo") {
@@ -689,7 +727,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"]];
+    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["tabs", "Add a tab"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -737,6 +775,10 @@
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
         }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
         (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
+    } else if (view === "tabs") {
+      body = '<p class="preview-note">This adds a new name at the top, next to Calendar and Parents. Parents tap it and read the words you type. Use it for a trip, or anything else that needs its own page. Type the name, type the words, then tap Save and publish. Uncheck Show this tab to hide it. Take this off when the page is finished.</p><div class="grid cards">' +
+        (data.tabs || []).map(function (item) { return liveCard(item, "tab"); }).join("") +
+        '<article class="card live add-card" data-kind="tab" data-id="new"><p class="preview-note">Add a tab</p><label>Name at the top<h3 contenteditable="true">Type the name</h3></label><label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label><label>Link, if this page should also open another site<input class="f-link" value=""></label><label>Words on that link<input class="f-label" value=""></label><label class="check"><input class="f-show" type="checkbox" checked> Show this tab</label></article></div>';
     } else if (view === "contact") {
       body = copyBox([
         ["facebookUrl", "Facebook link", 1],
@@ -1159,7 +1201,7 @@
     if (pick) {
       harvest();
       view = pick.getAttribute("data-view");
-      var nextHash = view === "calendar" ? "#calendar" : "";
+      var nextHash = view === "calendar" ? "#calendar" : view === "tabs" ? "#tabs" : "";
       history.replaceState(null, "", location.pathname + location.search + nextHash);
       draw();
       return;
@@ -1328,14 +1370,14 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
-  fetch("updates.json?v=34", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
+  fetch("updates.json?v=44", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
     loadedCanon = canon(text);
     var json = JSON.parse(text);
     data = json;
     if (!data.notes) data.notes = [];
     if (!data.newsletters) data.newsletters = [];
     if (!data.homeNotes) data.homeNotes = [];
-    if (!data.directors) data.directors = [];
+    if (!data.tabs) data.tabs = [];
     if (!data.emails || !data.emails.length) {
       data.emails = [{ id: "info", label: "Boosters", address: "info@centralbandboosters.org" }];
     }

@@ -403,6 +403,7 @@
     if (tag && copy.tagline) tag.textContent = copy.tagline;
   }
   function paint(data) {
+    addTabs(data);
     fillCopy(data);
     var news = data.news || [];
     var funds = data.fundraisers || [];
@@ -991,7 +992,45 @@
     copyText();
   });
 
-  fetch("updates.json?v=43", { cache: "no-store" })
+  function addTabs(data) {
+    var tabs = (data.tabs || []).filter(function (tab) { return tab && tab.show !== false && tab.title; });
+    var here = "";
+    try { here = new URLSearchParams(location.search).get("p") || ""; } catch (e) { here = ""; }
+    document.querySelectorAll("header nav").forEach(function (nav) {
+      var store = nav.querySelector("a.store");
+      tabs.forEach(function (tab) {
+        if (nav.querySelector('a[data-tab="' + tab.id + '"]')) return;
+        var link = document.createElement("a");
+        link.setAttribute("data-tab", tab.id);
+        var outside = !String(tab.text || "").trim() && safeLink(tab.link);
+        if (outside) {
+          link.href = outside;
+          link.target = "_blank";
+          link.rel = "noopener";
+        } else {
+          link.href = "page.html?p=" + encodeURIComponent(tab.id);
+        }
+        link.textContent = tab.title;
+        if (!outside && here === tab.id && /page\.html$/.test(location.pathname)) link.setAttribute("aria-current", "page");
+        if (store) nav.insertBefore(link, store);
+        else nav.appendChild(link);
+      });
+    });
+    var box = document.getElementById("extra-page");
+    if (!box) return;
+    var tab = tabs.filter(function (item) { return item.id === here; })[0];
+    if (!tab) {
+      document.title = "Page | CHS Band Boosters";
+      box.innerHTML = "<h1>This page is not on the site</h1><p>It may have been taken off. Use the menu to pick another page.</p>";
+      return;
+    }
+    document.title = tab.title + " | CHS Band Boosters";
+    var href = safeLink(tab.link);
+    var extra = href ? '<p><a href="' + href + '">' + esc(tab.linkLabel || "Open the link") + "</a></p>" : "";
+    box.innerHTML = "<h1>" + esc(tab.title) + "</h1>" + (paragraphs(tab.text) || "") + extra;
+  }
+
+  fetch("updates.json?v=44", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
