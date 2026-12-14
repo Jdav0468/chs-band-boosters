@@ -350,6 +350,12 @@
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
     putText("director-note", "directorNote");
+    var directorNote = document.getElementById("director-note");
+    if (directorNote) {
+      directorNote.innerHTML = directorNote.textContent
+        .replace(/LynneaWootten@sjsd\.k12\.mo\.us/g, '<a href="mailto:LynneaWootten@sjsd.k12.mo.us">LynneaWootten@sjsd.k12.mo.us</a>')
+        .replace(/info@centralbandboosters\.org/g, '<a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>');
+    }
     putText("facebook-join", "facebookNote");
     var about = document.getElementById("about-copy");
     if (about && copy.about) {
@@ -651,7 +657,7 @@
             if (ev.location) bits.push(ev.location);
             var facts = bits.length ? "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>" : "";
             if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Open the link") + "</a></p>";
-            if (featured && !(story && String(story.id || "").indexOf("school-") === 0)) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
+            if (featured && !(story && String(story.id || "").indexOf("school-") === 0)) facts += '<p>Questions about the music go to Lynnea Wootten at <a href="mailto:LynneaWootten@sjsd.k12.mo.us">LynneaWootten@sjsd.k12.mo.us</a>. Booster questions go to <a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>.</p>';
             var body = "";
             var blurb = story && story.homeText ? story.homeText : "";
             if (featured && story && story.text) {
@@ -985,7 +991,7 @@
     copyText();
   });
 
-  fetch("updates.json?v=42", { cache: "no-store" })
+  fetch("updates.json?v=43", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
