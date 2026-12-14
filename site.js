@@ -623,7 +623,7 @@
         groups = groups.slice(0, 40);
         var cards = [];
         groups.forEach(function (group) {
-          if (cards.length >= 16) return;
+          if (cards.length >= 8) return;
           var key = group.start;
           var mark = marked[key];
           var events = mark.events && mark.events.length > 1 && group.end === group.start
@@ -641,7 +641,7 @@
             if (parts[0] !== endParts[0]) when = startText + ", " + parts[0] + " – " + endText + ", " + endParts[0];
           }
           events.forEach(function (ev) {
-            if (cards.length >= 16) return;
+            if (cards.length >= 8) return;
             var story = storyForHome(ev.href || "");
             var title = story ? story.title : eventName(ev.label || mark.label);
             var href = ev.href || ("calendar.html?d=" + key);
