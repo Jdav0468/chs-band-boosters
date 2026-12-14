@@ -304,21 +304,17 @@
           return;
         }
         var next = remote.replace(/var PACK = \{[\s\S]*?\};/, "var PACK = " + pack + ";");
-        var put = await fetch("https://api.github.com/repos/Jdav0468/chs-band-boosters/contents/committee.html", {
-          method: "PUT",
-          headers: headers,
-          body: JSON.stringify({
-            message: "Update a committee paper (" + who + ")",
-            content: bytesToB64(new TextEncoder().encode(next)),
-            sha: file.sha
-          })
-        });
-        if (!put.ok) {
+        var logBody = window.EditorLog ? await EditorLog.logText(token, "papers", who) : "";
+        var files = [{ path: "committee.html", content: next }];
+        if (logBody) files.push({ path: "last-edit.json", content: logBody });
+        var saved = window.EditorLog
+          ? await EditorLog.commit(token, "Update a committee paper (" + who + ")", files)
+          : { ok: false };
+        if (!saved.ok) {
           sayPaper("It did not save. Wait a minute and click Save the papers again.", true);
           return;
         }
         document.getElementById("doc-key").hidden = true;
-        try { await EditorLog.write(token, "papers", who); } catch (err) {}
         if (window.EditorLog) EditorLog.show();
         sayPaper("Saved by " + who + ". Refresh this page before you change the papers again.");
       } catch (err) {
