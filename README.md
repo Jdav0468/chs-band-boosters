@@ -2,42 +2,43 @@
 
 The public page is https://centralbandboosters.org
 
-The words on that page are the files in this list. You do not need a special program. You change a file on this GitHub page, and the site updates about a minute later.
+Do not edit the page files in this list by hand. The next Save from the website replaces them. Change the site from the website itself.
 
-## What to open
+## Change the public site
 
-- News and the December dates: `news.html`
-- The month grids: `calendar.html`
-- The parents page, Facebook, Student Square, and the sign-up link: `parents.html`
-- Chipotle and Country cookie: `fundraising.html`
-- Officers, email, and the school address: `contact.html`
-- The top of the home page: `index.html`
-- Colors and the logo size: `styles.css`
+1. Open https://centralbandboosters.org/update
+2. Type your name and the website password. The password is on the Logins sheet in the locked box. Do not write it here, and do not email it.
+3. A band director can use the director password on that same page, or open https://centralbandboosters.org/director.html for the calendar.
+4. Change what you need, then tap **Save and publish**. The site updates in about a minute.
 
-## Change a date or a sentence
+What that page can change:
 
-1. Sign in at https://github.com
-2. Open https://github.com/Jdav0468/chs-band-boosters
-3. Click the file you need. For a new date, start with `news.html`.
-4. Click the pencil icon.
-5. Change the words you can read. Leave the lines that start with `<` alone unless you are copying a whole block that is already there.
-6. Scroll to the bottom. Click **Commit changes**.
-7. Wait one minute. Open https://centralbandboosters.org and refresh the page.
+- Calendar dates, including a school day such as no school
+- The next month, or the next school year
+- Home page words and announcements
+- Fundraiser words, dates, links, and a picture (a logo or a flyer)
+- The sign-up link on the Parents page
+- Officer names and jobs
+- Director names, jobs, and school emails
+- A new tab at the top, such as a trip page
+- Whether the band store is open or closed, the store link, the band fee, and the family membership amount
 
-## Let the next person edit
+The first person under Band directors is who parents are told to email about the music. That same person is named on the line about same-day changes. When the lead director changes, put them first and save. The email lines update with them.
 
-This list is on Jason Davis's GitHub login. Do not give that password to anyone.
+The band fee and the membership amount are in the Band store box on the Update page. Change the numbers and save. Do not hunt through the pages for the dollar amounts.
 
-1. The next person makes a free account at https://github.com/signup
-2. They tell you the name they chose.
-3. On this page, click **Settings**, then **Collaborators**, then **Add people**.
-4. Type their GitHub name and send the invite.
-5. They accept the email. Then they can edit the same way.
+## The first time on a new phone or computer
 
-The site has to stay a public list. If it is made private, the free page stops.
+Saving needs a one-time step on that phone. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, the phone only needs the password.
+
+Do not make this list private. If it is private, the free website stops.
+
+This list is still on a personal GitHub account. It will be moved to the boosters account when that is ready. Until then, leave the files here and keep using the Update page.
 
 ## The domain name is separate
 
-centralbandboosters.org is at Porkbun, not at GitHub. The Porkbun login is on the officers' Logins sheet in the locked box. Do not change the nameservers. Mail to info@centralbandboosters.org goes to the boosters Gmail. Changing the nameservers can break that mail.
+centralbandboosters.org is at Porkbun, not at GitHub. The Porkbun login is on the Logins sheet. Do not change the nameservers. Mail to info@centralbandboosters.org goes to the boosters Gmail. Changing the nameservers can stop that mail.
 
-Do not put passwords, bank numbers, or the Logins sheet on this site.
+The name was bought in December 2026. Auto-renew is off. Renew it before December 2027, and put the boosters card on the Porkbun account. Do not write the card number on this page.
+
+Do not put passwords, bank numbers, or the Logins sheet on the public website.

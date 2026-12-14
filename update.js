@@ -154,7 +154,7 @@
           if (!link) return;
         } else if (!title && !text) return;
         var made = {
-          id: (kind === "homenote" ? "home-" : kind === "job" ? "job-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : kind === "email" ? "email-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          id: (kind === "homenote" ? "home-" : kind === "fund" ? "fund-" : kind === "job" ? "job-" : kind === "person" ? "person-" : kind === "panel" ? "panel-" : kind === "email" ? "email-" : "item-") + Date.now() + "-" + Math.floor(Math.random() * 1000),
           when: when,
           title: title || "New item",
           text: text,
@@ -170,6 +170,10 @@
           name: kind === "job" ? text : (title || "New person"),
           role: kind === "job" ? (title || "New job") : text
         };
+        if (kind === "fund") {
+          var logoNew = card.querySelector(".f-logo");
+          if (logoNew && logoNew.checked) made.imageKind = "logo";
+        }
         data[name].push(made);
         if (kind !== "person" && kind !== "panel" && kind !== "job" && onHome) {
           data.homeOrder = data.homeOrder || [];
@@ -222,6 +226,11 @@
       item.homeText = (text || title).split("\n")[0];
       if (dateEl) item.cal = picked;
       if (item.cal) item.calLabel = item.calLabel || title;
+      if (kind === "fund") {
+        var logoNow = card.querySelector(".f-logo");
+        if (logoNow && logoNow.checked) item.imageKind = "logo";
+        else delete item.imageKind;
+      }
     });
     document.querySelectorAll(".day.mark[data-id] span").forEach(function (span) {
       var id = span.parentNode.getAttribute("data-id");
@@ -296,21 +305,32 @@
       dateFields(item) +
       '<label>Name<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
       '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
+      (kind === "fund" ? fundPicture(item) : "") +
       (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
       '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
       moves() + "</article>";
+  }
+  function fundPicture(item) {
+    var src = item.preview || "";
+    if (!src && item.image && String(item.image).indexOf("images/") === 0) src = item.image;
+    var logo = item.imageKind === "logo";
+    var img = src ? '<img class="fund-shot ' + (logo ? "fund-logo" : "flyer") + '" src="' + esc(src) + '" alt="">' : "";
+    return img +
+      '<label>Picture. A logo or a flyer. Leave this if the picture is already right.<input class="f-photo" type="file" accept="image/*"></label>' +
+      '<label class="check"><input class="f-logo" type="checkbox"' + (logo ? " checked" : "") + "> This is a logo. Leave it unchecked for a flyer parents can open.</label>";
   }
   function blankCard(kind) {
     if (kind === "letter") {
       return '<article class="card live add-card" data-kind="letter" data-id="new"><p class="preview-note">Add a newsletter. Type the month, like December 2026, and paste the Canva link. The newest month shows on the home page.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Month<input class="f-words" value=""></label><label>Newsletter link<input class="f-link" value=""></label></article>';
     }
     var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
-    var home = "";
+    var picture = kind === "fund" ? fundPicture({}) : "";
+    var hint = kind === "fund" ? "Add a fundraiser" : (kind === "homenote" ? "Add a note. This is not a date." : "Add something new");
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
-      '<p class="preview-note">' + (kind === "homenote" ? "Add a note. This is not a date." : "Add something new") + "</p>" + day +
+      '<p class="preview-note">' + hint + "</p>" + day +
       '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
       '<label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label>' +
-      home +
+      picture +
       '<label>Link, if you have one<input class="f-link" value=""></label></article>';
   }
   function loose(a, b) {
@@ -759,7 +779,7 @@
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Add a picture on the fundraiser if you have a logo or a flyer.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
     } else if (view === "parents") {
       body = copyBox([
@@ -767,7 +787,7 @@
         ["marchingMusic", "Marching music link. Leave this empty until the new music is ready. Then paste the link.", 1],
         ["year", "What happens in band. Write it for a parent who is new. One idea in each paragraph. Dates belong on the calendar.", 8],
         ["facebookNote", "The words after Join the parent Facebook group", 2]
-      ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order. The director email at the end of marching season follows the first director on Contacts.</p><div class="grid cards">' +
         (data.panels || []).filter(function (item) {
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
         }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
@@ -783,14 +803,14 @@
         ["schoolAddress", "School address. One line for the street, the next line for the city.", 3],
         ["schoolUrl", "School website", 1],
         ["boardNote", "The note under the board", 2],
-        ["directorNote", "The note under the directors", 3]
+        ["directorNote", "Extra words under the directors. The site already names the first director and their email. Leave this blank unless parents need another sentence.", 3]
       ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then tap Save and publish.</p><h2>Boosters email</h2><div class="grid cards">' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
-        '<h2 class="section">Band directors</h2><div class="grid cards">' +
+        '<h2 class="section">Band directors</h2><p class="preview-note">The first director is who parents are told to email about the music, and on the line about same-day changes. Keep the lead director first.</p><div class="grid cards">' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';
     } else {
@@ -1118,6 +1138,29 @@
       if (!photo.pending || !photo.fileData) continue;
       files.push({ path: "images/" + photo.id + ".jpg", content: photo.fileData, encoding: "base64" });
     }
+    document.querySelectorAll("#preview article.live[data-kind='fund']").forEach(function (card) {
+      var shot = window.__fundShots && window.__fundShots.get(card);
+      if (!shot) return;
+      var id = card.getAttribute("data-id");
+      if (!id || id === "new") return;
+      var item = (data.fundraisers || []).filter(function (row) { return row.id === id; })[0];
+      if (!item) return;
+      var safe = String(id).replace(/[^a-z0-9-]/gi, "") || "fund";
+      item.image = "images/" + safe + ".jpg";
+      item.fileData = shot.b64;
+      item.pending = true;
+    });
+    var fundFiles = data.fundraisers || [];
+    for (var f = 0; f < fundFiles.length; f++) {
+      var fund = fundFiles[f];
+      if (!fund.pending || !fund.fileData) continue;
+      files.push({ path: fund.image, content: fund.fileData, encoding: "base64" });
+    }
+    body = JSON.stringify(data, function (key, value) {
+      if (key === "fileData" || key === "pending") return undefined;
+      return value;
+    }, 2) + "\n";
+    files[0].content = body;
     var who = window.EditorLog ? EditorLog.readBox() : "";
     if (who && window.EditorLog && EditorLog.logText) {
       var log = await EditorLog.logText(token, "website", who);
@@ -1143,6 +1186,10 @@
       photo.src = "images/" + photo.id + ".jpg";
       delete photo.pending;
       delete photo.fileData;
+    });
+    (data.fundraisers || []).forEach(function (item) {
+      delete item.pending;
+      delete item.fileData;
     });
     loadedCanon = canon(body);
     document.getElementById("key-setup").hidden = true;
@@ -1172,6 +1219,34 @@
     putData();
   });
   document.getElementById("preview").addEventListener("change", function (event) {
+    if (event.target.classList && event.target.classList.contains("f-photo")) {
+      var input = event.target;
+      var file = input.files && input.files[0];
+      var shotCard = input.closest("article");
+      if (!file || !shotCard) return;
+      shrinkPhoto(file).then(function (shot) {
+        if (!window.__fundShots) window.__fundShots = new WeakMap();
+        window.__fundShots.set(shotCard, shot);
+        var img = shotCard.querySelector("img.fund-shot");
+        if (!img) {
+          img = document.createElement("img");
+          img.className = "fund-shot fund-logo";
+          input.parentNode.insertBefore(img, input);
+        }
+        var logoBox = shotCard.querySelector(".f-logo");
+        img.className = "fund-shot " + (logoBox && logoBox.checked ? "fund-logo" : "flyer");
+        img.src = shot.url;
+      }).catch(function () {
+        say("That picture did not open. Try a different one.", true);
+      });
+      return;
+    }
+    if (event.target.classList && event.target.classList.contains("f-logo")) {
+      var logoCard = event.target.closest("article");
+      var logoImg = logoCard && logoCard.querySelector("img.fund-shot");
+      if (logoImg) logoImg.className = "fund-shot " + (event.target.checked ? "fund-logo" : "flyer");
+      return;
+    }
     if (!event.target.classList || !event.target.classList.contains("f-date")) return;
     var card = event.target.closest("article");
     if (!card) return;
@@ -1299,13 +1374,24 @@
     sel.removeAllRanges();
     sel.addRange(range);
   });
+  function moneyAmount(value, fallback) {
+    var raw = String(value == null || value === "" ? fallback : value).replace(/[^0-9.]/g, "");
+    var n = Number(raw);
+    if (!raw || !isFinite(n) || n < 0) return String(fallback);
+    if (Math.round(n) === n) return String(Math.round(n));
+    return n.toFixed(2).replace(/\.?0+$/, "");
+  }
   function readStoreSwitch() {
     var box = document.getElementById("store-open");
     var urlBox = document.getElementById("store-url");
+    var bandBox = document.getElementById("band-fee");
+    var memberBox = document.getElementById("member-fee");
     if (!box) return;
     var url = (urlBox && urlBox.value.trim()) || "https://www.zeffy.com/en-US/ticketing/chs-band-store";
     data.storeOpen = box.checked;
     data.storeUrl = url;
+    if (bandBox) data.bandFee = moneyAmount(bandBox.value, "35");
+    if (memberBox) data.membershipFee = moneyAmount(memberBox.value, "15");
     (data.panels || []).forEach(function (item) {
       if (item.id !== "store" && item.id !== "membership") return;
       item.link = box.checked ? url : "";
@@ -1317,9 +1403,13 @@
     var urlBox = document.getElementById("store-url");
     var note = document.getElementById("store-switch-note");
     var urlLabel = document.getElementById("store-url-label");
+    var bandBox = document.getElementById("band-fee");
+    var memberBox = document.getElementById("member-fee");
     if (!box) return;
     box.checked = !!data.storeOpen;
     if (urlBox) urlBox.value = data.storeUrl || "https://www.zeffy.com/en-US/ticketing/chs-band-store";
+    if (bandBox) bandBox.value = data.bandFee || "35";
+    if (memberBox) memberBox.value = data.membershipFee || "15";
     if (urlLabel) urlLabel.hidden = !box.checked;
     if (note) note.textContent = box.checked ? "The store is open. Parents can buy and pay." : "The store is closed. Parents cannot buy or pay.";
   }
@@ -1367,7 +1457,7 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
-  fetch("updates.json?v=44", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
+  fetch("updates.json?v=45", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
     loadedCanon = canon(text);
     var json = JSON.parse(text);
     data = json;

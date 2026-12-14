@@ -51,10 +51,16 @@
         <h2>Band store</h2>
         <p id="store-switch-note">The store is closed. Parents cannot buy or pay.</p>
         <label class="check"><input id="store-open" type="checkbox"> The store is open</label>
+        <label>Band fee per student, in dollars
+          <input id="band-fee" inputmode="decimal" value="35">
+        </label>
+        <label>Booster membership per family, in dollars
+          <input id="member-fee" inputmode="decimal" value="15">
+        </label>
         <label id="store-url-label" hidden>Link parents will use. Leave this unless the store gives you a new one.
           <input id="store-url" type="url" value="https://www.zeffy.com/en-US/ticketing/chs-band-store">
         </label>
-        <p class="preview-note">Check the box when parents can buy or pay. Uncheck it when the store closes. Then tap Save and publish.</p>
+        <p class="preview-note">These amounts show on the home page, the Parents page, and Contacts. Check the box when parents can buy or pay. Uncheck it when the store closes. Then tap Save and publish.</p>
       </section>
       <p id="last-change" class="preview-note"></p>
       <div class="save-bar">
@@ -95,6 +101,6 @@
     </div>
   </footer>
   <script src="editor-log.js?v=3"></script>
-  <script src="update.js?v=78"></script>
+  <script src="update.js?v=79"></script>
 </body>
 </html>

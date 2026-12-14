@@ -97,7 +97,7 @@
     return { soon: soon, past: past };
   }
 
-  function card(item, href, share) {
+  function card(item, href, share, foot) {
     var title = href
       ? '<h3><a href="' + esc(href) + '">' + esc(item.title) + "</a></h3>"
       : "<h3>" + esc(item.title) + "</h3>";
@@ -116,7 +116,7 @@
       : "";
     return '<article class="card" id="' + esc(item.id) + '">' +
       '<p class="kicker">' + esc(item.when) + "</p>" + title +
-      pic + paragraphs(item.text) + linkHtml(item) + shareBtn + "</article>";
+      pic + paragraphs(item.text) + linkHtml(item) + shareBtn + (foot || "") + "</article>";
   }
 
   function timePhrase(text) {
@@ -316,6 +316,47 @@
       '<div class="cal" aria-label="' + MONTHS[month - 1] + " " + year + '">' + cells + "</div></section>";
   }
 
+  function leadDirector(data) {
+    var list = data.directors || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && String(list[i].name || "").trim() && String(list[i].email || "").trim()) return list[i];
+    }
+    return null;
+  }
+  function boostersEmail(data) {
+    var list = data.emails || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && String(list[i].address || "").trim()) return String(list[i].address).trim();
+    }
+    return "info@centralbandboosters.org";
+  }
+  function musicSentence(data) {
+    var person = leadDirector(data);
+    var mail = boostersEmail(data);
+    if (!person) return "Questions about the music go to the band directors. Booster questions go to " + mail + ".";
+    return "Questions about the music go to " + String(person.name).trim() + " at " + String(person.email).trim() + ". Booster questions go to " + mail + ".";
+  }
+  function sameDaySentence(data) {
+    var person = leadDirector(data);
+    var who = person ? (String(person.name).trim() + " at " + String(person.email).trim()) : "a band director";
+    return "For same-day changes, check director emails and the parent Facebook group. This website is not updated that fast. If you are not getting director emails, email " + who + ".";
+  }
+  function linkEmails(text) {
+    return esc(text).replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, function (addr) {
+      return '<a href="mailto:' + addr + '">' + addr + "</a>";
+    });
+  }
+  function looksLikeMusic(title, id) {
+    return /concert|rehearsal|playing test|audition|jazz|parade|contest|festival|camp|recital|performance|clinic/i.test(String(title || "") + " " + String(id || ""));
+  }
+  function moneyAmount(value, fallback) {
+    var raw = String(value == null || value === "" ? fallback : value).replace(/[^0-9.]/g, "");
+    var n = Number(raw);
+    if (!raw || !isFinite(n) || n < 0) return String(fallback);
+    if (Math.round(n) === n) return String(Math.round(n));
+    return n.toFixed(2).replace(/\.?0+$/, "");
+  }
+
   function fillCopy(data) {
     var copy = data.copy || {};
     function putText(id, key) {
@@ -323,13 +364,16 @@
       if (el && copy[key]) el.textContent = copy[key];
     }
     putText("home-line", "homeLine");
-    putText("changes-note", "changesNote");
     document.querySelectorAll(".marching-block").forEach(function (block) {
       var box = block.querySelector(".marching-copy");
       if (!box) return;
       if (copy.marching) {
         block.hidden = false;
-        box.innerHTML = paragraphs(copy.marching);
+        var marchingText = String(copy.marching)
+          .replace(/\n+Questions go to Ms\. Wootten[\s\S]*$/i, "")
+          .replace(/\n+Questions about the music[\s\S]*$/i, "")
+          .trim();
+        box.innerHTML = paragraphs(marchingText) + '<p class="music-ask">' + linkEmails(musicSentence(data)) + "</p>";
       } else {
         block.hidden = true;
         box.innerHTML = "";
@@ -349,12 +393,13 @@
     if (yearBox && copy.year) yearBox.innerHTML = paragraphs(copy.year);
     putText("calendar-line", "calendarLine");
     putText("board-note", "boardNote");
-    putText("director-note", "directorNote");
     var directorNote = document.getElementById("director-note");
     if (directorNote) {
-      directorNote.innerHTML = directorNote.textContent
-        .replace(/LynneaWootten@sjsd\.k12\.mo\.us/g, '<a href="mailto:LynneaWootten@sjsd.k12.mo.us">LynneaWootten@sjsd.k12.mo.us</a>')
-        .replace(/info@centralbandboosters\.org/g, '<a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>');
+      var extra = String(copy.directorNote || "").trim();
+      if (/^Questions about music/i.test(extra)) extra = "";
+      var noteHtml = "<p>" + linkEmails(musicSentence(data)) + "</p>";
+      if (extra) noteHtml += paragraphs(extra);
+      directorNote.innerHTML = noteHtml;
     }
     putText("facebook-join", "facebookNote");
     var about = document.getElementById("about-copy");
@@ -405,6 +450,17 @@
   function paint(data) {
     addTabs(data);
     fillCopy(data);
+    document.querySelectorAll(".same-day").forEach(function (el) {
+      el.innerHTML = linkEmails(sameDaySentence(data));
+    });
+    document.querySelectorAll(".director-ask").forEach(function (el) {
+      var person = leadDirector(data);
+      if (!person) {
+        el.textContent = "Talk to a director.";
+        return;
+      }
+      el.innerHTML = "Talk to a director. Questions go to " + esc(String(person.name).trim()) + ' at <a href="mailto:' + esc(String(person.email).trim()) + '">' + esc(String(person.email).trim()) + "</a>.";
+    });
     var news = data.news || [];
     var funds = data.fundraisers || [];
     window.__chsFunds = funds;
@@ -437,9 +493,12 @@
       else link.classList.add("closed");
     });
     function feeCopy(open) {
-      var fee = "Every band student pays a $35 band fee, including Color Guard. Pay the fee for each student. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees.";
-      var member = " The $15 booster membership is optional. It is one payment for the family, and it lets you vote at booster meetings. It does not take the place of the band fee.";
-      var closed = " The band store is where both are paid. The store is closed right now, and no reopening date is set. Questions about paying go to info@centralbandboosters.org.";
+      var band = moneyAmount(data.bandFee, "35");
+      var memberAmt = moneyAmount(data.membershipFee, "15");
+      var payMail = boostersEmail(data);
+      var fee = "Every band student pays a $" + band + " band fee, including Color Guard. Pay the fee for each student. The show shirt is included. The fee also covers accessories, food, and other band costs. It is separate from school fees.";
+      var member = " The $" + memberAmt + " booster membership is optional. It is one payment for the family, and it lets you vote at booster meetings. It does not take the place of the band fee.";
+      var closed = " The band store is where both are paid. The store is closed right now, and no reopening date is set. Questions about paying go to " + payMail + ".";
       var opened = " The band store is open. Pay the band fee for each student there. The optional family membership is paid there too.";
       return fee + member + (open ? opened : closed);
     }
@@ -500,9 +559,13 @@
     }
     var newsList = document.getElementById("news-list");
     if (newsList) {
+      function musicFoot(item) {
+        if (!looksLikeMusic(item.title, item.id)) return "";
+        return '<p class="music-ask">' + linkEmails(musicSentence(data)) + "</p>";
+      }
       var newsSplit = splitByDate(news);
-      var html = newsSplit.soon.map(function (item) { return card(item); }).join("");
-      if (newsSplit.past.length) html += '<h2 class="section">Already happened</h2>' + newsSplit.past.map(function (item) { return card(item); }).join("");
+      var html = newsSplit.soon.map(function (item) { return card(item, "", false, musicFoot(item)); }).join("");
+      if (newsSplit.past.length) html += '<h2 class="section">Already happened</h2>' + newsSplit.past.map(function (item) { return card(item, "", false, musicFoot(item)); }).join("");
       newsList.innerHTML = html;
       showHashed();
     }
@@ -658,7 +721,10 @@
             if (ev.location) bits.push(ev.location);
             var facts = bits.length ? "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>" : "";
             if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Open the link") + "</a></p>";
-            if (featured && !(story && String(story.id || "").indexOf("school-") === 0)) facts += '<p>Questions about the music go to Lynnea Wootten at <a href="mailto:LynneaWootten@sjsd.k12.mo.us">LynneaWootten@sjsd.k12.mo.us</a>. Booster questions go to <a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>.</p>';
+            var musicTitle = (story && story.title) || ev.label || mark.label || "";
+            var musicId = (story && story.id) || "";
+            var schoolCard = story && String(story.id || "").indexOf("school-") === 0;
+            if (!schoolCard && looksLikeMusic(musicTitle, musicId)) facts += '<p class="music-ask">' + linkEmails(musicSentence(data)) + "</p>";
             var body = "";
             var blurb = story && story.homeText ? story.homeText : "";
             if (featured && story && story.text) {
@@ -1030,7 +1096,7 @@
     box.innerHTML = "<h1>" + esc(tab.title) + "</h1>" + (paragraphs(tab.text) || "") + extra;
   }
 
-  fetch("updates.json?v=44", { cache: "no-store" })
+  fetch("updates.json?v=45", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
