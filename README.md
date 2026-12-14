@@ -33,7 +33,7 @@ Saving needs a one-time step on that phone. The Update page shows the steps unde
 
 Do not make this list private. If it is private, the free website stops.
 
-This list is still on a personal GitHub account. It will be moved to the boosters account when that is ready. Until then, leave the files here and keep using the Update page.
+This list belongs to the boosters GitHub account, chsbandboosters. Sign in there with the boosters Gmail, not a personal one. Do not move the list back to a personal account.
 
 ## The domain name is separate
 

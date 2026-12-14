@@ -1,5 +1,5 @@
 (function () {
-  var REPO = "Jdav0468/chs-band-boosters";
+  var REPO = "chsbandboosters/chs-band-boosters";
   var KEY = "chsband-site-key";
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var PASS = "8f5a0e5308a0fa997c3bccd07e1a4db9c5bf16fd85d0b993cb1ec5c0d8e12067";
