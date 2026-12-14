@@ -727,7 +727,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["letter", "Newsletter"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["tabs", "Add a tab"]];
+    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["tabs", "Add a tab"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -758,9 +758,6 @@
     } else if (view === "news") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
         (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
-    } else if (view === "letter") {
-      body = '<p class="preview-note">Type the month, like December 2026, and paste the Canva link. The newest month shows on the home page. Older ones stay on this page.</p><div class="grid cards">' +
-        (data.newsletters || []).map(function (item) { return liveCard(item, "letter"); }).join("") + blankCard("letter") + "</div>";
     } else if (view === "fund") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
