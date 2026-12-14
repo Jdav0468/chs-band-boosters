@@ -917,7 +917,7 @@
     copyText();
   });
 
-  fetch("updates.json?v=39", { cache: "no-store" })
+  fetch("updates.json?v=40", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});

@@ -6,6 +6,21 @@
   "homeNotes": [],
   "news": [
     {
+      "id": "school-calendar",
+      "when": "2026-2027 school year",
+      "title": "School calendar",
+      "text": "This is the St. Joseph School District calendar. It shows no-school days, early outs, and when each quarter ends.\n\nBand dates are on the calendar on this site. School dates are on the district calendar.",
+      "link": "https://www.sjsd.k12.mo.us/calendar",
+      "linkLabel": "Open the school calendar",
+      "onHome": false,
+      "homeText": "",
+      "cal": "",
+      "calLabel": "",
+      "calTime": "",
+      "calNote": "",
+      "calLocation": ""
+    },
+    {
       "id": "playing-test",
       "when": "Due Thursday, December 17, 2026",
       "title": "Optional playing test",
