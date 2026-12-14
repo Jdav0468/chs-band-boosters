@@ -679,19 +679,24 @@ body.easy .day span { font-size: 13px; line-height: 1.25; }
   body.easy .card.live [contenteditable="true"],
   body.easy .card.live input { font-size: 18px; }
   .two, .cards, .logo-row, .people, .photo-grid, .help-row, #about-copy { display: grid; grid-template-columns: 1fr; }
-  .bar-inner { display: flex; }
+  .bar-inner { gap: 2px; padding: 8px 0 4px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand small { display: none; }
   nav {
-    flex: 1 0 100%;
+    flex: 1 0 auto;
     flex-wrap: wrap;
+    justify-content: center;
     overflow: visible;
+    width: 100%;
     margin-left: 0;
-    padding: 8px 0 4px;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    gap: 6px;
+    padding: 0;
+    border-top: 0;
+    gap: 0 2px;
   }
   nav a {
     font-size: 15px;
-    padding: 8px 12px;
+    padding: 7px 8px;
     font-weight: 700;
     white-space: nowrap;
     flex: 0 0 auto;
