@@ -1,4 +1,5 @@
 (function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   function esc(s) {
@@ -190,15 +191,24 @@
       label: mark.label,
       time: mark.time,
       location: mark.location,
-      note: mark.note
+      note: mark.note,
+      href: mark.href
     }];
+    var shared = onlyHref(mark);
     var blocks = events.map(function (ev) {
       var parts = splitDash(ev.label);
       var time = ev.time || parts.time;
       var extra = [time, ev.location, ev.note].filter(Boolean).map(esc).join("<br>");
-      return '<span class="ev">' + esc(parts.name) + (extra ? "<small>" + extra + "</small>" : "") + "</span>";
+      var inner = esc(parts.name) + (extra ? "<small>" + extra + "</small>" : "");
+      if (!shared && ev.href) return '<a class="ev" href="' + esc(ev.href) + '">' + inner + "</a>";
+      return '<span class="ev">' + inner + "</span>";
     }).join("");
     return "<b>" + dayNum + "</b><span>" + blocks + "</span>";
+  }
+  function onlyHref(mark) {
+    var hrefs = (mark.events || []).map(function (ev) { return ev.href || ""; }).filter(Boolean);
+    if (!hrefs.length) return "";
+    return hrefs.every(function (href) { return href === hrefs[0]; }) ? hrefs[0] : "";
   }
   function marks(data) {
     var out = {};
@@ -280,7 +290,8 @@
       if (mark) {
         var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
         var inner = dayEventsHtml(mark, d);
-        if (mark.href) cells += '<a class="day mark' + kind + '" href="' + esc(mark.href) + '">' + inner + "</a>";
+        var href = onlyHref(mark);
+        if (href) cells += '<a class="day mark' + kind + '" href="' + esc(href) + '">' + inner + "</a>";
         else cells += '<div class="day mark' + kind + '">' + inner + "</div>";
       } else {
         cells += '<div class="day"><b>' + d + "</b></div>";
@@ -445,10 +456,16 @@
 
     function showHashed() {
       var id = "";
-      try { id = String(location.hash || "").replace(/^#/, ""); } catch (err) { return; }
+      try { id = decodeURIComponent(String(location.hash || "").replace(/^#/, "")); } catch (err) { return; }
       if (!id) return;
-      var target = document.getElementById(id);
-      if (target) target.scrollIntoView();
+      var tries = 0;
+      function go() {
+        var target = document.getElementById(id);
+        if (target && Math.abs(target.getBoundingClientRect().top) > 4) target.scrollIntoView({ block: "start" });
+        tries += 1;
+        if (tries < 10) setTimeout(go, 50);
+      }
+      go();
     }
     var newsList = document.getElementById("news-list");
     if (newsList) {
@@ -566,18 +583,14 @@
           groups.push({ start: key, end: key, label: label, mark: mark });
         });
         groups = groups.slice(0, 8);
-        homeNews.innerHTML = groups.map(function (group, index) {
+        var cards = [];
+        groups.forEach(function (group) {
+          if (cards.length >= 8) return;
           var key = group.start;
           var mark = marked[key];
-          var story = storyForHome(mark.href);
-          var title = story ? story.title : (mark.events && mark.events.length > 1
-            ? mark.events.map(function (ev) {
-                var name = eventName(ev.label);
-                return ev.time ? name + ", " + ev.time : name;
-              }).join(" · ")
-            : mark.label);
-          var href = mark.href || ("calendar.html?d=" + key);
-          var blurb = story && story.homeText ? story.homeText : "";
+          var events = mark.events && mark.events.length > 1 && group.end === group.start
+            ? mark.events
+            : [mark.events && mark.events[0] ? mark.events[0] : { label: mark.label, href: mark.href, time: mark.time, location: mark.location }];
           var parts = key.split("-");
           var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
           var dayName = names[new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay()];
@@ -586,29 +599,33 @@
             var endParts = group.end.split("-");
             when = MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + "–" + Number(endParts[2]) + ", " + parts[0];
           }
-          var featured = index === 0 ? " next-event" : "";
-          var facts = "";
-          (mark.events || []).forEach(function (ev) {
+          events.forEach(function (ev) {
+            if (cards.length >= 8) return;
+            var story = storyForHome(ev.href || "");
+            var title = story ? story.title : eventName(ev.label || mark.label);
+            var href = ev.href || ("calendar.html?d=" + key);
+            var featured = cards.length === 0 ? " next-event" : "";
             var bits = [];
             if (ev.time && !/^(all day|tbd|time not set)$/i.test(ev.time)) bits.push(ev.time);
             if (ev.location) bits.push(ev.location);
-            if (!bits.length) return;
-            facts += "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>";
+            var facts = bits.length ? "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>" : "";
+            if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Open the link") + "</a></p>";
+            if (featured) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
+            var body = "";
+            var blurb = story && story.homeText ? story.homeText : "";
+            if (featured && story && story.text) {
+              var chunks = String(story.text).split(/\n\n+/).filter(Boolean);
+              body = "<p>" + esc(chunks[0]) + "</p>";
+              if (chunks.length > 1) {
+                body += '<details class="more-details"><summary>Show the details</summary>' +
+                  chunks.slice(1).map(function (part) { return "<p>" + esc(part) + "</p>"; }).join("") +
+                  "</details>";
+              }
+            } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
+            cards.push('<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + facts + body + "</article>");
           });
-          if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Volunteer sign-up") + "</a></p>";
-          if (featured) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
-          var body = "";
-          if (featured && story && story.text) {
-            var chunks = String(story.text).split(/\n\n+/).filter(Boolean);
-            body = "<p>" + esc(chunks[0]) + "</p>";
-            if (chunks.length > 1) {
-              body += '<details class="more-details"><summary>Show the details</summary>' +
-                chunks.slice(1).map(function (part) { return "<p>" + esc(part) + "</p>"; }).join("") +
-                "</details>";
-            }
-          } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
-          return '<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + facts + body + "</article>";
-        }).join("");
+        });
+        homeNews.innerHTML = cards.join("");
       }
     }
 
@@ -721,7 +738,8 @@
           if (mark) {
             var kind = mark.school && mark.band ? " both" : (mark.school ? " school" : "");
             var inner = dayEventsHtml(mark, d);
-            if (mark.href) cells += '<a class="day mark' + kind + focus + '"' + dayId + ' href="' + esc(mark.href) + '">' + inner + "</a>";
+            var href = onlyHref(mark);
+            if (href) cells += '<a class="day mark' + kind + focus + '"' + dayId + ' href="' + esc(href) + '">' + inner + "</a>";
             else cells += '<div class="day mark' + kind + focus + '"' + dayId + '>' + inner + "</div>";
           } else {
             cells += '<div class="day"' + dayId + "><b>" + d + "</b></div>";
