@@ -432,7 +432,7 @@
     var storeOpen = !!data.storeOpen && !!storeUrl;
     document.querySelectorAll("a.store").forEach(function (link) {
       link.setAttribute("href", storeOpen ? storeUrl : "parents.html#store");
-      link.textContent = storeOpen ? "Band store" : "Store closed";
+      link.innerHTML = storeOpen ? 'Store <span class="store-word">open</span>' : 'Store <span class="store-word">closed</span>';
       if (storeOpen) link.classList.remove("closed");
       else link.classList.add("closed");
     });

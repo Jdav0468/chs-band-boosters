@@ -91,11 +91,14 @@ nav a.store {
   padding: 7px 12px;
   text-decoration: none;
 }
+nav a.store .store-word { font-weight: 800; color: #14804a; }
 nav a.store.closed {
   background: transparent;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.75);
 }
+nav a.store.closed .store-word { color: #ff4d4d; }
+#news-list > article:nth-of-type(even) { background: #f4f7fd; }
 .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
 .hero {
   background: var(--navy);
