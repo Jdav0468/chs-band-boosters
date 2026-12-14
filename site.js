@@ -266,11 +266,26 @@
       if (!item.cal) return;
       var label = item.calLabel || item.title;
       var time = String(item.calTime || "").trim() || timePhrase(item.homeText) || timePhrase(item.text);
-      put(item.cal, label, page + ".html#" + item.id, false, {
+      put(item.cal, label, page + ".html#" + item.id, String(item.id || "").indexOf("school-") === 0, {
         time: time,
         location: item.calLocation,
         note: item.calNote
       });
+      if (!item.calEnd || item.calEnd <= item.cal) return;
+      var href = page + ".html#" + item.id;
+      var cursor = item.cal;
+      while (cursor < item.calEnd) {
+        var bits = cursor.split("-");
+        var next = new Date(Date.UTC(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]) + 1));
+        cursor = next.toISOString().slice(0, 10);
+        var mark = out[cursor];
+        if (!mark) continue;
+        mark.events.forEach(function (ev) {
+          if (ev.href) return;
+          if (covers(ev.label, label) && covers(label, ev.label)) ev.href = href;
+        });
+        summarize(mark);
+      }
     }
     (data.news || []).forEach(function (item) { add(item, "news"); });
     (data.fundraisers || []).forEach(function (item) { add(item, "fundraising"); });
@@ -558,7 +573,7 @@
       var soonest = todayKey();
       var keys = Object.keys(marked).filter(function (key) {
         var mark = marked[key];
-        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= soonest && mark && mark.band;
+        return /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= soonest && mark && (mark.band || mark.school);
       }).sort();
       function storyForHome(href) {
         if (!href || href.indexOf("#") < 0) return null;
@@ -576,6 +591,17 @@
           var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1));
           return d.toISOString().slice(0, 10);
         }
+        function onlyWeekendGap(start, end) {
+          var parts = start.split("-");
+          var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1));
+          while (true) {
+            var iso = d.toISOString().slice(0, 10);
+            if (iso >= end) return true;
+            var day = d.getUTCDay();
+            if (day !== 0 && day !== 6) return false;
+            d.setUTCDate(d.getUTCDate() + 1);
+          }
+        }
         function oneLabel(mark) {
           if (!mark || !mark.events || mark.events.length !== 1) return "";
           return eventName(mark.events[0].label);
@@ -585,16 +611,19 @@
           var mark = marked[key];
           var label = oneLabel(mark);
           var prev = groups[groups.length - 1];
-          if (prev && label && prev.label === label && nextDay(prev.end) === key && oneLabel(marked[prev.end]) === label) {
-            prev.end = key;
-            return;
+          if (prev && label && prev.label === label && oneLabel(marked[prev.end]) === label) {
+            var next = nextDay(prev.end);
+            if (next === key || onlyWeekendGap(prev.end, key)) {
+              prev.end = key;
+              return;
+            }
           }
           groups.push({ start: key, end: key, label: label, mark: mark });
         });
-        groups = groups.slice(0, 8);
+        groups = groups.slice(0, 40);
         var cards = [];
         groups.forEach(function (group) {
-          if (cards.length >= 8) return;
+          if (cards.length >= 16) return;
           var key = group.start;
           var mark = marked[key];
           var events = mark.events && mark.events.length > 1 && group.end === group.start
@@ -606,10 +635,13 @@
           var when = dayName + ", " + MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + ", " + parts[0];
           if (group.end !== group.start) {
             var endParts = group.end.split("-");
-            when = MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]) + "–" + Number(endParts[2]) + ", " + parts[0];
+            var startText = MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]);
+            var endText = MONTHS[Number(endParts[1]) - 1] + " " + Number(endParts[2]);
+            when = startText + " – " + endText + ", " + endParts[0];
+            if (parts[0] !== endParts[0]) when = startText + ", " + parts[0] + " – " + endText + ", " + endParts[0];
           }
           events.forEach(function (ev) {
-            if (cards.length >= 8) return;
+            if (cards.length >= 16) return;
             var story = storyForHome(ev.href || "");
             var title = story ? story.title : eventName(ev.label || mark.label);
             var href = ev.href || ("calendar.html?d=" + key);
@@ -619,7 +651,7 @@
             if (ev.location) bits.push(ev.location);
             var facts = bits.length ? "<p class=\"event-facts\">" + esc(bits.join(" · ")) + "</p>" : "";
             if (story && safeLink(story.link)) facts += '<p><a href="' + esc(safeLink(story.link)) + '">' + esc(story.linkLabel || "Open the link") + "</a></p>";
-            if (featured) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
+            if (featured && !(story && String(story.id || "").indexOf("school-") === 0)) facts += "<p>Questions about the music go to the directors. Booster questions go to info@centralbandboosters.org.</p>";
             var body = "";
             var blurb = story && story.homeText ? story.homeText : "";
             if (featured && story && story.text) {
@@ -953,7 +985,7 @@
     copyText();
   });
 
-  fetch("updates.json?v=41", { cache: "no-store" })
+  fetch("updates.json?v=42", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
