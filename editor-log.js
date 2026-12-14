@@ -1,6 +1,6 @@
 (function () {
   var NAME = "chsband-editor-name";
-  var REPO = "chsbandboosters/chs-band-boosters";
+  var REPO = "Jdav0468/chs-band-boosters";
 
   function savedName() {
     try { return (localStorage.getItem(NAME) || "").trim(); } catch (err) { return ""; }
