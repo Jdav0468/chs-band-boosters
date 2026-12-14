@@ -461,7 +461,16 @@
       var tries = 0;
       function go() {
         var target = document.getElementById(id);
-        if (target && Math.abs(target.getBoundingClientRect().top) > 4) target.scrollIntoView({ block: "start" });
+        if (target) {
+          var list = target.closest("#news-list, #fund-list");
+          if (list && !document.getElementById("hash-pad")) {
+            var pad = document.createElement("div");
+            pad.id = "hash-pad";
+            pad.style.height = "100vh";
+            list.appendChild(pad);
+          }
+          if (Math.abs(target.getBoundingClientRect().top) > 4) target.scrollIntoView({ block: "start" });
+        }
         tries += 1;
         if (tries < 10) setTimeout(go, 50);
       }
