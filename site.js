@@ -443,12 +443,20 @@
       storeStart.textContent = feeCopy(storeOpen);
     }
 
+    function showHashed() {
+      var id = "";
+      try { id = String(location.hash || "").replace(/^#/, ""); } catch (err) { return; }
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView();
+    }
     var newsList = document.getElementById("news-list");
     if (newsList) {
       var newsSplit = splitByDate(news);
       var html = newsSplit.soon.map(function (item) { return card(item); }).join("");
       if (newsSplit.past.length) html += '<h2 class="section">Already happened</h2>' + newsSplit.past.map(function (item) { return card(item); }).join("");
       newsList.innerHTML = html;
+      showHashed();
     }
 
     var fundList = document.getElementById("fund-list");
@@ -458,6 +466,7 @@
       var fundHtml = fundSplit.soon.map(function (item) { return card(item, "", true); }).join("");
       if (fundSplit.past.length) fundHtml += '<h2 class="section">Already happened</h2>' + fundSplit.past.map(function (item) { return card(item); }).join("");
       fundList.innerHTML = fundHtml;
+      showHashed();
     }
 
     var homeNotes = document.getElementById("home-notes");
@@ -917,7 +926,7 @@
     copyText();
   });
 
-  fetch("updates.json?v=40", { cache: "no-store" })
+  fetch("updates.json?v=41", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
