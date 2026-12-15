@@ -35,6 +35,10 @@ The other password keeps working. The Logins sheet updates in the same save. The
 
 Typing a new password on the Logins sheet does not change it. Use Change a password.
 
+## Files
+
+Signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising reports, and other papers the committee prints are kept under Files on the Committee page. A director uses the same page and the director password. Open the kind, click Add a document, then Save the papers. Those files are not on the public site.
+
 ## The first time on a new phone or computer
 
 Saving needs a one-time step on that phone or computer. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, it only needs the password.
