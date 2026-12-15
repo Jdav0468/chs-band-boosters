@@ -37,7 +37,7 @@ Typing a new password on the Logins sheet does not change it. Use Change a passw
 
 ## The first time on a new phone or computer
 
-Saving needs a one-time step on that phone. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, the phone only needs the password.
+Saving needs a one-time step on that phone or computer. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, it only needs the password.
 
 Do not make this list private. If it is private, the free website stops.
 
