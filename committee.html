@@ -217,6 +217,7 @@
             article.hidden = article.id !== "sheet-" + button.getAttribute("data-sheet");
           });
           paintEdit();
+          setPaperTitle();
         });
       });
       if (buttons[0]) buttons[0].setAttribute("aria-current", "true");
@@ -230,6 +231,7 @@
             part.hidden = part.id !== button.getAttribute("data-part");
           });
           paintEdit();
+          setPaperTitle();
         });
       });
       paintEdit();
@@ -256,6 +258,7 @@
         var pwBox = document.getElementById("change-pw");
         if (pwBox) pwBox.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      setPaperTitle();
     }
     var paperPassword = "";
     var contentKey = null;
@@ -1494,7 +1497,26 @@
       input.value = "";
       if (file) addDocument(file);
     });
-    document.getElementById("print-papers").addEventListener("click", function () { window.print(); });
+    function setPaperTitle() {
+      var box = document.getElementById("papers");
+      var article = null;
+      if (box) {
+        box.querySelectorAll("article").forEach(function (item) { if (!item.hidden) article = item; });
+      }
+      var part = null;
+      if (article) {
+        article.querySelectorAll(".folder-part").forEach(function (item) { if (!item.hidden) part = item; });
+      }
+      var root = part || article;
+      var heading = root ? root.querySelector("h1") : null;
+      var name = heading ? heading.textContent.replace(/\s+/g, " ").trim() : "";
+      document.title = name || "Committee · CHS Band Boosters";
+    }
+    window.addEventListener("beforeprint", setPaperTitle);
+    document.getElementById("print-papers").addEventListener("click", function () {
+      setPaperTitle();
+      window.print();
+    });
     document.getElementById("edit-paper").addEventListener("click", function () {
       editing = !editing;
       document.getElementById("edit-paper").textContent = editing ? "Done typing" : "Change this paper";
