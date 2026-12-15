@@ -27,6 +27,14 @@ The first person under Band directors is who parents are told to email about the
 
 The band fee and the membership amount are in the Band store box on the Update page. Change the numbers and save. Do not hunt through the pages for the dollar amounts.
 
+## Change a password
+
+Open the Committee page and log in. Use **Change a password**. Choose the website password or the director password. Type the current password, then type the new one twice. Use 8 to 80 characters.
+
+The other password keeps working. The Logins sheet updates in the same save. The old password stops working as soon as the save finishes. Tell the other officers in person. Do not email the new password.
+
+Typing a new password on the Logins sheet does not change it. Use Change a password.
+
 ## The first time on a new phone or computer
 
 Saving needs a one-time step on that phone. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, the phone only needs the password.

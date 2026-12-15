@@ -460,7 +460,7 @@ footer p { margin: 0 0 6px; }
   margin: 12px 0;
 }
 .edit-card label, .key-box label { display: block; margin-top: 10px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; }
-.edit-card input, .edit-card textarea, .key-box input {
+.edit-card input, .edit-card textarea, .key-box input, .key-box select {
   display: block;
   width: 100%;
   margin-top: 4px;
