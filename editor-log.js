@@ -125,6 +125,10 @@
     var base = (await parentRes.json()).tree.sha;
     var tree = [];
     for (var i = 0; i < files.length; i++) {
+      if (files[i].delete) {
+        tree.push({ path: files[i].path, mode: "100644", type: "blob", sha: null });
+        continue;
+      }
       var blobRes = await fetch("https://api.github.com/repos/" + REPO + "/git/blobs", {
         method: "POST",
         headers: headers,
