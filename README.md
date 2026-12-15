@@ -35,6 +35,10 @@ The other password keeps working. The Logins sheet updates in the same save. The
 
 Typing a new password on the Logins sheet does not change it. Use Change a password.
 
+## One place
+
+The Committee page is the one place for booster papers. After login, Find it lists every paper: signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising reports, the tax ID letter, the by-laws, and the passwords. A director uses that same page. The public site is only what parents see.
+
 ## Files
 
 Signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising reports, and other papers the committee prints are kept under Files on the Committee page. A director uses the same page and the director password. Open the kind, click Add a document, then Save the papers. Those files are not on the public site.
