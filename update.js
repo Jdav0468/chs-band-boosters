@@ -52,7 +52,7 @@
   }
   function plain(el) {
     var t = (el && el.innerText || "").replace(/\u00a0/g, " ").trim();
-    if (t === "Type the day" || t === "Type the name" || t === "Type what parents should read" || t === "Type the words under the name" || t === "Type the job" || t === "Type the caption") return "";
+    if (t === "Type the day" || t === "Type the name" || t === "Type what shows here" || t === "Type what parents should read" || t === "Type the details" || t === "Type the job" || t === "Type the caption") return "";
     return t;
   }
   function listFor(kind) {
@@ -255,7 +255,7 @@
     if (kind === "tab") {
       return '<article class="card live" data-kind="tab" data-id="' + esc(item.id) + '">' +
         '<label>Name at the top<h3 contenteditable="true">' + esc(item.title || "") + "</h3></label>" +
-        '<label><span class="where">The words under the name</span><p class="body" contenteditable="true">' + esc(item.text || "") + "</p></label>" +
+        '<label><span class="where">Details</span><p class="body" contenteditable="true">' + esc(item.text || "") + "</p></label>" +
         '<label>Link, if this page should also open another site<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
         '<label>Words on that link<input class="f-label" value="' + esc(item.linkLabel || "") + '"></label>' +
         '<label class="check"><input class="f-show" type="checkbox"' + (item.show === false ? "" : " checked") + "> Show this tab</label>" +
@@ -270,7 +270,7 @@
     if (kind === "homenote") {
       return '<article class="card live" data-kind="homenote" data-id="' + esc(item.id) + '">' +
         '<label><span class="where">Headline</span><h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
-        '<label><span class="where">The words under the name</span><p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
+        '<label><span class="where">Details</span><p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
         (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
         '<label class="link-box"' + (item.link ? "" : " hidden") + '><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>' +
         moves() + "</article>";
@@ -303,8 +303,8 @@
     }
     return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
       dateFields(item) +
-      '<label><span class="where">The name parents see</span><h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
-      '<label><span class="where">The words under the name</span><p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
+      '<label><span class="where">This is what shows on the site</span><h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
+      '<label><span class="where">Details</span><p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
       (kind === "fund" ? fundPicture(item) : "") +
       (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
       '<label class="link-box"' + (item.link ? "" : " hidden") + '><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>' +
@@ -328,8 +328,8 @@
     var hint = kind === "fund" ? "Add a fundraiser" : (kind === "homenote" ? "Add a note. This is not a date." : "Add something new");
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
       '<p class="preview-note">' + hint + "</p>" + day +
-      '<label><span class="where">The name parents see</span><h3 contenteditable="true">Type the name</h3></label>' +
-      '<label><span class="where">The words under the name</span><p class="body" contenteditable="true">Type the words under the name</p></label>' +
+      '<label><span class="where">This is what shows on the site</span><h3 contenteditable="true">Type what shows here</h3></label>' +
+      '<label><span class="where">Details</span><p class="body" contenteditable="true">Type the details</p></label>' +
       picture +
       '<label><span class="where">Link, if you have one</span><input class="f-link" value=""></label></article>';
   }
@@ -795,7 +795,7 @@
     } else if (view === "tabs") {
       body = '<p class="preview-note">This adds a new name at the top, next to Calendar and Parents. Parents tap it and read the words you type. Use it for a trip, or anything else that needs its own page. Type the name, type the words, then tap Save and publish. Uncheck Show this tab to hide it. Take this off when the page is finished.</p><div class="grid cards">' +
         (data.tabs || []).map(function (item) { return liveCard(item, "tab"); }).join("") +
-        '<article class="card live add-card" data-kind="tab" data-id="new"><p class="preview-note">Add a tab</p><label><span class="where">Name at the top</span><h3 contenteditable="true">Type the name</h3></label><label><span class="where">The words under the name</span><p class="body" contenteditable="true">Type the words under the name</p></label><label>Link, if this page should also open another site<input class="f-link" value=""></label><label>Words on that link<input class="f-label" value=""></label><label class="check"><input class="f-show" type="checkbox" checked> Show this tab</label></article></div>';
+        '<article class="card live add-card" data-kind="tab" data-id="new"><p class="preview-note">Add a tab</p><label><span class="where">Name at the top</span><h3 contenteditable="true">Type the name</h3></label><label><span class="where">Details</span><p class="body" contenteditable="true">Type the details</p></label><label>Link, if this page should also open another site<input class="f-link" value=""></label><label>Words on that link<input class="f-label" value=""></label><label class="check"><input class="f-show" type="checkbox" checked> Show this tab</label></article></div>';
     } else if (view === "contact") {
       body = copyBox([
         ["facebookUrl", "Facebook link", 1],
@@ -1366,7 +1366,7 @@
   document.getElementById("preview").addEventListener("focusin", function (event) {
     var t = event.target;
     if (!t || t.getAttribute("contenteditable") !== "true") return;
-    var words = ["Type the day", "Type the name", "Type what parents should read", "Type the job", "Type the caption"];
+    var words = ["Type the day", "Type the name", "Type what shows here", "Type what parents should read", "Type the details", "Type the job", "Type the caption"];
     if (words.indexOf((t.innerText || "").trim()) < 0) return;
     var range = document.createRange();
     range.selectNodeContents(t);
