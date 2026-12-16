@@ -152,10 +152,10 @@
         <input id="add-doc-file" type="file" accept="application/pdf,image/*" hidden>
       </span>
     </p>
-    <p class="no-print" id="file-help" hidden>You are logged in. Open Meetings. Upload a handwritten sheet is at the top of each tab. Click it, then choose a photo or a PDF. Or type the sheet and click the save button on that tab.</p>
-    <p class="no-print" id="edit-help" hidden>Edit document is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
+    <p class="no-print" id="file-help" hidden>You are logged in. Start on Document list and click what you need. To add a handwritten meeting sheet, open Meetings. Upload a handwritten sheet is at the top of that tab. Click it, then choose a photo or a PDF. Or type the sheet and click the save button on that tab.</p>
+    <p class="no-print" id="edit-help" hidden>Edit document is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To change a password, open the Change password tab.</p>
     <section class="key-box no-print" id="change-pw" hidden>
-      <h2>Save a password</h2>
+      <h2>Change password</h2>
       <p>This changes it for everyone. The other password keeps working. Tell the other officers in person. Do not email the new password.</p>
       <label>Which password
         <select id="pw-which">
@@ -172,7 +172,7 @@
       <label>Type the new password again
         <input id="pw-again" type="password" autocomplete="new-password">
       </label>
-      <button class="gold-btn" id="pw-go" type="button">Save the password</button>
+      <button class="gold-btn" id="pw-go" type="button">Change the password</button>
       <p id="pw-status" class="status"></p>
     </section>
     <p id="paper-status" class="status no-print"></p>
@@ -318,14 +318,35 @@
       });
       return html;
     }
+    function renameFindTab(html) {
+      html = html.split(">Find it</button>").join(">Document list</button>");
+      html = html.split("<h1>Find it</h1>").join("<h1>Document list</h1>");
+      html = html.split(">Find it</h1>").join(">Document list</h1>");
+      html = html.split("Start at Find it").join("Start at Document list");
+      html = html.split("start at Find it").join("start at Document list");
+      return html;
+    }
+    function showMissouriArticles(box) {
+      var article = box.querySelector("#sheet-missouri");
+      if (!article || article.querySelector(".mo-articles")) return;
+      var pages = "";
+      for (var n = 1; n <= 3; n++) {
+        pages += '<img class="paper-doc" alt="Missouri articles of incorporation, page ' + n + '" src="images/mo-articles-' + n + '.jpg">';
+      }
+      article.innerHTML = '<h1 class="no-print">Missouri</h1><p class="no-print">These are the Articles of Incorporation filed with Missouri on November 10, 2026.</p><div class="mo-articles">' + pages + "</div>";
+    }
     function show(html) {
-      html = meetingSignInWords(labelTripHtml(tripSavedWords(html)));
+      html = renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html))));
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
       document.getElementById("print-row").hidden = false;
       document.getElementById("file-help").hidden = false;
       box.innerHTML = html;
+      box.querySelectorAll("button, h1, a").forEach(function (el) {
+        if ((el.textContent || "").replace(/\s+/g, " ").trim() === "Find it") el.textContent = "Document list";
+      });
+      showMissouriArticles(box);
       var signBtn = box.querySelector('button[data-part="part-signin"]');
       if (signBtn) signBtn.textContent = "Meeting sign-in";
       var signPart = box.querySelector("#part-signin");
@@ -382,7 +403,7 @@
       if (nav && !nav.querySelector('[data-sheet="password"]')) {
         var pwTab = document.createElement("button");
         pwTab.type = "button";
-        pwTab.textContent = "Save a password";
+        pwTab.textContent = "Change password";
         pwTab.setAttribute("data-sheet", "password");
         nav.appendChild(pwTab);
       }
@@ -411,7 +432,7 @@
           }
           paintEdit();
           setPaperTitle();
-          if (passwordTab) document.title = "Save a password";
+          if (passwordTab) document.title = "Change password";
         });
       });
       if (buttons[0]) buttons[0].setAttribute("aria-current", "true");
@@ -640,7 +661,7 @@
       try { token = localStorage.getItem("chsband-site-key") || ""; } catch (err) {}
       if (!token) {
         document.getElementById("doc-key").hidden = false;
-        sayPw("One time on this phone or computer: follow the steps, paste the letters, then click Save the password again.", true);
+        sayPw("One time on this phone or computer: follow the steps, paste the letters, then click Change the password again.", true);
         document.getElementById("doc-key").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
