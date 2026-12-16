@@ -832,7 +832,7 @@
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article>' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") + "</div>";
     } else {
-      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
+      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. You do not have to put the dates in order. The site sorts them by the date. The home page does the same. What is coming next shows first. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
     }
     var storeBox = document.getElementById("store-switch");
     var lastChange = document.getElementById("last-change");
