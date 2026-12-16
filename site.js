@@ -732,6 +732,7 @@
             var story = storyForHome(ev.href || "");
             var title = story ? story.title : eventName(ev.label || mark.label);
             var href = ev.href || ("calendar.html?d=" + key);
+            if (String(href).indexOf("news.html") === 0) href = "";
             var featured = cards.length === 0 ? " next-event" : "";
             var bits = [];
             if (ev.time && !/^(all day|tbd|time not set)$/i.test(ev.time)) bits.push(ev.time);
@@ -754,7 +755,7 @@
               }
             } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
             var meetingCard = /booster meeting/i.test(title);
-            var titleHtml = meetingCard ? esc(title) : '<a href="' + esc(href) + '">' + esc(title) + "</a>";
+            var titleHtml = !href || meetingCard ? esc(title) : '<a href="' + esc(href) + '">' + esc(title) + "</a>";
             cards.push('<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3>' + titleHtml + "</h3>" + facts + body + "</article>");
           });
         });
@@ -968,9 +969,10 @@
       var lines = news.concat(funds).filter(function (item) {
         return item.cal && item.cal.indexOf(monthPrefix) === 0 && current(item);
       }).sort(bySoonest).map(function (item) {
-        var page = news.indexOf(item) >= 0 ? "news.html#" : "fundraising.html#";
+        var page = news.indexOf(item) >= 0 ? "index.html#home-announce" : "fundraising.html#";
         var detail = item.homeText && item.homeText !== item.title ? item.homeText : "";
-        return "<p><a href=\"" + page + esc(item.id) + "\"><strong>" + esc(item.title) + "</strong></a>. " +
+        var link = page.indexOf("#") > 0 && page.indexOf("fundraising") < 0 ? page : page + esc(item.id);
+        return "<p><a href=\"" + link + "\"><strong>" + esc(item.title) + "</strong></a>. " +
           esc(item.when) + (detail ? ". " + esc(detail) : "") + "</p>";
       });
       if (!lines.length) lines.push("<p>Nothing else is listed this month.</p>");
@@ -1022,7 +1024,7 @@
       if (shows.length) {
         var first = shows[0];
         var extra = first.homeText ? ". " + esc(first.homeText) : "";
-        nextConcert.innerHTML = '<a href="news.html#' + esc(first.id) + '">' + esc(first.title) + "</a>, " + esc(first.when) + extra;
+        nextConcert.innerHTML = '<a href="index.html#home-announce">' + esc(first.title) + "</a>, " + esc(first.when) + extra;
       } else {
         nextConcert.innerHTML = 'The next one is on the <a href="calendar.html">dates page</a>.';
       }
