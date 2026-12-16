@@ -367,8 +367,38 @@
       }
       article.innerHTML = '<h1 class="no-print">By-laws</h1><p class="no-print">These are the by-laws updated in July 2026.</p><div class="july-bylaws">' + pages + "</div>";
     }
+    function notACharityYet(html) {
+      var pairs = [
+        ["CHS Band Boosters is a 501(c)(3) charity. Our tax ID is 39-3510537. If we list your company by name and you receive nothing else, the gift can be a charitable contribution. If you would like advertising, part of the payment may be a business expense instead of a gift. Please check with your own tax person. We will send a copy of our IRS letter with your receipt.",
+          "We do not have 501(c)(3) status yet. That can be added later. The tax ID is 39-3510537. A tax ID is not the charity letter. A gift is not a write-off until that letter is here. If you would like advertising, part of the payment may be a business expense instead of a gift. Please check with your own tax person."],
+        ["and the bank keeps a copy of the IRS letter.",
+          "We do not have the 501(c)(3) letter yet. Give the bank a copy when that letter is here."],
+        ["files the yearly IRS form. The money year ends May 31. He keeps the articles, the certificate, the signed by-laws, and the IRS letter.",
+          "The money year ends May 31. He keeps the articles, the certificate, and the signed by-laws. We do not have the 501(c)(3) letter yet. Add that when it is here."],
+        ["The tax ID, the Missouri charter, the by-laws, the bank account, and the IRS letter do not start over.",
+          "The tax ID, the Missouri charter, the by-laws, and the bank account do not start over. We do not have 501(c)(3) status yet. That can be added later."],
+        ["Tax ID 39-3510537, and the IRS letter.",
+          "Tax ID 39-3510537. We do not have the 501(c)(3) letter yet."],
+        ["His firm files the yearly IRS form.",
+          "His firm can file the yearly IRS form after the 501(c)(3) letter is here."],
+        ["He files the yearly IRS form.",
+          "He can file the yearly IRS form after the 501(c)(3) letter is here."],
+        ["Do not apply to the IRS again when the officers change.",
+          "We do not have 501(c)(3) status yet. That can be added later. A change of officers is not a reason to apply again."],
+        ["Tax ID 39-3510537 and the IRS letter",
+          "Tax ID 39-3510537. The 501(c)(3) letter is not here yet"],
+        ["<td>IRS letter</td><td>On file</td>",
+          "<td>501(c)(3) letter</td><td>Not here yet. Add it later.</td>"],
+        ["Keep the articles, the by-laws, the tax ID, the IRS letter, and the minutes for good.",
+          "Keep the articles, the by-laws, the tax ID, and the minutes for good. Add the 501(c)(3) letter when it is here."]
+      ];
+      pairs.forEach(function (pair) {
+        if (html.indexOf(pair[0]) >= 0) html = html.split(pair[0]).join(pair[1]);
+      });
+      return html;
+    }
     function show(html) {
-      html = renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html))));
+      html = notACharityYet(renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html)))));
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
