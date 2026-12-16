@@ -86,9 +86,30 @@
     @media print {
       .bar, footer, .no-print, .sheet-nav, .folder-nav { display: none !important; }
       #papers .form-break { break-before: page; page-break-before: always; margin-top: 0; }
-      body { background: #fff; }
+      body { background: #fff; margin: 0; }
       .wrap { width: auto; margin: 0; }
+      .page { padding: 0; }
       #papers article[hidden] { display: none !important; }
+      #papers .mo-articles,
+      #papers .july-bylaws { margin: 0; padding: 0; }
+      #papers .paper-doc {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: 9.6in;
+        height: auto;
+        margin: 0 auto;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-before: auto;
+        break-before: auto;
+        page-break-after: always;
+        break-after: page;
+      }
+      #papers .paper-doc:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
       #papers #part-trip-parents p,
       #papers #part-trip-parents li { font-size: 16.5px; line-height: 1.32; margin-bottom: 6px; }
       #papers #part-trip-parents ul { margin-bottom: 6px; }
