@@ -627,7 +627,7 @@
   function quickAddBox() {
     return '<section class="key-box" id="quick-add"><h2>Add an event</h2>' +
       '<label>Date<input id="quick-date" type="date"></label>' +
-      '<label>Event name<input id="quick-name" placeholder="Winter Band Concert"></label>' +
+      '<label>Event name<input id="quick-name" placeholder="Central Bands Winter Concert"></label>' +
       '<label>Starts<input id="quick-start" type="time"></label>' +
       '<label>Ends. Leave this empty if you do not know when it ends.<input id="quick-end" type="time"></label>' +
       '<label>Place<input id="quick-where" placeholder="CHS Auditorium"></label>' +
@@ -1457,7 +1457,7 @@
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
-  fetch("updates.json?v=45", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
+  fetch("updates.json?v=46", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
     loadedCanon = canon(text);
     var json = JSON.parse(text);
     data = json;

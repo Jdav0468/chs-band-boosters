@@ -1096,7 +1096,7 @@
     box.innerHTML = "<h1>" + esc(tab.title) + "</h1>" + (paragraphs(tab.text) || "") + extra;
   }
 
-  fetch("updates.json?v=45", { cache: "no-store" })
+  fetch("updates.json?v=46", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(paint)
     .catch(function () {});
