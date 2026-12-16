@@ -774,8 +774,15 @@
       ]) + '<p class="preview-note">Announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page.</p><div class="grid cards">' +
-        (data.news || []).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
+      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
+        (data.news || []).slice().sort(function (a, b) {
+          var da = isoOf(a);
+          var db = isoOf(b);
+          if (da && db && da !== db) return da < db ? 1 : -1;
+          if (da && !db) return -1;
+          if (!da && db) return 1;
+          return 0;
+        }).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
     } else if (view === "fund") {
       body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Add a picture on the fundraiser if you have a logo or a flyer.</p><div class="grid cards">' +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
