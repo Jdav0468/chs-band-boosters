@@ -997,7 +997,9 @@
     if (directors && data.directors && data.directors.length) {
       directors.innerHTML = data.directors.map(function (item) {
         var mail = item.email ? '<a href="mailto:' + esc(item.email) + '">' + esc(item.email) + "</a>" : "";
-        return "<div><b>" + esc(item.name) + "</b><span>" + esc(item.role) + "</span>" + mail + "</div>";
+        var job = String(item.role || "").trim();
+        var jobHtml = job ? "<span>" + esc(job) + "</span>" : "";
+        return "<div><b>" + esc(item.name) + "</b>" + jobHtml + mail + "</div>";
       }).join("");
     }
     var people = document.getElementById("people");
