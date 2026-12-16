@@ -45,7 +45,7 @@
     var iso = isoOf(item);
     var words = item.when || "";
     var shown = iso ? "Parents will see " + spoken(iso) + "." : "Pick a day. If it is not one day, type words like Ongoing.";
-    var wordBox = iso ? "" : '<label>Words, if this is not one day<input class="f-words" value="' + esc(words) + '"></label>';
+    var wordBox = iso ? "" : '<label><span class="where">Words, if this is not one day</span><input class="f-words" value="' + esc(words) + '"></label>';
     return '<label>Date<input class="f-date" type="date" value="' + esc(iso) + '"></label>' +
       '<p class="date-shown">' + esc(shown) + "</p>" + wordBox +
       '<p class="kicker" hidden>' + esc(iso ? spoken(iso) : words) + "</p>";
@@ -272,7 +272,7 @@
         '<label>Headline<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" +
         '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
         (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
-        '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+        '<label class="link-box"' + (item.link ? "" : " hidden") + '><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>' +
         moves() + "</article>";
     }
     if (kind === "email") {
@@ -296,7 +296,7 @@
         '<label>Job<p class="body" contenteditable="true">' + esc(item.role) + "</p></label>" + mail + moves() + "</article>";
     }
     if (kind === "panel") {
-      var link = item.id === "month" ? "" : '<label>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>';
+      var link = item.id === "month" ? "" : '<label><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>';
       var body = item.id === "month" ? '<p class="preview-note">This box fills itself with the dates.</p>' : '<label>Words<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>";
       return '<article class="card live" data-kind="panel" data-id="' + esc(item.id) + '">' +
         '<label>Title<h3 contenteditable="true">' + esc(item.title) + "</h3></label>" + body + link + moves() + "</article>";
@@ -307,7 +307,7 @@
       '<label>What parents should read<p class="body" contenteditable="true">' + esc(item.text) + "</p></label>" +
       (kind === "fund" ? fundPicture(item) : "") +
       (item.link ? "" : '<p class="mini"><button type="button" class="text-btn add-link">Add a link</button></p>') +
-      '<label class="link-box"' + (item.link ? "" : " hidden") + '>Link, if you have one<input class="f-link" value="' + esc(item.link || "") + '"></label>' +
+      '<label class="link-box"' + (item.link ? "" : " hidden") + '><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>' +
       moves() + "</article>";
   }
   function fundPicture(item) {
@@ -323,7 +323,7 @@
     if (kind === "letter") {
       return '<article class="card live add-card" data-kind="letter" data-id="new"><p class="preview-note">Add a newsletter. Type the month, like December 2026, and paste the Canva link. The newest month shows on the home page.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Month<input class="f-words" value=""></label><label>Newsletter link<input class="f-link" value=""></label></article>';
     }
-    var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label>Words, if this is not one day<input class="f-words" value=""></label><p class="kicker" hidden></p>';
+    var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label>Date<input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type words like Ongoing.</p><label><span class="where">Words, if this is not one day</span><input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var picture = kind === "fund" ? fundPicture({}) : "";
     var hint = kind === "fund" ? "Add a fundraiser" : (kind === "homenote" ? "Add a note. This is not a date." : "Add something new");
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
@@ -331,7 +331,7 @@
       '<label>Name<h3 contenteditable="true">Type the name</h3></label>' +
       '<label>What parents should read<p class="body" contenteditable="true">Type what parents should read</p></label>' +
       picture +
-      '<label>Link, if you have one<input class="f-link" value=""></label></article>';
+      '<label><span class="where">Link, if you have one</span><input class="f-link" value=""></label></article>';
   }
   function loose(a, b) {
     a = String(a || "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -1263,7 +1263,7 @@
       if (words) words.parentNode.hidden = false;
       else {
         var label = document.createElement("label");
-        label.innerHTML = 'Words, if this is not one day<input class="f-words" value="">';
+        label.innerHTML = '<span class="where">Words, if this is not one day</span><input class="f-words" value="">';
         if (shown) shown.insertAdjacentElement("afterend", label);
       }
     }
