@@ -564,6 +564,7 @@
         return '<p class="music-ask">' + linkEmails(musicSentence(data)) + "</p>";
       }
       var newsSplit = splitByDate(news);
+      newsSplit.soon.sort(byLatest);
       var html = newsSplit.soon.map(function (item) { return card(item, "", false, musicFoot(item)); }).join("");
       if (newsSplit.past.length) html += '<h2 class="section">Already happened</h2>' + newsSplit.past.map(function (item) { return card(item, "", false, musicFoot(item)); }).join("");
       newsList.innerHTML = html;
