@@ -199,7 +199,11 @@
       for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
       return out;
     }
+    function tripSavedWords(html) {
+      return String(html || "").replace(/The trip is every four years\.\s*We can put money aside in the years before it\./g, "We might bring in more money. We could start setting some of that aside for a trip.");
+    }
     function show(html) {
+      html = tripSavedWords(html);
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
