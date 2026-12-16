@@ -117,6 +117,11 @@
     <section class="key-box" id="gate">
       <h1>Committee</h1>
       <p>This page is for committee members and directors.</p>
+      <ol class="steps">
+        <li>Type your name.</li>
+        <li>Type the website password. A director may use the director password.</li>
+        <li>Click Log in.</li>
+      </ol>
       <label>Your name
         <input id="editor-name" autocomplete="name">
       </label>
@@ -147,7 +152,7 @@
         <input id="add-doc-file" type="file" accept="application/pdf,image/*" hidden>
       </span>
     </p>
-    <p class="no-print" id="file-help" hidden>Start on Find it and click what you need. A photo or a PDF saves as soon as you add it. To correct a sign-in, an agenda, a treasurer report, or a fundraiser, open it under Files and click Fix this. These files are not on the public site.</p>
+    <p class="no-print" id="file-help" hidden>You are logged in. Open Meetings. Upload a handwritten sheet is at the top of each tab. Click it, then choose a photo or a PDF. Or type the sheet and click the save button on that tab.</p>
     <p class="no-print" id="edit-help" hidden>Edit document is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
     <section class="key-box no-print" id="change-pw" hidden>
       <h2>Save a password</h2>
@@ -180,7 +185,9 @@
         <li>Leave this page open. Click <b>Open the GitHub page</b>. Sign in or sign up with your own name and your own email. Do not use the CHS boosters account.</li>
         <li>In the Note box, type your name. For Expiration, choose <b>No expiration</b>. If that is not there, pick the longest time.</li>
         <li>Make sure <b>public_repo</b> is checked. Leave the other boxes alone. Click the green <b>Generate token</b> button.</li>
-        <li>Copy the letters that start with <b>ghp_</b>. GitHub shows them only once. Come back, paste them below, and press Enter. Or click the same save button again.</li>
+        <li>Copy the letters that start with <b>ghp_</b>. GitHub shows them only once.</li>
+        <li>Come back to this page. Paste the letters in the box below.</li>
+        <li>Press Enter. Or click the same button you clicked before. That finishes the save.</li>
       </ol>
       <p>These letters are not the website password. Do not email them, and do not put them on Facebook.</p>
       <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noopener">Open the GitHub page</a></p>
@@ -269,7 +276,7 @@
         "Save this sign-in stores it under Files, on Sign-in sheets, then clears this sheet. To correct one you already saved, open it under Files and click Fix this. A paper at the door still works. Add a photo of that paper under Files, on Sign-in sheets. The photo saves as soon as you add it.",
         "Save this sign-in stores it under Files, on Sign-in sheets, then clears this sheet. A paper at the door still works. Add a photo of that paper under Files, on Sign-in sheets."
       ];
-      var newSign = "This is who came to the meeting. Type the names, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet. To correct a list you already saved, open it under Files and click Fix this.";
+      var newSign = "Who came. 1. Click Upload a handwritten sheet. 2. Choose a photo or a PDF. 3. Or type the names, then click Save who came. 4. The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.";
       oldSign.forEach(function (line) {
         if (html.indexOf(line) >= 0) html = html.split(line).join(newSign);
       });
@@ -286,7 +293,8 @@
       others.forEach(function (pair) {
         if (html.indexOf(pair[0]) >= 0) html = html.split(pair[0]).join(pair[1]);
       });
-      html = html.split("<b>Two ways.</b> Fill in this form, then click Save this sign-in. Or upload a photo or a PDF of the handwritten sheet.").join("<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet.");
+      html = html.split("<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet.").join("<b>Who came.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type the names, then click Save who came.</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>");
+      html = html.split("<b>Two ways.</b> Fill in this form, then click Save this sign-in. Or upload a photo or a PDF of the handwritten sheet.").join("<b>Who came.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type the names, then click Save who came.</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>");
       html = html.split(">Save this sign-in</button>").join(">Save who came</button>");
       var choices = [
         ["save-signin", "Save who came", "part-file-signin", "Sign-in sheets", "sign-in"],
@@ -303,8 +311,8 @@
         var start = html.lastIndexOf("<button", at);
         if (start < 0) return;
         var lead = item[0] === "save-signin"
-          ? "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet."
-          : "<b>Two ways.</b> Fill in this form, then click " + item[1] + ". Or upload a photo or a PDF of the handwritten sheet.";
+          ? "<b>Who came.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type the names, then click Save who came.</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>"
+          : "<b>Two ways.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type this sheet, then click " + item[1] + ".</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>";
         var block = '<div class="sheet-choice"><p>' + lead + '</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden></div>';
         html = html.slice(0, start) + block + html.slice(start);
       });
@@ -337,8 +345,8 @@
         var choice = document.createElement("div");
         choice.className = "sheet-choice";
         var lead = item[0] === "part-signin"
-          ? "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet."
-          : "<b>Two ways.</b> Fill in this form, then click " + item[1] + ". Or upload a photo or a PDF of the handwritten sheet.";
+          ? "<b>Who came.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type the names, then click Save who came.</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>"
+          : "<b>Two ways.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type this sheet, then click " + item[1] + ".</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>";
         choice.innerHTML = '<p>' + lead + '</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden>';
         var head = part.querySelector("h1");
         if (head) head.insertAdjacentElement("afterend", choice);
@@ -356,7 +364,17 @@
       var signSave = box.querySelector("#save-signin");
       if (signSave && signSave.textContent.indexOf("correction") < 0) signSave.textContent = "Save who came";
       var signNote = box.querySelector("#part-signin .sheet-choice p");
-      if (signNote) signNote.innerHTML = "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet.";
+      if (signNote) signNote.innerHTML = "<b>Who came.</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type the names, then click Save who came.</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>";
+      box.querySelectorAll(".sheet-choice").forEach(function (choice) {
+        if (choice.closest("#part-signin")) return;
+        var note = choice.querySelector("p");
+        var button = choice.querySelector(".upload-sheet");
+        if (!note || !button) return;
+        var where = button.getAttribute("data-where") || "Files";
+        var kind = button.getAttribute("data-kind") || "sheet";
+        var saveName = kind === "agenda" ? "Save this agenda" : kind === "meeting notes" ? "Save this meeting" : "Save this report";
+        note.innerHTML = "<b>" + where + ".</b> <ol class=\"steps\"><li>Click Upload a handwritten sheet.</li><li>Choose a photo or a PDF.</li><li>Or type this sheet, then click " + saveName + ".</li><li>The first time on this phone, follow the steps in the box, paste the letters, then click the same button again.</li></ol>";
+      });
       document.getElementById("committee-picks").hidden = false;
       document.getElementById("last-change").hidden = false;
       document.getElementById("change-pw").hidden = true;
