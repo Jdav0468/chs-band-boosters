@@ -461,10 +461,13 @@ footer p { margin: 0 0 6px; }
 }
 .edit-card label, .key-box label { display: block; margin-top: 10px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; }
 body.easy p.preview-note,
-body.easy .where {
+body.easy .where,
+body.easy .date-shown,
+body.easy button.add-link {
   display: block;
   background: #eef3fb;
   color: #002892;
+  border: 0;
   border-left: 4px solid #002892;
   border-radius: 8px;
   padding: 10px 12px;
@@ -472,7 +475,11 @@ body.easy .where {
   font-weight: 700;
   font-size: 16px;
   line-height: 1.4;
+  text-align: left;
+  cursor: default;
+  width: auto;
 }
+body.easy button.add-link { cursor: pointer; }
 body.easy #last-change.preview-note:empty { display: none; }
 .edit-card input, .edit-card textarea, .key-box input, .key-box select {
   display: block;
@@ -697,6 +704,12 @@ body.easy .day span { font-size: 13px; line-height: 1.25; }
     border: 1px solid var(--navy);
     border-radius: 8px;
     color: var(--navy);
+  }
+  body.easy .card.live .mini button.add-link {
+    background: #eef3fb;
+    color: #002892;
+    border: 0;
+    border-left: 4px solid #002892;
   }
   body.easy .card.live [contenteditable="true"],
   body.easy .card.live input { font-size: 18px; }
