@@ -287,6 +287,23 @@
       others.forEach(function (pair) {
         if (html.indexOf(pair[0]) >= 0) html = html.split(pair[0]).join(pair[1]);
       });
+      var choices = [
+        ["save-signin", "Save this sign-in", "part-file-signin", "Sign-in sheets", "sign-in"],
+        ["save-agenda", "Save this agenda", "part-file-agenda", "Agendas", "agenda"],
+        ["save-treasurer", "Save this report", "part-file-treasurer", "Treasurer reports", "treasurer report"],
+        ["save-fundraiser", "Save this report", "part-file-fund", "Fundraising reports", "fundraiser report"],
+        ["save-meeting", "Save this meeting", "part-file-minutes", "Minutes", "meeting notes"]
+      ];
+      choices.forEach(function (item) {
+        if (html.indexOf('data-file="' + item[2] + '"') >= 0) return;
+        var marker = 'id="' + item[0] + '"';
+        var at = html.indexOf(marker);
+        if (at < 0) return;
+        var start = html.lastIndexOf("<button", at);
+        if (start < 0) return;
+        var block = '<div class="sheet-choice"><p><b>Two ways.</b> Fill in this form, then click ' + item[1] + '. Or upload a photo or a PDF of the handwritten sheet.</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden></div>';
+        html = html.slice(0, start) + block + html.slice(start);
+      });
       return html;
     }
     function show(html) {
