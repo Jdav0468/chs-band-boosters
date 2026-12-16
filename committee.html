@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Committee · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=84">
+  <link rel="stylesheet" href="styles.css?v=85">
   <link rel="icon" href="images/central.png">
   <style>
     .sheet-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
     #print-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+    #print-row[hidden] { display: none !important; }
     #print-row .add-side { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
     .sheet-nav button { min-height: 44px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
     .sheet-nav button[aria-current="true"] { background: var(--navy); color: #fff; }
@@ -127,7 +128,7 @@
       <p id="gate-status" class="status"></p>
     </section>
     <p class="no-print committee-picks" id="committee-picks" hidden>
-      <a href="#papers" aria-current="page">All papers</a>
+      <a href="#papers" aria-current="page">Documents</a>
       <a href="update.html">Update website</a>
     </p>
     <div id="papers" hidden></div>

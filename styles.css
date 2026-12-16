@@ -454,6 +454,7 @@ footer a.director-tab {
   text-decoration: none;
 }
 .committee-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.committee-picks[hidden] { display: none !important; }
 .committee-picks a {
   display: inline-block;
   background: var(--navy);
