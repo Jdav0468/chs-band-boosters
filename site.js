@@ -403,6 +403,8 @@
     }
     putText("facebook-join", "facebookNote");
     var about = document.getElementById("about-copy");
+    var waysHelp = document.getElementById("ways-help");
+    if (waysHelp) waysHelp.remove();
     if (about && copy.about) {
       about.innerHTML = String(copy.about).split(/\n\n+/).filter(Boolean).map(function (block, index) {
         if (index === 0) return "<p>" + esc(block) + "</p>";
@@ -420,6 +422,7 @@
         return '<div class="about-point">' + (title ? "<h3>" + esc(title) + "</h3>" : "") + body + "</div>";
       }).join("");
     }
+    if (about && waysHelp) about.appendChild(waysHelp);
     var rules = document.getElementById("concert-rules");
     if (rules && copy.concert) {
       rules.innerHTML = String(copy.concert).split(/\n+/).filter(Boolean).map(function (line) {
@@ -480,7 +483,7 @@
         var meetNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         var meetDay = meetNames[new Date(Number(meetParts[0]), Number(meetParts[1]) - 1, Number(meetParts[2])).getDay()];
         var meetWhen = meetDay + ", " + MONTHS[Number(meetParts[1]) - 1] + " " + Number(meetParts[2]) + ", " + meetParts[0];
-        var meetTitle = meet.href ? '<a href="' + esc(meet.href) + '">' + esc(meet.label) + "</a>" : esc(meet.label);
+        var meetTitle = esc(meet.label);
         nextMeet.innerHTML = "<h2>Next booster meeting</h2><p class=\"meet-when\">" + esc(meetWhen) + "</p><p>" + meetTitle + "</p>";
       }
     }
@@ -629,7 +632,7 @@
               return ev.time ? name + ", " + ev.time : name;
             }).join(" · ")
           : mark.label;
-        var title = mark.href
+        var title = mark.href && !/booster meeting/i.test(titleText)
           ? '<a href="' + esc(mark.href) + '">' + esc(titleText) + "</a>"
           : esc(titleText);
         var detail = story && story.homeText && story.homeText !== mark.label ? "<p>" + esc(story.homeText) + "</p>" : "";
@@ -737,7 +740,9 @@
                   "</details>";
               }
             } else if (blurb) body = "<p>" + esc(blurb) + "</p>";
-            cards.push('<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3><a href="' + esc(href) + '">' + esc(title) + "</a></h3>" + facts + body + "</article>");
+            var meetingCard = /booster meeting/i.test(title);
+            var titleHtml = meetingCard ? esc(title) : '<a href="' + esc(href) + '">' + esc(title) + "</a>";
+            cards.push('<article class="card' + featured + '"><p class="kicker">' + esc(when) + '</p><h3>' + titleHtml + "</h3>" + facts + body + "</article>");
           });
         });
         homeNews.innerHTML = cards.join("");

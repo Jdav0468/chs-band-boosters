@@ -208,13 +208,29 @@ button.share-fund, a.share-fund {
   border: 0;
 }
 .home-open h2,
-#home-announce > h2,
+.announce-head > h2,
 #home-letter > h2 {
   display: inline-block;
   border-bottom: 3px solid #d4a017;
   padding-bottom: 2px;
 }
 .home-soon { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.announce-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 0 0 12px;
+}
+.announce-head > h2 { margin: 0; }
+.announce-head .next-meet {
+  margin: 0;
+  min-width: 220px;
+  max-width: 320px;
+  background: #fff8e8;
+  border-left: 4px solid #d4a017;
+}
 #home-news { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-soon .card.next-event {
   background: #fff8e8;
