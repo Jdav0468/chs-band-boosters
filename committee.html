@@ -261,14 +261,28 @@
         addNote(heading);
       });
     }
+    function meetingSignInWords(html) {
+      html = html.split(">Who came</button>").join(">Meeting sign-in</button>");
+      html = html.split("<h1>Who came</h1>").join("<h1>Meeting sign-in</h1>");
+      html = html.split(">Who came</h1>").join(">Meeting sign-in</h1>");
+      html = html.split("on Who came").join("on Meeting sign-in");
+      return html;
+    }
     function show(html) {
-      html = labelTripHtml(tripSavedWords(html));
+      html = meetingSignInWords(labelTripHtml(tripSavedWords(html)));
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
       document.getElementById("print-row").hidden = false;
       document.getElementById("file-help").hidden = false;
       box.innerHTML = html;
+      var signBtn = box.querySelector('button[data-part="part-signin"]');
+      if (signBtn) signBtn.textContent = "Meeting sign-in";
+      var signPart = box.querySelector("#part-signin");
+      if (signPart) {
+        var signHead = signPart.querySelector("h1");
+        if (signHead) signHead.textContent = "Meeting sign-in";
+      }
       document.getElementById("committee-picks").hidden = false;
       document.getElementById("last-change").hidden = false;
       document.getElementById("change-pw").hidden = true;
@@ -981,7 +995,7 @@
         table += "<tr><td>" + (index + 1) + "</td><td>" + escHtml(person.name) + "</td><td>" + escHtml(person.phone || "") + "</td></tr>";
       });
       table += "</tbody></table>";
-      var page = embedSheet(sheetPage(date + " sign-in", labeled("Date", date) + labeled("Meeting", meeting) + "<h2>Who came</h2>" + table), { sheet: "signin", date: date, meeting: meeting, people: people });
+      var page = embedSheet(sheetPage(date + " sign-in", labeled("Date", date) + labeled("Meeting", meeting) + "<h2>Meeting sign-in</h2>" + table), { sheet: "signin", date: date, meeting: meeting, people: people });
       var result = await saveFilledSheet("part-file-signin", "part-file-signin", date + " sign-in", page, function () { clearFields(form); writePeople(form, []); }, "part-signin");
       if (result === "restore") {
         form.querySelector('[name="date"]').value = date;
