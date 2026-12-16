@@ -274,6 +274,19 @@
       oldSign.forEach(function (line) {
         if (html.indexOf(line) >= 0) html = html.split(line).join(newSign);
       });
+      var others = [
+        ["Save this agenda stores it under Files, on Agendas, then clears this sheet. To correct one you already saved, open it under Files and click Fix this.", "Two ways. Fill in this form, then click Save this agenda. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this agenda stores it under Files, on Agendas, then clears this sheet.", "Two ways. Fill in this form, then click Save this agenda. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this report stores it under Files, on Treasurer reports, then clears this sheet. To correct one you already saved, open it under Files and click Fix this.", "Two ways. Fill in this form, then click Save this report. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this report stores it under Files, on Treasurer reports, then clears this sheet.", "Two ways. Fill in this form, then click Save this report. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this report stores it under Files, on Fundraising reports, then clears this sheet. To correct one you already saved, open it under Files and click Fix this.", "Two ways. Fill in this form, then click Save this report. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this report stores it under Files, on Fundraising reports, then clears this sheet.", "Two ways. Fill in this form, then click Save this report. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this."],
+        ["Save this meeting stores it under Files, on Minutes, then clears this sheet. A mistake is corrected in the next meeting, not by changing this one.", "Two ways. Fill in this form, then click Save this meeting. Or click Upload a handwritten sheet and choose a photo or a PDF. A mistake in typed notes is corrected in the next meeting, not by changing this one."],
+        ["Save this meeting stores it under Files, on Minutes, then clears this sheet.", "Two ways. Fill in this form, then click Save this meeting. Or click Upload a handwritten sheet and choose a photo or a PDF. A mistake in typed notes is corrected in the next meeting, not by changing this one."]
+      ];
+      others.forEach(function (pair) {
+        if (html.indexOf(pair[0]) >= 0) html = html.split(pair[0]).join(pair[1]);
+      });
       return html;
     }
     function show(html) {
@@ -290,14 +303,23 @@
       if (signPart) {
         var signHead = signPart.querySelector("h1");
         if (signHead) signHead.textContent = "Meeting sign-in";
-        if (!signPart.querySelector("#sign-choice")) {
-          var choice = document.createElement("div");
-          choice.id = "sign-choice";
-          choice.innerHTML = '<p><b>Two ways.</b> Fill in this form, then click Save this sign-in. Or upload a photo or a PDF of the handwritten sheet.</p><p><button type="button" class="gold-btn" id="upload-signin">Upload a handwritten sheet</button></p><input id="signin-photo" type="file" accept="application/pdf,image/*" hidden>';
-          if (signHead) signHead.insertAdjacentElement("afterend", choice);
-          else signPart.insertAdjacentElement("afterbegin", choice);
-        }
       }
+      [
+        ["part-signin", "Save this sign-in", "part-file-signin", "Sign-in sheets", "sign-in"],
+        ["part-agenda", "Save this agenda", "part-file-agenda", "Agendas", "agenda"],
+        ["part-treasurer", "Save this report", "part-file-treasurer", "Treasurer reports", "treasurer report"],
+        ["part-fundraiser", "Save this report", "part-file-fund", "Fundraising reports", "fundraiser report"],
+        ["part-minutes", "Save this meeting", "part-file-minutes", "Minutes", "meeting notes"]
+      ].forEach(function (item) {
+        var part = box.querySelector("#" + item[0]);
+        if (!part || part.querySelector(".sheet-choice") || part.querySelector("#sign-choice")) return;
+        var choice = document.createElement("div");
+        choice.className = "sheet-choice";
+        choice.innerHTML = '<p><b>Two ways.</b> Fill in this form, then click ' + item[1] + '. Or upload a photo or a PDF of the handwritten sheet.</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden>';
+        var head = part.querySelector("h1");
+        if (head) head.insertAdjacentElement("afterend", choice);
+        else part.insertAdjacentElement("afterbegin", choice);
+      });
       document.getElementById("committee-picks").hidden = false;
       document.getElementById("last-change").hidden = false;
       document.getElementById("change-pw").hidden = true;
@@ -1529,10 +1551,10 @@
         sayPaper("That sheet did not open. Wait a minute and try again.", true);
       }
     }
-    async function uploadHandwrittenSignin(file) {
-      var root = document.getElementById("part-file-signin");
+    async function uploadHandwritten(file, folderId, where, kind) {
+      var root = document.getElementById(folderId);
       if (!root) {
-        sayPaper("The sign-in list did not open. Wait a minute and try again.", true);
+        sayPaper("That list did not open. Wait a minute and try again.", true);
         return;
       }
       if (!contentKey) {
@@ -1550,9 +1572,16 @@
         sayPaper("That file is too big. Take a photo of the pages, or save a smaller PDF.", true);
         return;
       }
-      var form = document.getElementById("part-signin");
+      var forms = {
+        "part-file-signin": "part-signin",
+        "part-file-agenda": "part-agenda",
+        "part-file-treasurer": "part-treasurer",
+        "part-file-fund": "part-fundraiser",
+        "part-file-minutes": "part-minutes"
+      };
+      var form = document.getElementById(forms[folderId] || "");
       var date = form ? fieldText(form, "date") : "";
-      var name = date ? date + " handwritten sign-in" : "Handwritten sign-in";
+      var name = (date ? date + " " : "") + "handwritten " + kind;
       sayPaper("Adding the handwritten sheet. Please wait.");
       try {
         var bytes;
@@ -1569,7 +1598,7 @@
         addLibraryFile(root, id, name, storedType);
         var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Upload a handwritten sheet again." });
         if (!ok) return;
-        sayPaper("Saved the handwritten sheet under Files, on Sign-in sheets.");
+        sayPaper("Saved the handwritten sheet under Files, on " + where + ".");
       } catch (err) {
         sayPaper("That file did not open. Try a photo or a PDF.", true);
       }
@@ -1630,8 +1659,10 @@
       if (event.target.closest("#add-money-in")) { addMoneyRow("money-in-rows"); return; }
       if (event.target.closest("#add-money-out")) { addMoneyRow("money-out-rows"); return; }
       if (event.target.closest("#save-signin")) { saveSignin(); return; }
-      if (event.target.closest("#upload-signin")) {
-        var photo = document.getElementById("signin-photo");
+      var uploadBtn = event.target.closest(".upload-sheet");
+      if (uploadBtn) {
+        var wrap = uploadBtn.closest(".sheet-choice");
+        var photo = wrap && wrap.querySelector(".sheet-photo");
         if (photo) photo.click();
         return;
       }
@@ -1668,10 +1699,13 @@
       if (file) addDocument(file);
     });
     document.getElementById("papers").addEventListener("change", function (event) {
-      if (event.target.id !== "signin-photo") return;
-      var file = event.target.files && event.target.files[0];
-      event.target.value = "";
-      if (file) uploadHandwrittenSignin(file);
+      var input = event.target;
+      if (!input.classList || !input.classList.contains("sheet-photo")) return;
+      var file = input.files && input.files[0];
+      input.value = "";
+      if (!file) return;
+      var button = input.closest(".sheet-choice").querySelector(".upload-sheet");
+      uploadHandwritten(file, button.getAttribute("data-file"), button.getAttribute("data-where"), button.getAttribute("data-kind"));
     });
     function setPaperTitle() {
       var box = document.getElementById("papers");
