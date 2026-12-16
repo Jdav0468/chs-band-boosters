@@ -339,7 +339,7 @@
   function sameDaySentence(data) {
     var person = leadDirector(data);
     var who = person ? (String(person.name).trim() + " at " + String(person.email).trim()) : "a band director";
-    return "For same-day changes, check director emails and the parent Facebook group. This website is not updated that fast. If you are not getting director emails, email " + who + ".";
+    return "For same-day changes, check ParentSquare or the director's email. Those will not be posted on Facebook. This website is not updated that fast. If you are not getting director emails, email " + who + ".";
   }
   function linkEmails(text) {
     return esc(text).replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, function (addr) {
