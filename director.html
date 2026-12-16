@@ -29,7 +29,7 @@
     <section class="key-box" id="gate">
       <h1>Directors</h1>
       <p>Type your name and the director password. This page is the calendar. The one place for booster papers is the <a href="committee.html">Committee page</a>. The same password opens it.</p>
-      <p>To change this password, open the <a href="committee.html#change-pw">committee papers</a> and use Change a password. The website password keeps working.</p>
+      <p>To change this password, open the <a href="committee.html#change-pw">committee papers</a> and use Save a password. The website password keeps working.</p>
       <label>Your name
         <input id="editor-name" autocomplete="name">
       </label>
@@ -45,25 +45,27 @@
       <p class="lede">Click a day. Add something new, or change what is already there. Then click Save this date.</p>
       <p><a href="update.html">Update the website</a>. Home, announcements, fundraising, parents, contacts, and the calendar. Then click Save and publish.</p>
       <p>Booster papers are on the <a href="committee.html">Committee page</a>. Start at Find it. That is the signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising reports, the tax ID letter, and the passwords. This same password opens them.</p>
-      <p><a href="committee.html#change-pw">Change a password</a> is on the committee papers. The website password keeps working.</p>
+      <p><a href="committee.html#change-pw">Save a password</a> is on the committee papers. The website password keeps working.</p>
       <p><a href="update.html#tabs">Add a tab at the top</a>, like a trip page. That uses this same password.</p>
       <p id="last-change" class="preview-note"></p>
       <div id="date-list"></div>
       <p id="status" class="status"></p>
       <section class="key-box" id="key-setup" hidden>
         <h2>One time on this phone or computer</h2>
-        <p>The date is ready. This phone or computer still has to sign in to GitHub once so it can save. After that, you will not see this again on it.</p>
+        <p>Each person who will change the site does this once, on their own phone or computer. Use your own GitHub account and your own name. Do not use the CHS boosters account, and do not share someone else's letters.</p>
+        <p>A current officer adds you first. On GitHub, open the band repository, then Settings, then Collaborators, then Add people. They use the email on your GitHub account. You accept that invite. If you leave the committee, they remove you there. Your letters stop working. Everyone else can still save.</p>
+        <p>The date is ready. After the letters are saved on this phone, you will not see this again on it.</p>
         <ol class="steps">
           <li>Leave this page open. Click <b>Open the GitHub page</b>. It opens in a new tab.</li>
-          <li>If GitHub asks you to sign in, click <b>Continue with Google</b>. Choose the boosters Gmail, the one for the chsbandboosters account. Do not use a personal email.</li>
-          <li>You should see a page called <b>New personal access token</b>. If the Note box is empty, type <b>CHS band website</b>. For Expiration, choose <b>No expiration</b>. If that choice is not there, pick the longest time.</li>
+          <li>Sign in or sign up with your own name and your own email. Do not use the CHS boosters account.</li>
+          <li>You should see a page called <b>New personal access token</b>. In the Note box, type your name. For Expiration, choose <b>No expiration</b>. If that choice is not there, pick the longest time.</li>
           <li>Make sure the box named <b>public_repo</b> is checked. Leave the other boxes alone. If you do not see public_repo, you are on the wrong page. Come back and use the button on this site again.</li>
           <li>Scroll to the bottom and click the green <b>Generate token</b> button. GitHub may ask you to confirm.</li>
           <li>A line of letters appears, starting with <b>ghp_</b>. GitHub shows it only once. Copy it. Do not close that tab until it is pasted here.</li>
           <li>Come back to this page. Paste the letters in the box below. Click <b>Save this date</b> again.</li>
         </ol>
         <p>These letters are not the website password. Do not email them, and do not put them on Facebook.</p>
-        <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website" target="_blank" rel="noopener">Open the GitHub page</a></p>
+        <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noopener">Open the GitHub page</a></p>
         <label>Paste the letters here
           <input id="token" type="password" autocomplete="off">
         </label>
