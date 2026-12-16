@@ -9,6 +9,8 @@
   <link rel="icon" href="images/central.png">
   <style>
     .sheet-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    #print-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+    #print-row .add-side { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
     .sheet-nav button { min-height: 44px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
     .sheet-nav button[aria-current="true"] { background: var(--navy); color: #fff; }
     #papers h1 { font-size: 28px; margin: 0 0 12px; }
@@ -134,17 +136,19 @@
       <label>Your name
         <input id="editor-name-save" autocomplete="name">
       </label>
-      <button class="gold-btn" id="print-papers" type="button">Print this paper</button>
-      <label>Name for the file
-        <input id="doc-title" placeholder="December minutes">
-      </label>
-      <button class="gold-btn" id="add-doc" type="button">Add a document</button>
-      <input id="add-doc-file" type="file" accept="application/pdf,image/*" hidden>
-      <button class="gold-btn" id="edit-paper" type="button">Change this paper</button>
+      <button class="gold-btn" id="print-papers" type="button">Print document</button>
+      <button class="gold-btn" id="edit-paper" type="button">Edit document</button>
       <button class="gold-btn" id="save-papers" type="button">Save document</button>
+      <span class="add-side">
+        <label>Name for the file
+          <input id="doc-title" placeholder="December minutes">
+        </label>
+        <button class="gold-btn" id="add-doc" type="button">Add a document</button>
+        <input id="add-doc-file" type="file" accept="application/pdf,image/*" hidden>
+      </span>
     </p>
     <p class="no-print" id="file-help" hidden>Start on Find it and click what you need. A photo or a PDF saves as soon as you add it. To correct a sign-in, an agenda, a treasurer report, or a fundraiser, open it under Files and click Fix this. These files are not on the public site.</p>
-    <p class="no-print" id="edit-help" hidden>Change this paper is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
+    <p class="no-print" id="edit-help" hidden>Edit document is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
     <section class="key-box no-print" id="change-pw" hidden>
       <h2>Save a password</h2>
       <p>This changes it for everyone. The other password keeps working. Tell the other officers in person. Do not email the new password.</p>
@@ -359,7 +363,7 @@
       if (editing && lockedPaper()) {
         editing = false;
         var editBtn = document.getElementById("edit-paper");
-        if (editBtn) editBtn.textContent = "Change this paper";
+        if (editBtn) editBtn.textContent = "Edit document";
         document.getElementById("edit-help").hidden = true;
         sayPaper("This page stays as it is. The tax letter, the by-laws, and the Missouri papers are finished. Add a new file under Files if you need to store one.", true);
       }
@@ -1552,7 +1556,7 @@
     });
     document.getElementById("edit-paper").addEventListener("click", function () {
       editing = !editing;
-      document.getElementById("edit-paper").textContent = editing ? "Done typing" : "Change this paper";
+      document.getElementById("edit-paper").textContent = editing ? "Done typing" : "Edit document";
       document.getElementById("edit-help").hidden = !editing;
       paintEdit();
     });
