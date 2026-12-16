@@ -747,7 +747,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["home", "Home"], ["calendar", "Calendar"], ["news", "Announcements"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["facebook", "Facebook"], ["store", "Store"], ["tabs", "Add a tab"]];
+    var names = [["home", "Home"], ["calendar", "Calendar"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["facebook", "Facebook"], ["store", "Store"], ["tabs", "Add a tab"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -767,13 +767,14 @@
     return items;
   }
   function draw() {
+    if (view === "news") view = "home";
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
       body = copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
         ["about", "The words under the menu on the home page. The first paragraph is the opening line. After that, each box needs a title on the first line, then the words. Start a line with a dash to make a list. Leave a blank line between boxes.", 8]
-      ]) + '<p class="preview-note">Announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements.</p><div class="grid cards">' +
+      ]) + '<p class="preview-note">The dates on the home page come from the calendar. Tap Calendar to change a date.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Add something new is at the top. Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
@@ -831,7 +832,7 @@
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article>' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") + "</div>";
     } else {
-      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
+      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. You do not have to put the dates in order. The site sorts them by the date. The home page does the same. What is coming next shows first. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
     }
     var storeBox = document.getElementById("store-switch");
     var lastChange = document.getElementById("last-change");
