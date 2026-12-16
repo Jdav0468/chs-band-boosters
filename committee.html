@@ -141,7 +141,7 @@
       <button class="gold-btn" id="add-doc" type="button">Add a document</button>
       <input id="add-doc-file" type="file" accept="application/pdf,image/*" hidden>
       <button class="gold-btn" id="edit-paper" type="button">Change this paper</button>
-      <button class="gold-btn" id="save-papers" type="button">Save the papers</button>
+      <button class="gold-btn" id="save-papers" type="button">Save document</button>
     </p>
     <p class="no-print" id="file-help" hidden>Start on Find it and click what you need. A photo or a PDF saves as soon as you add it. To correct a sign-in, an agenda, a treasurer report, or a fundraiser, open it under Files and click Fix this. These files are not on the public site.</p>
     <p class="no-print" id="edit-help" hidden>Change this paper is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
@@ -1100,7 +1100,7 @@
       try { token = localStorage.getItem("chsband-site-key") || ""; } catch (err) {}
       if (!token) {
         document.getElementById("doc-key").hidden = false;
-        sayPaper(opts.again || "This phone has not saved before. Follow the steps, paste the letters, then click Save the papers.", true);
+        sayPaper(opts.again || "This phone has not saved before. Follow the steps, paste the letters, then click Save document.", true);
         document.getElementById("doc-key").scrollIntoView({ behavior: "smooth", block: "start" });
         return false;
       }
@@ -1127,16 +1127,16 @@
           if (current.status === 401) {
             try { localStorage.removeItem("chsband-site-key"); } catch (err) {}
             document.getElementById("doc-key").hidden = false;
-            sayPaper("Those letters did not work. Do the steps, then click Save the papers again.", true);
+            sayPaper("Those letters did not work. Do the steps, then click Save document again.", true);
           } else {
-            sayPaper("It did not save. Wait a minute and click Save the papers again.", true);
+            sayPaper("It did not save. Wait a minute and click Save document again.", true);
           }
           return false;
         }
         var file = await current.json();
         var remote = b64ToUtf8(file.content);
         if (remote.indexOf("var PACK = ") < 0) {
-          sayPaper("It did not save. Wait a minute and click Save the papers again.", true);
+          sayPaper("It did not save. Wait a minute and click Save document again.", true);
           return false;
         }
         var next = remote.replace(/var PACK = \{[\s\S]*?\};/, "var PACK = " + pack + ";");
@@ -1156,7 +1156,7 @@
           ? await EditorLog.commit(token, "Update a committee paper (" + who + ")", files)
           : { ok: false };
         if (!saved.ok) {
-          sayPaper("It did not save. Wait a minute and click Save the papers again.", true);
+          sayPaper("It did not save. Wait a minute and click Save document again.", true);
           return false;
         }
         document.getElementById("doc-key").hidden = true;
@@ -1170,7 +1170,7 @@
         if (!opts.quiet) sayPaper("Saved by " + who + ". Refresh this page before you change another long paper.");
         return true;
       } catch (err) {
-        sayPaper("It did not save. Wait a minute and click Save the papers again.", true);
+        sayPaper("It did not save. Wait a minute and click Save document again.", true);
         return false;
       }
     }
@@ -1483,7 +1483,7 @@
         document.getElementById("doc-title").value = "";
         var heading = root.querySelector("h1");
         var where = heading ? heading.textContent : "Files";
-        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save the papers." });
+        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save document." });
         if (!ok) return;
         sayPaper("Saved under " + where + ".");
       } catch (err) {
@@ -1509,7 +1509,7 @@
       if (remove) {
         var block = remove.closest(".kept-file");
         if (block) block.remove();
-        savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save the papers." }).then(function (ok) {
+        savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save document." }).then(function (ok) {
           if (ok) sayPaper("Removed. It is no longer stored.");
         });
         return;
