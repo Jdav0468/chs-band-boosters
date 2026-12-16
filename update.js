@@ -1486,6 +1486,12 @@
   document.getElementById("gate-pw").addEventListener("keydown", function (event) {
     if (event.key === "Enter") document.getElementById("gate-go").click();
   });
+  var tokenBox = document.getElementById("token");
+  if (tokenBox) tokenBox.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    document.getElementById("save-all").click();
+  });
   if (localStorage.getItem("chsband-edit-ok")) unlock();
   fetch("updates.json?v=46", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (text) {
     loadedCanon = canon(text);

@@ -144,9 +144,9 @@
       <button class="gold-btn" id="save-papers" type="button">Save the papers</button>
     </p>
     <p class="no-print" id="file-help" hidden>Start on Find it and click what you need. A photo or a PDF saves as soon as you add it. To correct a sign-in, an agenda, a treasurer report, or a fundraiser, open it under Files and click Fix this. These files are not on the public site.</p>
-    <p class="no-print" id="edit-help" hidden>Change this paper is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To change a password, use Change a password.</p>
+    <p class="no-print" id="edit-help" hidden>Change this paper is for a phone number or another line that is meant to be typed. The tax letter, the by-laws, and the Missouri papers stay as they are. On Logins, Add a row makes a blank line. To save a password, open the Save a password tab.</p>
     <section class="key-box no-print" id="change-pw" hidden>
-      <h2>Change a password</h2>
+      <h2>Save a password</h2>
       <p>This changes it for everyone. The other password keeps working. Tell the other officers in person. Do not email the new password.</p>
       <label>Which password
         <select id="pw-which">
@@ -163,7 +163,7 @@
       <label>Type the new password again
         <input id="pw-again" type="password" autocomplete="new-password">
       </label>
-      <button class="gold-btn" id="pw-go" type="button">Change the password</button>
+      <button class="gold-btn" id="pw-go" type="button">Save the password</button>
       <p id="pw-status" class="status"></p>
     </section>
     <p id="paper-status" class="status no-print"></p>
@@ -174,7 +174,7 @@
         <li>Leave this page open. Click <b>Open the GitHub page</b>. If it asks you to sign in, use the boosters Gmail. Do not use a personal email.</li>
         <li>If the Note box is empty, type <b>CHS band website</b>. For Expiration, choose <b>No expiration</b>. If that is not there, pick the longest time.</li>
         <li>Make sure <b>public_repo</b> is checked. Leave the other boxes alone. Click the green <b>Generate token</b> button.</li>
-        <li>Copy the letters that start with <b>ghp_</b>. GitHub shows them only once. Come back, paste them below, and click the same save button again.</li>
+        <li>Copy the letters that start with <b>ghp_</b>. GitHub shows them only once. Come back, paste them below, and press Enter. Or click the same save button again.</li>
       </ol>
       <p>These letters are not the website password. Do not email them, and do not put them on Facebook.</p>
       <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo&description=CHS%20band%20website" target="_blank" rel="noopener">Open the GitHub page</a></p>
@@ -212,7 +212,15 @@
       box.innerHTML = html;
       document.getElementById("committee-picks").hidden = false;
       document.getElementById("last-change").hidden = false;
-      document.getElementById("change-pw").hidden = false;
+      document.getElementById("change-pw").hidden = true;
+      var nav = box.querySelector(".sheet-nav");
+      if (nav && !nav.querySelector('[data-sheet="password"]')) {
+        var pwTab = document.createElement("button");
+        pwTab.type = "button";
+        pwTab.textContent = "Save a password";
+        pwTab.setAttribute("data-sheet", "password");
+        nav.appendChild(pwTab);
+      }
       try { localStorage.setItem("chsband-edit-ok", "1"); } catch (err) {}
       if (window.EditorLog) {
         EditorLog.fillBox();
@@ -221,12 +229,24 @@
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
+          var passwordTab = button.getAttribute("data-sheet") === "password";
           buttons.forEach(function (item) { item.setAttribute("aria-current", item === button ? "true" : "false"); });
           box.querySelectorAll("article").forEach(function (article) {
-            article.hidden = article.id !== "sheet-" + button.getAttribute("data-sheet");
+            article.hidden = passwordTab || article.id !== "sheet-" + button.getAttribute("data-sheet");
           });
+          var pwBox = document.getElementById("change-pw");
+          if (pwBox) pwBox.hidden = !passwordTab;
+          var tools = document.getElementById("print-row");
+          if (tools) tools.hidden = passwordTab;
+          var fileHelp = document.getElementById("file-help");
+          if (fileHelp) fileHelp.hidden = passwordTab;
+          if (passwordTab) {
+            var editHelp = document.getElementById("edit-help");
+            if (editHelp) editHelp.hidden = true;
+          }
           paintEdit();
           setPaperTitle();
+          if (passwordTab) document.title = "Save a password";
         });
       });
       if (buttons[0]) buttons[0].setAttribute("aria-current", "true");
@@ -264,8 +284,8 @@
         if (filesBtn) filesBtn.click();
       }
       if (location.hash === "#change-pw") {
-        var pwBox = document.getElementById("change-pw");
-        if (pwBox) pwBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        var pwOpen = box.querySelector('.sheet-nav button[data-sheet="password"]');
+        if (pwOpen) pwOpen.click();
       }
       setPaperTitle();
     }
@@ -358,6 +378,7 @@
       var status = document.getElementById("paper-status");
       status.textContent = text;
       status.className = bad ? "status bad" : "status";
+      status.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     async function derive(pw, saltBytes) {
       var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -412,6 +433,7 @@
       var status = document.getElementById("pw-status");
       status.textContent = text;
       status.className = bad ? "status bad" : "status";
+      status.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function setLoginPassword(root, label, oldPw, newPw) {
       var sheet = root.querySelector("#sheet-logins");
@@ -452,7 +474,7 @@
       try { token = localStorage.getItem("chsband-site-key") || ""; } catch (err) {}
       if (!token) {
         document.getElementById("doc-key").hidden = false;
-        sayPw("One time on this phone or computer: follow the steps, paste the letters, then click Change the password again.", true);
+        sayPw("One time on this phone or computer: follow the steps, paste the letters, then click Save the password again.", true);
         document.getElementById("doc-key").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
@@ -1540,6 +1562,13 @@
     document.getElementById("gate-go").addEventListener("click", openPapers);
     document.getElementById("gate-pw").addEventListener("keydown", function (event) {
       if (event.key === "Enter") openPapers();
+    });
+    document.getElementById("doc-token").addEventListener("keydown", function (event) {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      var pwBox = document.getElementById("change-pw");
+      if (pwBox && !pwBox.hidden) changePassword();
+      else savePapers();
     });
   </script>
 </body>
