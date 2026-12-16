@@ -80,9 +80,9 @@
     return '<section class="key-box">' + fields.map(function (field) {
       var value = data.copy[field[0]] || "";
       if (field[2] > 1) {
-        return "<label>" + esc(field[1]) + '<textarea data-copy="' + field[0] + '" rows="' + field[2] + '">' + esc(value) + "</textarea></label>";
+        return '<label><span class="where">' + esc(field[1]) + '</span><textarea data-copy="' + field[0] + '" rows="' + field[2] + '">' + esc(value) + "</textarea></label>";
       }
-      return "<label>" + esc(field[1]) + '<input data-copy="' + field[0] + '" value="' + esc(value) + '"></label>';
+      return '<label><span class="where">' + esc(field[1]) + '</span><input data-copy="' + field[0] + '" value="' + esc(value) + '"></label>';
     }).join("") + "</section>";
   }
   function harvest() {
