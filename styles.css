@@ -460,6 +460,20 @@ footer p { margin: 0 0 6px; }
   margin: 12px 0;
 }
 .edit-card label, .key-box label { display: block; margin-top: 10px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; }
+body.easy p.preview-note,
+body.easy .where {
+  display: block;
+  background: #eef3fb;
+  color: #002892;
+  border-left: 4px solid #002892;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 14px 0 8px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+}
+body.easy #last-change.preview-note:empty { display: none; }
 .edit-card input, .edit-card textarea, .key-box input, .key-box select {
   display: block;
   width: 100%;
