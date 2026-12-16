@@ -269,7 +269,7 @@
         "Save this sign-in stores it under Files, on Sign-in sheets, then clears this sheet. To correct one you already saved, open it under Files and click Fix this. A paper at the door still works. Add a photo of that paper under Files, on Sign-in sheets. The photo saves as soon as you add it.",
         "Save this sign-in stores it under Files, on Sign-in sheets, then clears this sheet. A paper at the door still works. Add a photo of that paper under Files, on Sign-in sheets."
       ];
-      var newSign = "Two ways. Fill in this form, then click Save this sign-in. Or click Upload a handwritten sheet and choose a photo or a PDF. To correct a form you already saved, open it under Files and click Fix this.";
+      var newSign = "This is who came to the meeting. Type the names, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet. To correct a list you already saved, open it under Files and click Fix this.";
       oldSign.forEach(function (line) {
         if (html.indexOf(line) >= 0) html = html.split(line).join(newSign);
       });
@@ -286,8 +286,10 @@
       others.forEach(function (pair) {
         if (html.indexOf(pair[0]) >= 0) html = html.split(pair[0]).join(pair[1]);
       });
+      html = html.split("<b>Two ways.</b> Fill in this form, then click Save this sign-in. Or upload a photo or a PDF of the handwritten sheet.").join("<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet.");
+      html = html.split(">Save this sign-in</button>").join(">Save who came</button>");
       var choices = [
-        ["save-signin", "Save this sign-in", "part-file-signin", "Sign-in sheets", "sign-in"],
+        ["save-signin", "Save who came", "part-file-signin", "Sign-in sheets", "sign-in"],
         ["save-agenda", "Save this agenda", "part-file-agenda", "Agendas", "agenda"],
         ["save-treasurer", "Save this report", "part-file-treasurer", "Treasurer reports", "treasurer report"],
         ["save-fundraiser", "Save this report", "part-file-fund", "Fundraising reports", "fundraiser report"],
@@ -300,7 +302,10 @@
         if (at < 0) return;
         var start = html.lastIndexOf("<button", at);
         if (start < 0) return;
-        var block = '<div class="sheet-choice"><p><b>Two ways.</b> Fill in this form, then click ' + item[1] + '. Or upload a photo or a PDF of the handwritten sheet.</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden></div>';
+        var lead = item[0] === "save-signin"
+          ? "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet."
+          : "<b>Two ways.</b> Fill in this form, then click " + item[1] + ". Or upload a photo or a PDF of the handwritten sheet.";
+        var block = '<div class="sheet-choice"><p>' + lead + '</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden></div>';
         html = html.slice(0, start) + block + html.slice(start);
       });
       return html;
@@ -321,7 +326,7 @@
         if (signHead) signHead.textContent = "Meeting sign-in";
       }
       [
-        ["part-signin", "Save this sign-in", "part-file-signin", "Sign-in sheets", "sign-in"],
+        ["part-signin", "Save who came", "part-file-signin", "Sign-in sheets", "sign-in"],
         ["part-agenda", "Save this agenda", "part-file-agenda", "Agendas", "agenda"],
         ["part-treasurer", "Save this report", "part-file-treasurer", "Treasurer reports", "treasurer report"],
         ["part-fundraiser", "Save this report", "part-file-fund", "Fundraising reports", "fundraiser report"],
@@ -331,11 +336,27 @@
         if (!part || part.querySelector(".sheet-choice") || part.querySelector("#sign-choice")) return;
         var choice = document.createElement("div");
         choice.className = "sheet-choice";
-        choice.innerHTML = '<p><b>Two ways.</b> Fill in this form, then click ' + item[1] + '. Or upload a photo or a PDF of the handwritten sheet.</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden>';
+        var lead = item[0] === "part-signin"
+          ? "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet."
+          : "<b>Two ways.</b> Fill in this form, then click " + item[1] + ". Or upload a photo or a PDF of the handwritten sheet.";
+        choice.innerHTML = '<p>' + lead + '</p><p><button type="button" class="gold-btn upload-sheet" data-file="' + item[2] + '" data-where="' + item[3] + '" data-kind="' + item[4] + '">Upload a handwritten sheet</button></p><input class="sheet-photo" type="file" accept="application/pdf,image/*" hidden>';
         var head = part.querySelector("h1");
         if (head) head.insertAdjacentElement("afterend", choice);
         else part.insertAdjacentElement("afterbegin", choice);
       });
+      ["part-signin", "part-agenda", "part-treasurer", "part-fundraiser", "part-minutes"].forEach(function (id) {
+        var part = box.querySelector("#" + id);
+        if (!part) return;
+        var choice = part.querySelector(".sheet-choice");
+        if (!choice) return;
+        var head = part.querySelector("h1");
+        if (head) head.insertAdjacentElement("afterend", choice);
+        else part.insertAdjacentElement("afterbegin", choice);
+      });
+      var signSave = box.querySelector("#save-signin");
+      if (signSave && signSave.textContent.indexOf("correction") < 0) signSave.textContent = "Save who came";
+      var signNote = box.querySelector("#part-signin .sheet-choice p");
+      if (signNote) signNote.innerHTML = "<b>Who came.</b> Type the names on this sheet, then click Save who came. That stores the list under Files. Or upload a photo or a PDF of the handwritten sheet.";
       document.getElementById("committee-picks").hidden = false;
       document.getElementById("last-change").hidden = false;
       document.getElementById("change-pw").hidden = true;
@@ -963,7 +984,7 @@
     var replacing = {};
     function setSaveLabel(formId, fixing) {
       var map = {
-        "part-signin": ["save-signin", "Save this sign-in"],
+        "part-signin": ["save-signin", "Save who came"],
         "part-agenda": ["save-agenda", "Save this agenda"],
         "part-treasurer": ["save-treasurer", "Save this report"],
         "part-fundraiser": ["save-fundraiser", "Save this report"]
