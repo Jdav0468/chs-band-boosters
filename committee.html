@@ -209,42 +209,60 @@
     function tripSavedWords(html) {
       return String(html || "").replace(/The trip is every four years\.\s*We can put money aside in the years before it\./g, "We might bring in more money. We could start setting some of that aside for a trip.");
     }
+    function labelTripHtml(html) {
+      var titles = ["How trip money works", "What your family pays", "Steps for a trip year", "Trip form", "Trip fundraising plan"];
+      var note = '<p class="example-note">This is an example of one way we could handle trip money. It is not in use yet.</p>';
+      titles.forEach(function (title) {
+        var re = new RegExp("(<(?:h1|h2|button|a)\\b[^>]*>\\s*)" + title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\s*</)", "g");
+        html = html.replace(re, function (full, open, close) {
+          if (open.indexOf("Example:") >= 0) return full;
+          return open + "Example: " + title + close;
+        });
+        var h1 = "<h1>Example: " + title + "</h1>";
+        if (html.indexOf(h1) >= 0 && html.indexOf(h1 + note) < 0) html = html.split(h1).join(h1 + note);
+      });
+      if (html.indexOf(">Trip money</button>") >= 0 && html.indexOf(">Trip money examples</button>") < 0) {
+        html = html.split(">Trip money</button>").join(">Trip money examples</button>");
+      }
+      return html;
+    }
     function labelTripExamples(box) {
-      var names = {
-        "How trip money works": true,
-        "What your family pays": true,
-        "Steps for a trip year": true,
-        "Trip form": true,
-        "Trip fundraising plan": true,
-        "Trip money": true
-      };
+      var noteText = "This is an example of one way we could handle trip money. It is not in use yet.";
       function plain(el) {
         return (el.textContent || "").replace(/\s+/g, " ").trim();
       }
-      function stamp(el) {
-        var text = plain(el);
-        if (!text || /^example\b/i.test(text)) return false;
-        var bare = text.replace(/^example:\s*/i, "");
-        var inTrip = false;
-        var part = el.closest && el.closest("[id*='trip'], [id*='Trip']");
-        if (part && el.tagName === "H1") inTrip = true;
-        if (!names[text] && !names[bare] && !inTrip) return false;
-        el.textContent = names[text] === true && text === "Trip money" ? "Trip money examples" : "Example: " + text;
-        return el.tagName === "H1";
-      }
-      box.querySelectorAll("h1, button, a.find-link").forEach(function (el) { stamp(el); });
-      box.querySelectorAll("h1").forEach(function (h1) {
-        var text = plain(h1);
-        if (text.indexOf("Example:") !== 0 && text !== "Trip money examples") return;
-        if (h1.nextElementSibling && h1.nextElementSibling.classList.contains("example-note")) return;
+      function addNote(heading) {
+        var next = heading.nextElementSibling;
+        if (next && next.classList.contains("example-note")) return;
         var note = document.createElement("p");
         note.className = "example-note";
-        note.textContent = "This is an example of one way we could handle trip money. It is not in use yet.";
-        h1.insertAdjacentElement("afterend", note);
+        note.textContent = noteText;
+        heading.insertAdjacentElement("afterend", note);
+      }
+      var titles = ["how trip money works", "what your family pays", "steps for a trip year", "trip form", "trip fundraising plan"];
+      box.querySelectorAll("h1, h2").forEach(function (el) {
+        var text = plain(el);
+        var low = text.toLowerCase();
+        if (titles.indexOf(low) >= 0) el.textContent = "Example: " + text;
+        if (plain(el).indexOf("Example:") === 0) addNote(el);
+      });
+      box.querySelectorAll("button, a").forEach(function (el) {
+        var text = plain(el);
+        var low = text.toLowerCase();
+        if (text === "Trip money") el.textContent = "Trip money examples";
+        else if (titles.indexOf(low) >= 0) el.textContent = "Example: " + text;
+      });
+      box.querySelectorAll("[id*='trip'], [id*='Trip']").forEach(function (part) {
+        if (!part.querySelector) return;
+        var heading = part.querySelector("h1, h2");
+        if (!heading) return;
+        var text = plain(heading);
+        if (text && text.indexOf("Example:") !== 0 && text !== "Trip money examples") heading.textContent = "Example: " + text;
+        addNote(heading);
       });
     }
     function show(html) {
-      html = tripSavedWords(html);
+      html = labelTripHtml(tripSavedWords(html));
       document.getElementById("gate").hidden = true;
       var box = document.getElementById("papers");
       box.hidden = false;
