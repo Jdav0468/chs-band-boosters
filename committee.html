@@ -328,12 +328,23 @@
     }
     function showMissouriArticles(box) {
       var article = box.querySelector("#sheet-missouri");
-      if (!article || article.querySelector(".mo-articles")) return;
+      if (!article) return;
       var pages = "";
       for (var n = 1; n <= 3; n++) {
         pages += '<img class="paper-doc" alt="Missouri articles of incorporation, page ' + n + '" src="images/mo-articles-' + n + '.jpg">';
       }
+      pages += '<p class="no-print">This is the filing receipt from November 10, 2026. The $25 fee was paid.</p>';
+      pages += '<img class="paper-doc" alt="Missouri filing receipt, November 10, 2026" src="images/mo-receipt-1.jpg">';
       article.innerHTML = '<h1 class="no-print">Missouri</h1><p class="no-print">These are the Articles of Incorporation filed with Missouri on November 10, 2026.</p><div class="mo-articles">' + pages + "</div>";
+    }
+    function showJulyBylaws(box) {
+      var article = box.querySelector("#sheet-bylaws");
+      if (!article) return;
+      var pages = "";
+      for (var n = 1; n <= 5; n++) {
+        pages += '<img class="paper-doc" alt="By-laws updated July 2026, page ' + n + '" src="images/bylaws-july-2026-' + n + '.jpg">';
+      }
+      article.innerHTML = '<h1 class="no-print">By-laws</h1><p class="no-print">These are the by-laws updated in July 2026. They are the ones in effect. The newer draft is not in use yet.</p><div class="july-bylaws">' + pages + "</div>";
     }
     function show(html) {
       html = renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html))));
@@ -347,6 +358,7 @@
         if ((el.textContent || "").replace(/\s+/g, " ").trim() === "Find it") el.textContent = "Document list";
       });
       showMissouriArticles(box);
+      showJulyBylaws(box);
       var signBtn = box.querySelector('button[data-part="part-signin"]');
       if (signBtn) signBtn.textContent = "Meeting sign-in";
       var signPart = box.querySelector("#part-signin");
