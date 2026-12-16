@@ -209,6 +209,40 @@
     function tripSavedWords(html) {
       return String(html || "").replace(/The trip is every four years\.\s*We can put money aside in the years before it\./g, "We might bring in more money. We could start setting some of that aside for a trip.");
     }
+    function labelTripExamples(box) {
+      var names = {
+        "How trip money works": true,
+        "What your family pays": true,
+        "Steps for a trip year": true,
+        "Trip form": true,
+        "Trip fundraising plan": true,
+        "Trip money": true
+      };
+      function plain(el) {
+        return (el.textContent || "").replace(/\s+/g, " ").trim();
+      }
+      function stamp(el) {
+        var text = plain(el);
+        if (!text || /^example\b/i.test(text)) return false;
+        var bare = text.replace(/^example:\s*/i, "");
+        var inTrip = false;
+        var part = el.closest && el.closest("[id*='trip'], [id*='Trip']");
+        if (part && el.tagName === "H1") inTrip = true;
+        if (!names[text] && !names[bare] && !inTrip) return false;
+        el.textContent = names[text] === true && text === "Trip money" ? "Trip money examples" : "Example: " + text;
+        return el.tagName === "H1";
+      }
+      box.querySelectorAll("h1, button, a.find-link").forEach(function (el) { stamp(el); });
+      box.querySelectorAll("h1").forEach(function (h1) {
+        var text = plain(h1);
+        if (text.indexOf("Example:") !== 0 && text !== "Trip money examples") return;
+        if (h1.nextElementSibling && h1.nextElementSibling.classList.contains("example-note")) return;
+        var note = document.createElement("p");
+        note.className = "example-note";
+        note.textContent = "This is an example of one way we could handle trip money. It is not in use yet.";
+        h1.insertAdjacentElement("afterend", note);
+      });
+    }
     function show(html) {
       html = tripSavedWords(html);
       document.getElementById("gate").hidden = true;
@@ -294,6 +328,7 @@
         var pwOpen = box.querySelector('.sheet-nav button[data-sheet="password"]');
         if (pwOpen) pwOpen.click();
       }
+      labelTripExamples(box);
       setPaperTitle();
     }
     var paperPassword = "";
