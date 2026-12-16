@@ -271,7 +271,7 @@
       "onHome": true,
       "homeText": "5:30 PM in the band room.",
       "cal": "2027-01-11",
-      "calLabel": "Booster Meeting",
+      "calLabel": "Booster meeting",
       "calTime": "5:30 PM",
       "calLocation": "Band room",
       "calNote": ""
@@ -316,7 +316,7 @@
       "onHome": true,
       "homeText": "7:00 PM in the CHS Auditorium. High school call time is 6:50 PM. Wear concert blacks and black shoes.",
       "cal": "2026-12-15",
-      "calLabel": "Winter Band Concert",
+      "calLabel": "Central Bands Winter Concert",
       "calNote": "High school call time is 6:50 PM in the auditorium, in your seat, with your instrument and music. Wear concert blacks and black shoes. Cookies after the concert.",
       "calTime": "7:00 PM",
       "calLocation": "CHS Auditorium"
@@ -916,7 +916,7 @@
     },
     {
       "date": "2026-12-15",
-      "label": "Winter Band Concert",
+      "label": "Central Bands Winter Concert",
       "note": "High school call time is 6:50 PM in the auditorium, in your seat, with your instrument and music. Wear concert blacks and black shoes. Cookies after the concert.",
       "time": "7:00 PM",
       "location": "CHS Auditorium"
@@ -941,7 +941,7 @@
     },
     {
       "date": "2027-01-11",
-      "label": "Booster Meeting",
+      "label": "Booster meeting",
       "time": "5:30 PM",
       "location": "Band room"
     },
@@ -978,13 +978,13 @@
     },
     {
       "date": "2027-03-12",
-      "label": "MSHAA District Solo/Small Ensemble",
+      "label": "MSHSAA District Solo/Small Ensemble",
       "time": "3:00-10:00 PM",
       "location": "CHS, multiple classrooms"
     },
     {
       "date": "2027-03-13",
-      "label": "MSHAA District Solo/Small Ensemble",
+      "label": "MSHSAA District Solo/Small Ensemble",
       "time": "7:00 AM-6:00 PM",
       "location": "CHS, multiple classrooms"
     },
@@ -1197,7 +1197,7 @@
     },
     {
       "date": "2027-03-22",
-      "label": "No School",
+      "label": "No school",
       "school": true,
       "time": "",
       "location": "",
@@ -1237,28 +1237,28 @@
       "date": "2027-03-01",
       "label": "Community Band Rehearsal",
       "time": "6:30-8:00 PM",
-      "location": "Band Room",
+      "location": "Band room",
       "note": ""
     },
     {
       "date": "2027-03-08",
       "label": "Community Band",
       "time": "6:30-8:00 PM",
-      "location": "Band Room",
+      "location": "Band room",
       "note": ""
     },
     {
       "date": "2027-03-22",
       "label": "Community Band",
       "time": "6:30-8:00 PM",
-      "location": "Band Room",
+      "location": "Band room",
       "note": ""
     },
     {
       "date": "2027-04-05",
       "label": "Community Band",
       "time": "6:30-8:00 PM",
-      "location": "Band Room",
+      "location": "Band room",
       "note": ""
     },
     {
