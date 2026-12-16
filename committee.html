@@ -344,6 +344,15 @@
         if (head) head.insertAdjacentElement("afterend", choice);
         else part.insertAdjacentElement("afterbegin", choice);
       });
+      ["part-signin", "part-agenda", "part-treasurer", "part-fundraiser", "part-minutes"].forEach(function (id) {
+        var part = box.querySelector("#" + id);
+        if (!part) return;
+        var choice = part.querySelector(".sheet-choice");
+        if (!choice) return;
+        var head = part.querySelector("h1");
+        if (head) head.insertAdjacentElement("afterend", choice);
+        else part.insertAdjacentElement("afterbegin", choice);
+      });
       var signSave = box.querySelector("#save-signin");
       if (signSave && signSave.textContent.indexOf("correction") < 0) signSave.textContent = "Save who came";
       var signNote = box.querySelector("#part-signin .sheet-choice p");
