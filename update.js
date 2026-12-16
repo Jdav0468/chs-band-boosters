@@ -12,7 +12,7 @@
   function decode64(b64) {
     return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ""))));
   }
-  var view = location.hash === "#calendar" ? "calendar" : location.hash === "#tabs" ? "tabs" : "home";
+  var view = location.hash === "#calendar" ? "calendar" : location.hash === "#tabs" ? "tabs" : location.hash === "#facebook" ? "facebook" : "home";
   var pickedDay = "";
   var shownMonth = -1;
 
@@ -745,7 +745,7 @@
     return '<div class="cal">' + cells + "</div>";
   }
   function tabs() {
-    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["parents", "Parents"], ["fund", "Fundraising"], ["contact", "Contacts"], ["tabs", "Add a tab"]];
+    var names = [["calendar", "Calendar"], ["home", "Home"], ["news", "Announcements"], ["parents", "Parents"], ["fund", "Fundraising"], ["facebook", "Facebook"], ["contact", "Contacts"], ["tabs", "Add a tab"]];
     return '<div class="page-picks">' + names.map(function (pair) {
       return '<button type="button" class="pick' + (view === pair[0] ? " on" : "") + '" data-view="' + pair[0] + '">' + pair[1] + "</button>";
     }).join("") + "</div>";
@@ -790,8 +790,7 @@
       body = copyBox([
         ["marching", "Marching band season. What to bring, shoes, and physicals. Clear it only if that box should come off the page.", 5],
         ["marchingMusic", "Marching music link. Leave this empty until the new music is ready. Then paste the link.", 1],
-        ["year", "What happens in band. Write it for a parent who is new. One idea in each paragraph. Dates belong on the calendar.", 8],
-        ["facebookNote", "The words after Join the parent Facebook group", 2]
+        ["year", "What happens in band. Write it for a parent who is new. One idea in each paragraph. Dates belong on the calendar.", 8]
       ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order. The director email at the end of marching season follows the first director on Contacts.</p><div class="grid cards">' +
         (data.panels || []).filter(function (item) {
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
@@ -801,9 +800,14 @@
       body = '<p class="preview-note">This adds a new name at the top, next to Calendar and Parents. Parents tap it and read the words you type. Use it for a trip, or anything else that needs its own page. Type the name, type the words, then tap Save and publish. Uncheck Show this tab to hide it. Take this off when the page is finished.</p><div class="grid cards">' +
         (data.tabs || []).map(function (item) { return liveCard(item, "tab"); }).join("") +
         '<article class="card live add-card" data-kind="tab" data-id="new"><p class="preview-note">Add a tab</p><label><span class="where">Name at the top</span><h3 contenteditable="true">Type the name</h3></label><label><span class="where">Details</span><p class="body" contenteditable="true">Type the details</p></label><label>Link, if this page should also open another site<input class="f-link" value=""></label><label>Words on that link<input class="f-label" value=""></label><label class="check"><input class="f-show" type="checkbox" checked> Show this tab</label></article></div>';
+    } else if (view === "facebook") {
+      body = '<p class="preview-note">This is the Facebook button in the menu and at the bottom of each page. Paste a new link if the group changes. The words show after Join the parent Facebook group on the Parents page. Then tap Save and publish.</p>' +
+        copyBox([
+          ["facebookUrl", "Facebook link. It has to start with https://", 1],
+          ["facebookNote", "The words after Join the parent Facebook group", 2]
+        ]);
     } else if (view === "contact") {
       body = copyBox([
-        ["facebookUrl", "Facebook link", 1],
         ["schoolName", "School name", 1],
         ["schoolAddress", "School address. One line for the street, the next line for the city.", 3],
         ["schoolUrl", "School website", 1],
@@ -1278,7 +1282,7 @@
     if (pick) {
       harvest();
       view = pick.getAttribute("data-view");
-      var nextHash = view === "calendar" ? "#calendar" : view === "tabs" ? "#tabs" : "";
+      var nextHash = view === "calendar" ? "#calendar" : view === "tabs" ? "#tabs" : view === "facebook" ? "#facebook" : "";
       history.replaceState(null, "", location.pathname + location.search + nextHash);
       draw();
       return;
