@@ -612,7 +612,7 @@
     (data.news || []).forEach(function (item) { consider(item.cal); });
     (data.fundraisers || []).forEach(function (item) { consider(item.cal); });
     var dates = Object.keys(keys).sort().slice(0, 8);
-    if (!dates.length) return '<section class="key-box"><h2>Change a date</h2><p>No band dates are left. Add one below.</p></section>';
+    if (!dates.length) return '<section class="key-box"><h2>Change a date</h2><p>No band dates are left. Add one above.</p></section>';
     var buttons = dates.map(function (key) {
       var line = keys[key].map(function (item) {
         var bits = [item.show];
@@ -776,7 +776,8 @@
       ]) + '<p class="preview-note">Announcements come from the calendar. Tap Calendar to change a date. These boxes are the words under the announcements.</p><div class="grid cards">' +
         (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
     } else if (view === "news") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
+      body = '<p class="preview-note">Add something new is at the top. Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
+        blankCard("news") +
         (data.news || []).slice().sort(function (a, b) {
           var da = isoOf(a);
           var db = isoOf(b);
@@ -784,10 +785,11 @@
           if (da && !db) return -1;
           if (!da && db) return 1;
           return 0;
-        }).map(function (item) { return liveCard(item, "news"); }).join("") + blankCard("news") + "</div>";
+        }).map(function (item) { return liveCard(item, "news"); }).join("") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Pick the date. After that date, it moves under Already happened. Add a picture on the fundraiser if you have a logo or a flyer.</p><div class="grid cards">' +
-        (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + blankCard("fund") + "</div>";
+      body = '<p class="preview-note">Add a fundraiser is at the top. Pick the date. After that date, it moves under Already happened. Add a picture on the fundraiser if you have a logo or a flyer.</p><div class="grid cards">' +
+        blankCard("fund") +
+        (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + "</div>";
     } else if (view === "store") {
       body = '<p class="preview-note">These boxes are the Store page. Add something new is at the top. Open or close the store, then tap Save and publish.</p><div class="grid cards">' +
         blankCard("store") +
@@ -820,16 +822,16 @@
         ["boardNote", "The note under the board", 2],
         ["directorNote", "Extra words under the directors. The site already names the first director and their email. Leave this blank unless parents need another sentence.", 3]
       ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then tap Save and publish.</p><h2>Boosters email</h2><div class="grid cards">' +
-        (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") +
-        '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article></div>' +
+        '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article>' +
+        (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") + "</div>" +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
-        (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") +
-        '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article></div>' +
+        '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article>' +
+        (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") + "</div>" +
         '<h2 class="section">Band directors</h2><p class="preview-note">The first director is who parents are told to email about the music, and on the line about same-day changes. Keep the lead director first.</p><div class="grid cards">' +
-        (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") +
-        '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article></div>';
+        '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article>' +
+        (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") + "</div>";
     } else {
-      body = '<p class="preview-note">Tap a date in the list, or fill in Add an event. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + quickAddBox() + calendarBoard() + laterBox();
+      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
     }
     var storeBox = document.getElementById("store-switch");
     var lastChange = document.getElementById("last-change");
