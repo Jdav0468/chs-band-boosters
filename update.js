@@ -294,7 +294,7 @@
         : "";
       return '<article class="card live" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' +
         '<label>Name<h3 contenteditable="true">' + esc(item.name) + "</h3></label>" +
-        '<label>Job<p class="body" contenteditable="true">' + esc(item.role) + "</p></label>" + mail + moves() + "</article>";
+        '<label>Title. Leave this blank unless you need one.<p class="body" contenteditable="true">' + esc(item.role) + "</p></label>" + mail + moves() + "</article>";
     }
     if (kind === "panel") {
       var link = item.id === "month" ? "" : '<label><span class="where">Link, if you have one</span><input class="f-link" value="' + esc(item.link || "") + '"></label>';
@@ -325,7 +325,11 @@
     }
     var day = kind === "note" || kind === "panel" || kind === "homenote" ? "" : '<label><span class="where">Date</span><input class="f-date" type="date"></label><p class="date-shown">Pick a day. If it is not one day, type the words.</p><label><span class="where">Words, if this is not one day</span><input class="f-words" value=""></label><p class="kicker" hidden></p>';
     var picture = kind === "fund" ? fundPicture({}) : "";
-    var hint = kind === "fund" ? "Add a fundraiser" : (kind === "homenote" ? "Add a note. This is not a date." : "Add something new");
+    var hint = kind === "fund" ? "Add a fundraiser. Pick the date, type the name, then tap Save and publish."
+      : kind === "homenote" ? "Add a short note at the bottom of the home page. This is not a date. Dates go on Calendar."
+      : kind === "panel" ? "Add a section on the Parents page, like a sign-up link."
+      : kind === "note" ? "Add a dated note on the Parents page. Leave this if you do not need one."
+      : "Add something new. Type it, then tap Save and publish.";
     return '<article class="card live add-card" data-kind="' + kind + '" data-id="new">' +
       '<p class="preview-note">' + hint + "</p>" + day +
       '<label><span class="where">Title</span><h3 contenteditable="true">Type what shows here</h3></label>' +
@@ -771,11 +775,11 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = copyBox([
+      body = '<p class="preview-note">This is the home page. Change the writing here. Do not type dates here. Tap Calendar to change a date. Then tap Save and publish.</p>' + copyBox([
         ["tagline", "The small line under CHS Band Boosters", 1],
-        ["about", "The words under the menu on the home page. The first paragraph is the opening line. After that, each box needs a title on the first line, then the words. Start a line with a dash to make a list. Leave a blank line between boxes.", 8]
-      ]) + '<p class="preview-note">The dates on the home page come from the calendar. Tap Calendar to change a date.</p><div class="grid cards">' +
-        (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + blankCard("homenote") + "</div>";
+        ["about", "Home page writing", 8]
+      ]) + '<p class="preview-note">How to type the home writing. The first paragraph is the opening. Leave a blank line. Type a title, then the words under it. For a list, start each line with a dash. Leave a blank line before the next title.</p><div class="grid cards">' +
+        blankCard("homenote") + (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Add something new is at the top. Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
         blankCard("news") +
@@ -788,29 +792,31 @@
           return 0;
         }).map(function (item) { return liveCard(item, "news"); }).join("") + "</div>";
     } else if (view === "fund") {
-      body = '<p class="preview-note">Add a fundraiser is at the top. Pick the date. After that date, it moves under Already happened. Add a picture on the fundraiser if you have a logo or a flyer.</p><div class="grid cards">' +
+      body = '<p class="preview-note">This is the Fundraising page. Add a fundraiser at the top. Pick the date. After that date, it moves under Already happened. Add a picture if you have a logo or a flyer. Then tap Save and publish.</p><div class="grid cards">' +
         blankCard("fund") +
         (data.fundraisers || []).map(function (item) { return liveCard(item, "fund"); }).join("") + "</div>";
     } else if (view === "store") {
-      body = '<p class="preview-note">These boxes are the Store page. Add something new is at the top. Open or close the store, then tap Save and publish.</p><div class="grid cards">' +
+      body = '<p class="preview-note">This is the Store page. Use the box above to open or close the store and set the fees. The cards are the words on the Store page. Then tap Save and publish.</p><div class="grid cards">' +
         blankCard("store") +
         (data.storeItems || []).map(function (item) { return liveCard(item, "store"); }).join("") + "</div>";
     } else if (view === "parents") {
-      body = copyBox([
+      body = '<p class="preview-note">This is the Parents page. The big boxes are the long writing. The cards are the smaller sections, like a sign-up link. Change the words, then tap Save and publish. After an event, replace the sign-up link with the next one.</p>' + copyBox([
         ["marching", "Marching band season. What to bring, shoes, and physicals. Clear it only if that box should come off the page.", 5],
         ["marchingMusic", "Marching music link. Leave this empty until the new music is ready. Then paste the link.", 1],
         ["year", "What happens in band. Write it for a parent who is new. One idea in each paragraph. Dates belong on the calendar.", 8]
-      ]) + '<p class="preview-note">After an event, replace the sign-up link with the next one. These boxes are the Parents page. Move them to change the order. The director email at the end of marching season follows the first director on Contacts.</p><div class="grid cards">' +
+      ]) + '<div class="grid cards">' +
+        blankCard("panel") +
         (data.panels || []).filter(function (item) {
           return item.id !== "store" && item.id !== "membership" && item.id !== "month" && item.id !== "facebook" && item.id !== "calendar";
-        }).map(function (item) { return liveCard(item, "panel"); }).join("") + blankCard("panel") +
-        (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + blankCard("note") + "</div>";
+        }).map(function (item) { return liveCard(item, "panel"); }).join("") +
+        blankCard("note") +
+        (data.notes || []).map(function (item) { return liveCard(item, "note"); }).join("") + "</div>";
     } else if (view === "tabs") {
-      body = '<p class="preview-note">This adds a new name at the top, next to Calendar and Parents. Parents tap it and read the words you type. Use it for a trip, or anything else that needs its own page. Type the name, type the words, then tap Save and publish. Uncheck Show this tab to hide it. Take this off when the page is finished.</p><div class="grid cards">' +
+      body = '<p class="preview-note">You do not need this for a normal change. This adds a new name at the top of the site, next to Calendar and Parents. Type the name and the words, then tap Save and publish. Uncheck Show this tab to hide it.</p><div class="grid cards">' +
         (data.tabs || []).map(function (item) { return liveCard(item, "tab"); }).join("") +
         '<article class="card live add-card" data-kind="tab" data-id="new"><p class="preview-note">Add a tab</p><label><span class="where">Name at the top</span><h3 contenteditable="true">Type the name</h3></label><label><span class="where">Details</span><p class="body" contenteditable="true">Type the details</p></label><label>Link, if this page should also open another site<input class="f-link" value=""></label><label>Words on that link<input class="f-label" value=""></label><label class="check"><input class="f-show" type="checkbox" checked> Show this tab</label></article></div>';
     } else if (view === "facebook") {
-      body = '<p class="preview-note">This is the Facebook button in the menu and at the bottom of each page. Paste a new link if the group changes. The words show after Join the parent Facebook group on the Parents page. Then tap Save and publish.</p>' +
+      body = '<p class="preview-note">This is the Facebook button in the menu and at the bottom of each page. Paste a new link only if the group changes. The words show after Join the parent Facebook group on the Parents page. Then tap Save and publish.</p>' +
         copyBox([
           ["facebookUrl", "Facebook link. It has to start with https://", 1],
           ["facebookNote", "The words after Join the parent Facebook group", 2]
@@ -822,17 +828,17 @@
         ["schoolUrl", "School website", 1],
         ["boardNote", "The note under the board", 2],
         ["directorNote", "Extra words under the directors. The site already names the first director and their email. Leave this blank unless parents need another sentence.", 3]
-      ]) + '<p class="preview-note">These names are on the Contacts page. Change a name, a job, or the order, then tap Save and publish.</p><h2>Boosters email</h2><div class="grid cards">' +
+      ]) + '<p class="preview-note">This is the Contacts page. Change a name or an email, or add someone at the top of that list. Then tap Save and publish. Do not list every school a director teaches. Leave Title blank unless you need one. The first director is who people are told to email about the music.</p><h2>Boosters email</h2><div class="grid cards">' +
         '<article class="card live add-card" data-kind="email" data-id="new"><p class="preview-note">Add an email</p><label>Who it is for<h3 contenteditable="true">Boosters</h3></label><label>Email address<input class="f-link" value=""></label></article>' +
         (data.emails || []).map(function (item) { return liveCard(item, "email"); }).join("") + "</div>" +
         '<h2 class="section">Board and committees</h2><div class="grid cards">' +
         '<article class="card live add-card" data-kind="person" data-id="new"><p class="preview-note">Add a person</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label></article>' +
         (data.people || []).map(function (item) { return liveCard(item, "person"); }).join("") + "</div>" +
-        '<h2 class="section">Band directors</h2><p class="preview-note">The first director is who parents are told to email about the music, and on the line about same-day changes. Keep the lead director first.</p><div class="grid cards">' +
-        '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Job<p class="body" contenteditable="true">Type the job</p></label><label>School email<input class="f-link" value=""></label></article>' +
+        '<h2 class="section">Band directors</h2><div class="grid cards">' +
+        '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director. Keep the lead director first.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Title. Leave this blank unless you need one.<p class="body" contenteditable="true"></p></label><label>School email<input class="f-link" value=""></label></article>' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") + "</div>";
     } else {
-      body = quickAddBox() + '<p class="preview-note">Tap a date in the list to change one. Blue days on the month are band. Gold days are school. You do not have to put the dates in order. The site sorts them by the date. The home page does the same. What is coming next shows first. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
+      body = quickAddBox() + '<p class="preview-note">This is the calendar. Add an event at the top, or tap a date to change one. You do not have to put the dates in order. The site sorts them. The home page shows what is coming next. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
     }
     var storeBox = document.getElementById("store-switch");
     var lastChange = document.getElementById("last-change");
