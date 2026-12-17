@@ -24,6 +24,7 @@
     #papers .find-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 10px; }
     #papers .find-row p { margin: 0; flex: 1; min-width: 12rem; }
     #papers button.jump, #papers a.find-link { min-height: 44px; border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
+    #papers [data-parked="later"] { display: none !important; }
     #papers .doc-sheet { max-width: 760px; color: #111; }
     #papers .doc-org { text-align: center; font-weight: 700; font-size: 26px; margin: 0; color: #111; }
     #papers .doc-addr { text-align: center; font-size: 14px; margin: 2px 0 8px; color: #111; }
@@ -397,6 +398,64 @@
       });
       return html;
     }
+    function parkLaterPapers(box) {
+      ["sponsor", "irs", "trip"].forEach(function (id) {
+        box.querySelectorAll('.sheet-nav button[data-sheet="' + id + '"]').forEach(function (button) {
+          button.hidden = true;
+          button.setAttribute("data-parked", "later");
+        });
+        var article = box.querySelector("#sheet-" + id);
+        if (article) {
+          article.hidden = true;
+          article.setAttribute("data-parked", "later");
+        }
+        box.querySelectorAll('.jump[data-go="' + id + '"]').forEach(function (button) {
+          var row = button.closest(".find-row") || button;
+          row.hidden = true;
+          row.setAttribute("data-parked", "later");
+        });
+      });
+      var hand = box.querySelector("#sheet-handoff");
+      if (!hand) return;
+      var lines = [
+        "We do not have 501(c)(3) status yet. That can be added later.",
+        "We do not have the 501(c)(3) letter yet.",
+        "The 501(c)(3) letter is not here yet.",
+        "His firm can file the yearly IRS form after the 501(c)(3) letter is here.",
+        "He can file the yearly IRS form after the 501(c)(3) letter is here.",
+        "A change of officers is not a reason to apply again.",
+        "Add the 501(c)(3) letter when it is here.",
+        "Not here yet. Add it later.",
+        "Do not apply to the IRS again when the officers change.",
+        "His firm files the yearly IRS form.",
+        "He files the yearly IRS form.",
+        ", and the IRS letter"
+      ];
+      hand.querySelectorAll("p, li, td").forEach(function (el) {
+        if (el.closest("[data-parked='later']")) return;
+        var html = el.innerHTML;
+        lines.forEach(function (line) {
+          if (html.indexOf(line) >= 0) html = html.split(line).join('<span data-parked="later">' + line + "</span>");
+        });
+        if (html !== el.innerHTML) el.innerHTML = html;
+        var shown = el.cloneNode(true);
+        shown.querySelectorAll("[data-parked]").forEach(function (node) { node.remove(); });
+        var left = (shown.textContent || "").replace(/[\s.,;]+/g, "");
+        if (!left) {
+          var row = el.closest("tr") || el;
+          row.hidden = true;
+          row.setAttribute("data-parked", "later");
+        }
+      });
+      hand.querySelectorAll("tr").forEach(function (row) {
+        var label = row.querySelector("td");
+        var name = label ? (label.textContent || "").replace(/\s+/g, " ").trim() : "";
+        if (name === "IRS letter" || name === "501(c)(3) letter") {
+          row.hidden = true;
+          row.setAttribute("data-parked", "later");
+        }
+      });
+    }
     function show(html) {
       html = notACharityYet(renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html)))));
       document.getElementById("gate").hidden = true;
@@ -475,13 +534,14 @@
         EditorLog.fillBox();
         EditorLog.show();
       }
+      parkLaterPapers(box);
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
           var passwordTab = button.getAttribute("data-sheet") === "password";
           buttons.forEach(function (item) { item.setAttribute("aria-current", item === button ? "true" : "false"); });
           box.querySelectorAll("article").forEach(function (article) {
-            article.hidden = passwordTab || article.id !== "sheet-" + button.getAttribute("data-sheet");
+            article.hidden = passwordTab || article.getAttribute("data-parked") === "later" || article.id !== "sheet-" + button.getAttribute("data-sheet");
           });
           var pwBox = document.getElementById("change-pw");
           if (pwBox) pwBox.hidden = !passwordTab;
@@ -498,7 +558,11 @@
           if (passwordTab) document.title = "Change password";
         });
       });
-      if (buttons[0]) buttons[0].setAttribute("aria-current", "true");
+      var openTab = null;
+      buttons.forEach(function (button) {
+        if (!openTab && !button.hidden && button.getAttribute("data-parked") !== "later") openTab = button;
+      });
+      if (openTab) openTab.click();
       box.querySelectorAll(".folder-nav button").forEach(function (button) {
         button.addEventListener("click", function () {
           var folder = button.closest("article");
