@@ -458,6 +458,25 @@
         }
       });
     }
+    function showSaveSteps(box) {
+      var hand = box.querySelector("#sheet-handoff");
+      if (!hand || hand.querySelector("#how-to-save")) return;
+      var block = document.createElement("section");
+      block.id = "how-to-save";
+      block.innerHTML = "<h2>How to change the website</h2>"
+        + "<p>A committee member uses the website password. A director uses the director password. A new person does not use GitHub.</p>"
+        + "<ol class=\"steps\">"
+        + "<li>Open centralbandboosters.org/update</li>"
+        + "<li>Type your name and the password. The passwords are on the Logins sheet.</li>"
+        + "<li>Tap the page you want to change. Change the words.</li>"
+        + "<li>Tap Save and publish. It shows on the site in about a minute.</li>"
+        + "</ol>"
+        + "<p>To change a password, use Change password on this page. Tell the other officers in person. Do not email a password.</p>"
+        + "<p>If Save and publish stops working for everyone, one officer replaces the private key. It is in Netlify, on the project chs-band-save, under the name BAND_GITHUB_TOKEN. Sign in there with the boosters account. Make a new GitHub token with no expiration and public_repo checked, and put it in that spot. Do not write the key on this sheet. Do not email it.</p>";
+      var head = hand.querySelector("h1");
+      if (head) head.insertAdjacentElement("afterend", block);
+      else hand.insertAdjacentElement("afterbegin", block);
+    }
     function show(html) {
       html = notACharityYet(renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html)))));
       document.getElementById("gate").hidden = true;
@@ -537,6 +556,7 @@
         EditorLog.show();
       }
       parkLaterPapers(box);
+      showSaveSteps(box);
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
