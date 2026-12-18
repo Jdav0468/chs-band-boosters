@@ -852,6 +852,15 @@ DESCRIPTION:5:30 PM in the band room.
 URL:https://centralbandboosters.org/calendar.html?d=2027-01-11
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-16-chs-band-four-state-bands@centralbandboosters.org
+DTSTAMP:20261218T112700Z
+DTSTART;TZID=America/Chicago:20270116T080000
+DTEND;TZID=America/Chicago:20270116T170000
+SUMMARY:CHS Band: Four-State Bands
+LOCATION:Northwest Missouri State
+URL:https://centralbandboosters.org/calendar.html?d=2027-01-16
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-18-school-no-school@centralbandboosters.org
 DTSTAMP:20261213T112736Z
 DTSTART;VALUE=DATE:20270118
