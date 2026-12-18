@@ -146,6 +146,7 @@
         <li>Type the website password. A director may use the director password.</li>
         <li>Click Log in.</li>
       </ol>
+      <p>GitHub keeps the website files. You do not sign in there to change a page or a date. The password on this page is enough. One officer uses GitHub only if Save stops working for everyone.</p>
       <label>Your name
         <input id="editor-name" autocomplete="name">
       </label>
@@ -201,20 +202,8 @@
     </section>
     <p id="paper-status" class="status no-print"></p>
     <section class="key-box no-print" id="doc-key" hidden>
-      <h2>One time on this phone or computer</h2>
-      <p>Each person who will change the site does this once, on their own phone or computer. Use your own GitHub account and your own name. Do not use the CHS boosters account, and do not share someone else's letters.</p>
-      <p>A current officer adds you first. On GitHub, open the band repository, then Settings, then Collaborators, then Add people. They use the email on your GitHub account. You accept that invite. If you leave the committee, they remove you there. Your letters stop working. Everyone else can still save. People who only read the site do not need this.</p>
-      <p>After the letters are saved on this phone, it only needs the password.</p>
-      <ol class="steps">
-        <li>Leave this page open. Click <b>Open the GitHub page</b>. Sign in or sign up with your own name and your own email. Do not use the CHS boosters account.</li>
-        <li>In the Note box, type your name. For Expiration, choose <b>No expiration</b>. If that is not there, pick the longest time.</li>
-        <li>Make sure <b>public_repo</b> is checked. Leave the other boxes alone. Click the green <b>Generate token</b> button.</li>
-        <li>Copy the letters that start with <b>ghp_</b>. GitHub shows them only once.</li>
-        <li>Come back to this page. Paste the letters in the box below.</li>
-        <li>Press Enter. Or click the same button you clicked before. That finishes the save.</li>
-      </ol>
-      <p>These letters are not the website password. Do not email them, and do not put them on Facebook.</p>
-      <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noopener">Open the GitHub page</a></p>
+      <h2>GitHub</h2>
+      <p>GitHub keeps the website files. You do not sign in there to change a page or a date. The password on this page is enough. One officer uses GitHub only if Save stops working for everyone.</p>
       <label>Paste the letters here
         <input id="doc-token" type="password" autocomplete="off">
       </label>
@@ -517,7 +506,10 @@
         var line = (li.textContent || "").replace(/\s+/g, " ").trim();
         if (line.indexOf("You do not have to open GitHub again") >= 0) li.remove();
       });
-      var note = "<p>You do not use GitHub to save a date or a page. Type your name and the website password, then click Save. A director may use the director password. The passwords are on the Logins sheet. The site updates in about a minute.</p>";
+      var note = "<p>Type your name and the website password, then click Save. A director may use the director password. The passwords are on the Logins sheet. The site updates in about a minute.</p>";
+      box.querySelectorAll("p").forEach(function (p) {
+        if ((p.textContent || "").indexOf("You do not use GitHub to save a date") >= 0) p.outerHTML = note;
+      });
       var existing = box.querySelector("[data-save-clear]");
       if (existing) {
         existing.innerHTML = note;
@@ -1271,7 +1263,7 @@
           if (openBtn) openBtn.setAttribute("data-name", withExt(title, "text/html"));
         }
         if (clearForm) clearForm();
-        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click the same save button again." });
+        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Check the password, then click the same save button again." });
         if (!ok) {
           if (!fixing) {
             var added = folder.querySelector('.kept-file[data-id="' + id + '"]');
@@ -1279,7 +1271,7 @@
             delete pendingDocs[id];
           }
           var keyBox = document.getElementById("doc-key");
-          if (keyBox && !keyBox.hidden) sayPaper("Follow the steps, paste the letters, then click the same save button again.", true);
+          if (keyBox && !keyBox.hidden) sayPaper("Check the password, then click the same save button again.", true);
           else sayPaper("It did not save. What you typed is still here. Click the save button again.", true);
           return "restore";
         }
@@ -1470,7 +1462,7 @@
         return;
       }
       addLibraryFile(folder, id, date + " minutes", "text/html");
-      var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save this meeting again." });
+      var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Check the password, then click Save this meeting again." });
       if (!ok) {
         var block = folder.querySelector('.kept-file[data-id="' + id + '"]');
         if (block) block.remove();
@@ -1866,7 +1858,7 @@
         var id = newDocId();
         pendingDocs[id] = await sealFile(bytes, storedType);
         addLibraryFile(root, id, name, storedType);
-        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Upload a handwritten sheet again." });
+        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Check the password, then click Upload a handwritten sheet again." });
         if (!ok) return;
         sayPaper("Saved the handwritten sheet under Files, on " + where + ".");
       } catch (err) {
@@ -1916,7 +1908,7 @@
         document.getElementById("doc-title").value = "";
         var heading = root.querySelector("h1");
         var where = heading ? heading.textContent : "Files";
-        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save document." });
+        var ok = await savePapers({ quiet: true, again: "This phone has not saved before. Check the password, then click Save document." });
         if (!ok) return;
         sayPaper("Saved under " + where + ".");
       } catch (err) {
@@ -1949,7 +1941,7 @@
       if (remove) {
         var block = remove.closest(".kept-file");
         if (block) block.remove();
-        savePapers({ quiet: true, again: "This phone has not saved before. Follow the steps, paste the letters, then click Save document." }).then(function (ok) {
+        savePapers({ quiet: true, again: "This phone has not saved before. Check the password, then click Save document." }).then(function (ok) {
           if (ok) sayPaper("Removed. It is no longer stored.");
         });
         return;
