@@ -517,7 +517,10 @@
         var line = (li.textContent || "").replace(/\s+/g, " ").trim();
         if (line.indexOf("You do not have to open GitHub again") >= 0) li.remove();
       });
-      var note = "<p>You do not use GitHub to save a date or a page. Type your name and the website password, then click Save. A director may use the director password. The passwords are on the Logins sheet. The site updates in about a minute.</p>";
+      var note = "<p>Type your name and the website password, then click Save. A director may use the director password. The passwords are on the Logins sheet. The site updates in about a minute.</p>";
+      box.querySelectorAll("p").forEach(function (p) {
+        if ((p.textContent || "").indexOf("You do not use GitHub to save a date") >= 0) p.outerHTML = note;
+      });
       var existing = box.querySelector("[data-save-clear]");
       if (existing) {
         existing.innerHTML = note;
