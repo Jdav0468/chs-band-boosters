@@ -1156,7 +1156,7 @@
     if (!current.ok) {
       localStorage.removeItem(KEY);
       document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
+      say("Those letters did not work. Do the steps above your name, then tap Save and publish again.", true);
       return;
     }
     var file = await current.json();
@@ -1210,7 +1210,7 @@
       if (saved.status === 401) {
         localStorage.removeItem(KEY);
         document.getElementById("key-setup").hidden = false;
-        say("Those letters did not work. Do the steps under the button, then tap Save and publish again.", true);
+        say("Those letters did not work. Do the steps above your name, then tap Save and publish again.", true);
       } else if (saved.status === 422 || saved.status === 409) {
         say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
       } else {
