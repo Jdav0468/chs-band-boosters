@@ -51,7 +51,7 @@ Open the Update page, type your name and the password, then tap Save and publish
 
 One officer does these steps. Do not email the letters. Do not write them in this file.
 
-1. Sign in to GitHub with the boosters account.
+1. Sign in to GitHub with the boosters account. The username is chsbandboosters. There is no separate GitHub password. Click Continue with Google and choose boosterscentralband@gmail.com. That Google password is on the Logins sheet.
 2. Open the new token page: https://github.com/settings/tokens/new?scopes=public_repo&description=Band%20site%20save
 3. In the note, type Band site save. For expiration, choose No expiration. Leave public_repo checked. Click Generate token.
 4. Copy the letters. They start with ghp_. GitHub shows them only once.

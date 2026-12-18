@@ -656,13 +656,18 @@ body.easy .save-bar label { display: block; max-width: 28rem; margin: 0 0 10px; 
 body.easy .save-bar .gold-btn { margin: 0; min-height: 48px; }
 body.easy .save-bar input { font-size: 16px; min-height: 44px; width: 100%; }
 body.easy .save-bar .status { margin: 10px 0 0; }
-body.easy .key-box input,
 body.easy .key-box textarea,
 body.easy .card.live textarea {
   font-size: 18px;
   line-height: 1.45;
   min-height: 9em;
   resize: vertical;
+}
+body.easy .key-box input,
+body.easy .key-box select {
+  min-height: 48px;
+  max-width: 24rem;
+  resize: none;
 }
 body.easy .about-prose { min-height: 12em; }
 body.easy .about-list { min-height: 5em; }

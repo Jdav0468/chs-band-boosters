@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Committee · CHS Band Boosters</title>
-  <link rel="stylesheet" href="styles.css?v=88">
+  <link rel="stylesheet" href="styles.css?v=93">
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
@@ -477,7 +477,7 @@
         + "<h2>If Save and publish stops for everyone</h2>"
         + "<p>One officer does these steps. Do not email the letters. Do not write them on this sheet.</p>"
         + "<ol class=\"steps\">"
-        + "<li>Sign in to GitHub with the boosters account.</li>"
+        + "<li>Sign in to GitHub with the boosters account. The username is chsbandboosters. There is no separate GitHub password. Click Continue with Google and choose boosterscentralband@gmail.com. That Google password is on the Logins sheet.</li>"
         + "<li>Open <a href=\"https://github.com/settings/tokens/new?scopes=public_repo&description=Band%20site%20save\">the new token page</a>. In the note, type Band site save. For expiration, choose No expiration. Leave public_repo checked. Click Generate token.</li>"
         + "<li>Copy the letters. They start with ghp_. GitHub shows them only once.</li>"
         + "<li>Sign in to <a href=\"https://app.netlify.com/projects/chs-band-save\">Netlify</a> with the boosters account. Open the site named chs-band-save.</li>"
@@ -488,6 +488,54 @@
       var head = hand.querySelector("h1");
       if (head) head.insertAdjacentElement("afterend", block);
       else hand.insertAdjacentElement("afterbegin", block);
+    }
+    function clarifyFirstSave(box) {
+      if (box.querySelector("[data-save-clear]")) return;
+      var start = null;
+      var nodes = box.querySelectorAll("h1, h2, h3, h4, p");
+      var i;
+      for (i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.closest("#how-to-save")) continue;
+        var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (text.length > 140) continue;
+        if (text.indexOf("The first time this phone or computer saves") >= 0) {
+          start = el;
+          break;
+        }
+      }
+      if (!start) return;
+      if (start.tagName === "P" || start.tagName === "H1" || start.tagName === "H2" || start.tagName === "H3" || start.tagName === "H4") {
+        start.textContent = start.textContent.replace(/The first time this phone or computer saves/, "Saving on a new phone or computer");
+      }
+      var next = start.nextElementSibling;
+      while (next) {
+        var line = (next.textContent || "").replace(/\s+/g, " ").trim();
+        if (line.length < 80 && line.indexOf("After you save") >= 0) break;
+        var drop = next;
+        next = next.nextElementSibling;
+        drop.remove();
+      }
+      var block = document.createElement("div");
+      block.setAttribute("data-save-clear", "1");
+      block.innerHTML = "<p>You do not use GitHub to save a date or a page. Type your name and the website password, then click Save. A director may use the director password. The passwords are on the Logins sheet. The site updates in about a minute.</p>"
+        + "<p>GitHub is only the account that holds the website files.</p>"
+        + "<ul>"
+        + "<li>The username is chsbandboosters.</li>"
+        + "<li>There is no separate GitHub password. Click Continue with Google and choose boosterscentralband@gmail.com. That Google password is on the Logins sheet.</li>"
+        + "<li>A new person does not sign in there to change the site.</li>"
+        + "</ul>"
+        + "<p>One officer signs in there only if Save stops working for everyone. Do not email the letters, and do not write them on this sheet.</p>"
+        + "<ol class=\"steps\">"
+        + "<li>Sign in to GitHub as chsbandboosters, using the Google account above.</li>"
+        + "<li>Open <a href=\"https://github.com/settings/tokens/new?scopes=public_repo&description=Band%20site%20save\">the new token page</a>. In the note, type Band site save. For expiration, choose No expiration. Leave public_repo checked. Click Generate token.</li>"
+        + "<li>Copy the letters. They start with ghp_. GitHub shows them only once.</li>"
+        + "<li>Sign in to <a href=\"https://app.netlify.com/projects/chs-band-save\">Netlify</a> with that same Google account. Open the site named chs-band-save.</li>"
+        + "<li>Open Environment variables. Find BAND_GITHUB_TOKEN. Replace the old letters with the new ones and save.</li>"
+        + "<li>Open Deploys, then Trigger deploy, then Deploy site.</li>"
+        + "<li>Come back to this site and click Save again.</li>"
+        + "</ol>";
+      start.insertAdjacentElement("afterend", block);
     }
     function show(html) {
       html = notACharityYet(renameFindTab(meetingSignInWords(labelTripHtml(tripSavedWords(html)))));
@@ -569,6 +617,7 @@
       }
       parkLaterPapers(box);
       showSaveSteps(box);
+      clarifyFirstSave(box);
       var buttons = box.querySelectorAll(".sheet-nav button");
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
