@@ -664,8 +664,8 @@ body.easy .card.live textarea {
   min-height: 9em;
   resize: vertical;
 }
-body.easy .about-prose,
-body.easy .about-list { min-height: 12em; }
+body.easy .about-prose { min-height: 12em; }
+body.easy .about-list { min-height: 5em; }
 body.easy .day-remove,
 body.easy .upcoming-list button { min-height: 44px; }
 body.easy .day-remove {

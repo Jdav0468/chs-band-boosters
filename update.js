@@ -917,7 +917,7 @@
   function bindDrag() {
     var dragged = null;
     document.querySelectorAll("#preview article.live").forEach(function (card) {
-      if (card.getAttribute("data-id") === "new") return;
+      if (card.getAttribute("data-id") === "new" || card.hasAttribute("data-about-box")) return;
       var bar = document.createElement("p");
       bar.className = "drag-bar";
       bar.textContent = "Drag to move";
