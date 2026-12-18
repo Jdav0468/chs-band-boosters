@@ -75,6 +75,8 @@
     document.querySelectorAll("[data-copy]").forEach(function (el) {
       data.copy[el.getAttribute("data-copy")] = el.value.replace(/^\s+|\s+$/g, "");
     });
+    var about = aboutFromDom();
+    if (about !== null) data.copy.about = about;
   }
   function copyBox(fields) {
     data.copy = data.copy || {};
@@ -86,12 +88,65 @@
       return '<label><span class="where">' + esc(field[1]) + '</span><input data-copy="' + field[0] + '" value="' + esc(value) + '"></label>';
     }).join("") + "</section>";
   }
+  function parseAbout(text) {
+    var blocks = String(text || "").split(/\n\n+/).map(function (block) { return block.replace(/^\s+|\s+$/g, ""); }).filter(Boolean);
+    var open = blocks.shift() || "";
+    var boxes = blocks.map(function (block) {
+      var lines = block.split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+      var title = lines.length && !/^[-•]\s+/.test(lines[0]) ? lines.shift() : "";
+      var prose = [];
+      var items = [];
+      lines.forEach(function (line) {
+        if (/^[-•]\s+/.test(line)) items.push(line.replace(/^[-•]\s+/, ""));
+        else prose.push(line);
+      });
+      return { title: title, prose: prose.join(" "), items: items.join("\n") };
+    });
+    return { open: open, boxes: boxes };
+  }
+  function aboutBoxHtml(box) {
+    return '<article class="card live" data-about-box>' +
+      '<label><span class="where">Title</span><input class="about-title" value="' + esc(box.title || "") + '"></label>' +
+      '<label><span class="where">Words</span><textarea class="about-prose" rows="4">' + esc(box.prose || "") + "</textarea></label>" +
+      '<label><span class="where">List. One idea on each line. Leave this empty if there is no list.</span><textarea class="about-list" rows="4">' + esc(box.items || "") + "</textarea></label>" +
+      '<p class="mini"><button type="button" class="text-btn about-remove">Take this box off</button></p></article>';
+  }
+  function aboutEditor() {
+    var parsed = parseAbout((data.copy && data.copy.about) || "");
+    return '<section class="key-box" id="about-boxes">' +
+      '<p class="preview-note">These boxes are the writing on the home page. Change a title or the words. For a list, put one idea on each line.</p>' +
+      '<label><span class="where">Opening line. This is the first paragraph.</span><textarea class="about-open" rows="3">' + esc(parsed.open) + "</textarea></label>" +
+      parsed.boxes.map(aboutBoxHtml).join("") +
+      '<p><button type="button" class="text-btn" id="about-add">Add a box</button></p></section>';
+  }
+  function aboutFromDom() {
+    var root = document.getElementById("about-boxes");
+    if (!root) return null;
+    var openEl = root.querySelector(".about-open");
+    var open = openEl ? openEl.value.replace(/^\s+|\s+$/g, "") : "";
+    var parts = [open || " "];
+    root.querySelectorAll("[data-about-box]").forEach(function (box) {
+      var title = (box.querySelector(".about-title").value || "").trim();
+      var prose = (box.querySelector(".about-prose").value || "").trim();
+      var items = (box.querySelector(".about-list").value || "").split(/\n/).map(function (line) {
+        return line.trim().replace(/^[-•]\s+/, "");
+      }).filter(Boolean);
+      if (!title && !prose && !items.length) return;
+      var chunk = [];
+      if (title) chunk.push(title);
+      if (prose) chunk.push(prose);
+      items.forEach(function (item) { chunk.push("- " + item); });
+      parts.push(chunk.join("\n"));
+    });
+    return parts.join("\n\n");
+  }
   function harvest() {
     readCopy();
     readStoreSwitch();
     readDayEditor();
     document.querySelectorAll("#preview article.live").forEach(function (card) {
       var kind = card.getAttribute("data-kind");
+      if (!kind) return;
       var id = card.getAttribute("data-id");
       var name = listFor(kind);
       if (!data[name]) data[name] = [];
@@ -775,10 +830,9 @@
     var box = document.getElementById("preview");
     var body = "";
     if (view === "home") {
-      body = '<p class="preview-note">This is the home page. Change the writing here. Do not type dates here. Tap Calendar to change a date. Then tap Save and publish.</p>' + copyBox([
-        ["tagline", "The small line under CHS Band Boosters", 1],
-        ["about", "Home page writing", 8]
-      ]) + '<p class="preview-note">How to type the home writing. The first paragraph is the opening. Leave a blank line. Type a title, then the words under it. For a list, start each line with a dash. Leave a blank line before the next title.</p><div class="grid cards">' +
+      body = '<p class="preview-note">This is the home page. Change the writing in the boxes below. Do not type dates here. Tap Calendar to change a date.</p>' + copyBox([
+        ["tagline", "The small line under CHS Band Boosters", 1]
+      ]) + aboutEditor() + '<div class="grid cards">' +
         blankCard("homenote") + (data.homeNotes || []).map(function (item) { return liveCard(item, "homenote"); }).join("") + "</div>";
     } else if (view === "news") {
       body = '<p class="preview-note">Add something new is at the top. Pick the date. After that date, it moves under Already happened. Current ones also show on the home page. Newest date first.</p><div class="grid cards">' +
@@ -1306,6 +1360,16 @@
     }
   });
   document.getElementById("preview").addEventListener("click", function (event) {
+    if (event.target.id === "about-add") {
+      var addRow = event.target.closest("p");
+      if (addRow) addRow.insertAdjacentHTML("beforebegin", aboutBoxHtml({ title: "", prose: "", items: "" }));
+      return;
+    }
+    if (event.target.closest(".about-remove")) {
+      var gone = event.target.closest("[data-about-box]");
+      if (gone) gone.remove();
+      return;
+    }
     var pick = event.target.closest(".pick");
     if (pick) {
       harvest();
