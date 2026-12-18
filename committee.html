@@ -460,8 +460,29 @@
     }
     function showSaveSteps(box) {
       var hand = box.querySelector("#sheet-handoff");
-      if (!hand) return;
-      var old = hand.querySelector("#how-to-save");
+      if (hand) {
+        var oldOnHandoff = hand.querySelector("#how-to-save");
+        if (oldOnHandoff) oldOnHandoff.remove();
+      }
+      var nav = box.querySelector(".sheet-nav");
+      var sheet = box.querySelector("#sheet-website");
+      if (!sheet) {
+        sheet = document.createElement("article");
+        sheet.id = "sheet-website";
+        sheet.hidden = true;
+        sheet.innerHTML = "<h1>Website</h1>";
+        box.appendChild(sheet);
+      }
+      if (nav && !nav.querySelector('[data-sheet="website"]')) {
+        var tab = document.createElement("button");
+        tab.type = "button";
+        tab.textContent = "Website";
+        tab.setAttribute("data-sheet", "website");
+        var passwordTab = nav.querySelector('[data-sheet="password"]');
+        if (passwordTab) nav.insertBefore(tab, passwordTab);
+        else nav.appendChild(tab);
+      }
+      var old = sheet.querySelector("#how-to-save");
       if (old) old.remove();
       var block = document.createElement("section");
       block.id = "how-to-save";
@@ -485,9 +506,9 @@
         + "<li>Open Deploys, then Trigger deploy, then Deploy site. That makes the new letters the ones that save.</li>"
         + "<li>Go back to Update website and tap Save and publish.</li>"
         + "</ol>";
-      var head = hand.querySelector("h1");
+      var head = sheet.querySelector("h1");
       if (head) head.insertAdjacentElement("afterend", block);
-      else hand.insertAdjacentElement("afterbegin", block);
+      else sheet.insertAdjacentElement("afterbegin", block);
     }
     function clarifyFirstSave(box) {
       box.querySelectorAll("li").forEach(function (li) {
