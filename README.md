@@ -47,7 +47,18 @@ Signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising
 
 Open the Update page, type your name and the password, then tap Save and publish. A new person does not use GitHub.
 
-If Save and publish stops working for everyone, one officer replaces the private key. It is in Netlify, on the project chs-band-save, under the name BAND_GITHUB_TOKEN. Sign in there with the boosters account. Make a new GitHub token with no expiration and public_repo checked, and put it in that spot. Do not write the key in this file. Do not email it.
+## If Save and publish stops for everyone
+
+One officer does these steps. Do not email the letters. Do not write them in this file.
+
+1. Sign in to GitHub with the boosters account.
+2. Open the new token page: https://github.com/settings/tokens/new?scopes=public_repo&description=Band%20site%20save
+3. In the note, type Band site save. For expiration, choose No expiration. Leave public_repo checked. Click Generate token.
+4. Copy the letters. They start with ghp_. GitHub shows them only once.
+5. Sign in to Netlify with the boosters account. Open the site named chs-band-save: https://app.netlify.com/projects/chs-band-save
+6. Open Environment variables. Find BAND_GITHUB_TOKEN. Replace the old letters with the new ones and save.
+7. Open Deploys, then Trigger deploy, then Deploy site. That makes the new letters the ones that save.
+8. Go back to Update website and tap Save and publish.
 
 Do not make this list private. If it is private, the free website stops.
 

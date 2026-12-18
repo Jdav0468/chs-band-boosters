@@ -460,7 +460,9 @@
     }
     function showSaveSteps(box) {
       var hand = box.querySelector("#sheet-handoff");
-      if (!hand || hand.querySelector("#how-to-save")) return;
+      if (!hand) return;
+      var old = hand.querySelector("#how-to-save");
+      if (old) old.remove();
       var block = document.createElement("section");
       block.id = "how-to-save";
       block.innerHTML = "<h2>How to change the website</h2>"
@@ -472,7 +474,17 @@
         + "<li>Tap Save and publish. It shows on the site in about a minute.</li>"
         + "</ol>"
         + "<p>To change a password, use Change password on this page. Tell the other officers in person. Do not email a password.</p>"
-        + "<p>If Save and publish stops working for everyone, one officer replaces the private key. It is in Netlify, on the project chs-band-save, under the name BAND_GITHUB_TOKEN. Sign in there with the boosters account. Make a new GitHub token with no expiration and public_repo checked, and put it in that spot. Do not write the key on this sheet. Do not email it.</p>";
+        + "<h2>If Save and publish stops for everyone</h2>"
+        + "<p>One officer does these steps. Do not email the letters. Do not write them on this sheet.</p>"
+        + "<ol class=\"steps\">"
+        + "<li>Sign in to GitHub with the boosters account.</li>"
+        + "<li>Open <a href=\"https://github.com/settings/tokens/new?scopes=public_repo&description=Band%20site%20save\">the new token page</a>. In the note, type Band site save. For expiration, choose No expiration. Leave public_repo checked. Click Generate token.</li>"
+        + "<li>Copy the letters. They start with ghp_. GitHub shows them only once.</li>"
+        + "<li>Sign in to <a href=\"https://app.netlify.com/projects/chs-band-save\">Netlify</a> with the boosters account. Open the site named chs-band-save.</li>"
+        + "<li>Open Environment variables. Find BAND_GITHUB_TOKEN. Replace the old letters with the new ones and save.</li>"
+        + "<li>Open Deploys, then Trigger deploy, then Deploy site. That makes the new letters the ones that save.</li>"
+        + "<li>Go back to Update website and tap Save and publish.</li>"
+        + "</ol>";
       var head = hand.querySelector("h1");
       if (head) head.insertAdjacentElement("afterend", block);
       else hand.insertAdjacentElement("afterbegin", block);
