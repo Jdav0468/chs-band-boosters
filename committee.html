@@ -470,18 +470,25 @@
         sheet = document.createElement("article");
         sheet.id = "sheet-website";
         sheet.hidden = true;
-        sheet.innerHTML = "<h1>Website</h1>";
+        sheet.innerHTML = "<h1>How to update</h1>";
         box.appendChild(sheet);
       }
       if (nav && !nav.querySelector('[data-sheet="website"]')) {
         var tab = document.createElement("button");
         tab.type = "button";
-        tab.textContent = "Website";
+        tab.textContent = "How to update";
         tab.setAttribute("data-sheet", "website");
         var passwordTab = nav.querySelector('[data-sheet="password"]');
         if (passwordTab) nav.insertBefore(tab, passwordTab);
         else nav.appendChild(tab);
       }
+      if (nav) {
+        nav.querySelectorAll('[data-sheet="website"]').forEach(function (button) {
+          button.textContent = "How to update";
+        });
+      }
+      var title = sheet.querySelector("h1");
+      if (title && (title.textContent || "").replace(/\s+/g, " ").trim() === "Website") title.textContent = "How to update";
       var old = sheet.querySelector("#how-to-save");
       if (old) old.remove();
       var block = document.createElement("section");
