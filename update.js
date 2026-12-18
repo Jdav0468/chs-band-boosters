@@ -15,6 +15,7 @@
   var view = location.hash === "#calendar" ? "calendar" : location.hash === "#tabs" ? "tabs" : location.hash === "#store" ? "store" : location.hash === "#facebook" ? "facebook" : "home";
   var pickedDay = "";
   var shownMonth = -1;
+  var keepMonthOpen = window.matchMedia("(min-width: 761px)").matches;
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -892,7 +893,8 @@
         '<article class="card live add-card" data-kind="director" data-id="new"><p class="preview-note">Add a director. Keep the lead director first.</p><label>Name<h3 contenteditable="true">Type the name</h3></label><label>Title. Leave this blank unless you need one.<p class="body" contenteditable="true"></p></label><label>School email<input class="f-link" value=""></label></article>' +
         (data.directors || []).map(function (item) { return liveCard(item, "director"); }).join("") + "</div>";
     } else {
-      body = quickAddBox() + '<p class="preview-note">This is the calendar. Add an event at the top, or tap a date to change one. You do not have to put the dates in order. The site sorts them. The home page shows what is coming next. Then tap Save and publish.</p>' + comingUpBox() + dayBox() + calendarBoard() + laterBox();
+      body = quickAddBox() + '<p class="preview-note">Add an event here, or tap a date in the list. You do not have to put them in order. The site sorts them. On a phone, tap Show the month if you need the calendar grid.</p>' + comingUpBox() + dayBox() +
+        '<details class="month-fold" id="month-fold"' + (keepMonthOpen ? " open" : "") + '><summary>Show the month</summary>' + calendarBoard() + laterBox() + "</details>";
     }
     var storeBox = document.getElementById("store-switch");
     var lastChange = document.getElementById("last-change");
@@ -909,6 +911,8 @@
       }
     }
     bindDrag();
+    var fold = document.getElementById("month-fold");
+    if (fold) fold.addEventListener("toggle", function () { keepMonthOpen = fold.open; });
   }
   function bindDrag() {
     var dragged = null;
