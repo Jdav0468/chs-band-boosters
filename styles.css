@@ -504,14 +504,17 @@ body.easy button.add-link {
 }
 body.easy button.add-link { cursor: pointer; }
 body.easy #last-change.preview-note:empty { display: none; }
-.edit-card input, .edit-card textarea, .key-box input, .key-box select {
+.edit-card input, .edit-card textarea, .key-box input, .key-box select, .key-box textarea, .card.live textarea {
   display: block;
   width: 100%;
+  box-sizing: border-box;
   margin-top: 4px;
-  padding: 8px;
+  padding: 12px;
   border: 1px solid var(--line);
   background: #fff;
   font: inherit;
+  font-size: 18px;
+  line-height: 1.45;
 }
 .edit-card label.check, .key-box label.check { display: flex; gap: 8px; align-items: flex-start; }
 .edit-card label.check input, .key-box label.check input { width: auto; margin-top: 4px; flex: 0 0 auto; }
@@ -654,7 +657,15 @@ body.easy .save-bar .gold-btn { margin: 0; min-height: 48px; }
 body.easy .save-bar input { font-size: 16px; min-height: 44px; width: 100%; }
 body.easy .save-bar .status { margin: 10px 0 0; }
 body.easy .key-box input,
-body.easy .key-box textarea { font-size: 18px; min-height: 44px; }
+body.easy .key-box textarea,
+body.easy .card.live textarea {
+  font-size: 18px;
+  line-height: 1.45;
+  min-height: 9em;
+  resize: vertical;
+}
+body.easy .about-prose,
+body.easy .about-list { min-height: 12em; }
 body.easy .day-remove,
 body.easy .upcoming-list button { min-height: 44px; }
 body.easy .day-remove {

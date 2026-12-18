@@ -108,15 +108,15 @@
   function aboutBoxHtml(box) {
     return '<article class="card live" data-about-box>' +
       '<label><span class="where">Title</span><input class="about-title" value="' + esc(box.title || "") + '"></label>' +
-      '<label><span class="where">Words</span><textarea class="about-prose" rows="4">' + esc(box.prose || "") + "</textarea></label>" +
-      '<label><span class="where">List. One idea on each line. Leave this empty if there is no list.</span><textarea class="about-list" rows="4">' + esc(box.items || "") + "</textarea></label>" +
+      '<label><span class="where">Words</span><textarea class="about-prose" rows="8">' + esc(box.prose || "") + "</textarea></label>" +
+      '<label><span class="where">List. One idea on each line. Leave this empty if there is no list.</span><textarea class="about-list" rows="6">' + esc(box.items || "") + "</textarea></label>" +
       '<p class="mini"><button type="button" class="text-btn about-remove">Take this box off</button></p></article>';
   }
   function aboutEditor() {
     var parsed = parseAbout((data.copy && data.copy.about) || "");
     return '<section class="key-box" id="about-boxes">' +
       '<p class="preview-note">These boxes are the writing on the home page. Change a title or the words. For a list, put one idea on each line.</p>' +
-      '<label><span class="where">Opening line. This is the first paragraph.</span><textarea class="about-open" rows="3">' + esc(parsed.open) + "</textarea></label>" +
+      '<label><span class="where">Opening line. This is the first paragraph.</span><textarea class="about-open" rows="5">' + esc(parsed.open) + "</textarea></label>" +
       parsed.boxes.map(aboutBoxHtml).join("") +
       '<p><button type="button" class="text-btn" id="about-add">Add a box</button></p></section>';
   }
