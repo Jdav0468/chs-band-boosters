@@ -1203,26 +1203,14 @@
   }
 
   async function putData() {
-    var token = localStorage.getItem(KEY);
-    var headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+    var password = window.EditorLog ? EditorLog.readPassword() : "";
+    var token = "";
+    try { token = localStorage.getItem(KEY) || ""; } catch (err) { token = ""; }
     say("Saving. Please wait.");
     var body = JSON.stringify(data, function (key, value) {
       if (key === "fileData" || key === "pending") return undefined;
       return value;
     }, 2) + "\n";
-    var current = await fetch("https://api.github.com/repos/" + REPO + "/contents/updates.json", { headers: headers });
-    if (!current.ok) {
-      localStorage.removeItem(KEY);
-      document.getElementById("key-setup").hidden = false;
-      say("Those letters did not work. Do the steps above your name, then tap Save and publish again.", true);
-      return;
-    }
-    var file = await current.json();
-    var remote = decode64(file.content);
-    if (loadedCanon && canon(remote) !== loadedCanon) {
-      say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
-      return;
-    }
     var files = [
       { path: "updates.json", content: body },
       { path: "band-calendar.ics", content: calendarIcs(data) }
@@ -1257,19 +1245,16 @@
     }, 2) + "\n";
     files[0].content = body;
     var who = window.EditorLog ? EditorLog.readBox() : "";
-    if (who && window.EditorLog && EditorLog.logText) {
-      var log = await EditorLog.logText(token, "website", who);
-      if (log) files.push({ path: "last-edit.json", content: log });
-    }
-    var saved = window.EditorLog && EditorLog.commit
-      ? await EditorLog.commit(token, "Update the band site" + (who ? " (" + who + ")" : ""), files)
+    var saved = window.EditorLog && EditorLog.saveFiles
+      ? await EditorLog.saveFiles(password, token, "Update the band site" + (who ? " (" + who + ")" : ""), files, { who: who, kind: "website", expect: loadedCanon })
       : { ok: false, status: 0 };
     if (!saved.ok) {
       if (saved.status === 401) {
-        localStorage.removeItem(KEY);
-        document.getElementById("key-setup").hidden = false;
-        say("Those letters did not work. Do the steps above your name, then tap Save and publish again.", true);
-      } else if (saved.status === 422 || saved.status === 409) {
+        if (window.EditorLog) EditorLog.setPassword("");
+        var pwLabel = document.getElementById("save-pw-label");
+        if (pwLabel) pwLabel.hidden = false;
+        say("That password is not right. Type it again, then tap Save and publish.", true);
+      } else if (saved.status === 409) {
         say("Someone else saved while this page was open. Refresh this page, then make the change again.", true);
       } else {
         say("It did not save. Wait a minute and tap Save and publish again.", true);
@@ -1287,21 +1272,22 @@
       delete item.fileData;
     });
     loadedCanon = canon(body);
-    document.getElementById("key-setup").hidden = true;
     if (window.EditorLog) EditorLog.show();
     say("Saved" + (who ? " by " + who : "") + ". The website will show it in about a minute.");
     draw();
   }
   document.getElementById("save-all").addEventListener("click", function () {
-    var typed = document.getElementById("token").value.trim();
-    if (typed) {
-      localStorage.setItem(KEY, typed);
-      document.getElementById("token").value = "";
+    var passBox = document.getElementById("editor-pass");
+    var passLabel = document.getElementById("save-pw-label");
+    if (passBox && passLabel && !passLabel.hidden && passBox.value) {
+      if (window.EditorLog) EditorLog.setPassword(passBox.value);
+      passBox.value = "";
+      passLabel.hidden = true;
     }
-    if (!localStorage.getItem(KEY)) {
-      document.getElementById("key-setup").hidden = false;
-      say("One time on this computer: follow the steps, paste the letters, then tap Save and publish again.", true);
-      document.getElementById("key-setup").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.EditorLog && !EditorLog.readPassword()) {
+      if (passLabel) passLabel.hidden = false;
+      say("Type the password, then tap Save and publish.", true);
+      if (passBox) passBox.focus();
       return;
     }
     if (window.EditorLog && !EditorLog.readBox()) {
@@ -1521,10 +1507,11 @@
   function hex(buf) {
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
-  function unlock() {
+  function unlock(pw) {
     document.getElementById("gate").hidden = true;
     document.getElementById("ready").hidden = false;
     localStorage.setItem("chsband-edit-ok", "1");
+    if (pw && window.EditorLog) EditorLog.setPassword(pw);
     if (window.EditorLog) {
       EditorLog.fillBox();
       EditorLog.show();
@@ -1550,7 +1537,7 @@
     if (window.EditorLog) EditorLog.setName(who);
     var pw = document.getElementById("gate-pw").value;
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
-      if (hex(buf) === PASS || hex(buf) === DIRECTOR_PASS) unlock();
+      if (hex(buf) === PASS || hex(buf) === DIRECTOR_PASS) unlock(pw);
       else {
         var el = document.getElementById("gate-status");
         el.textContent = "That password is not right. Look on the Logins sheet.";

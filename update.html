@@ -33,7 +33,6 @@
     </p>
     <h1>Update the website</h1>
     <p class="lede">Three steps. Tap the page you want to change. Change the words. Then tap Save and publish. Your name is already filled in. It shows on the site in about a minute. On a phone, that button stays at the bottom of the screen.</p>
-    <p>The first time this phone or computer saves, the steps appear just above your name. After that, you only need your name and the password.</p>
 
     <section class="key-box" id="gate">
       <h2>Password</h2>
@@ -66,30 +65,12 @@
         <p class="preview-note">These amounts show on the Store page, the home page, the Parents page, and Contacts. Check the box when parents can buy or pay. Uncheck it when the store closes. Then tap Save and publish.</p>
       </section>
       <p id="last-change" class="preview-note"></p>
-      <section class="key-box" id="key-setup" hidden>
-        <h2>One time on this phone or computer</h2>
-        <p>Each person who will change the site does this once, on their own phone or computer. Use your own GitHub account and your own name. Do not use the CHS boosters account, and do not share someone else's letters.</p>
-        <p>A current officer adds you first. On GitHub, open the band repository, then Settings, then Collaborators, then Add people. They use the email on your GitHub account. You accept that invite. If you leave the committee, they remove you there. Your letters stop working. Everyone else can still save. People who only read the site do not need this.</p>
-        <p>After the letters are saved on this phone, it only needs the password.</p>
-        <ol class="steps">
-          <li>Leave this page open. Click <b>Open the GitHub page</b>. It opens in a new tab.</li>
-          <li>Sign in or sign up with your own name and your own email. Do not use the CHS boosters account.</li>
-          <li>You should see a page called <b>New personal access token</b>. In the Note box, type your name. For Expiration, choose <b>No expiration</b>. If that choice is not there, pick the longest time.</li>
-          <li>Make sure the box named <b>public_repo</b> is checked. Leave the other boxes alone. If you do not see public_repo, you are on the wrong page. Come back and use the button on this site again.</li>
-          <li>Scroll to the bottom and click the green <b>Generate token</b> button. GitHub may ask you to confirm.</li>
-          <li>A line of letters appears, starting with <b>ghp_</b>. GitHub shows it only once. Copy it. Do not close that tab until it is pasted here.</li>
-          <li>Come back to this page. Paste the letters in the box below. Click <b>Save and publish</b>.</li>
-        </ol>
-        <p>These letters are not the website password. Do not email them, and do not put them on Facebook. Each phone or computer does this once. After that, it only needs the password.</p>
-        <p>Stuck? Email <a href="mailto:info@centralbandboosters.org">info@centralbandboosters.org</a>.</p>
-        <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noopener">Open the GitHub page</a></p>
-        <label>Paste the letters here
-          <input id="token" type="password" autocomplete="off">
-        </label>
-      </section>
       <div class="save-bar">
         <label>Your name
           <input id="editor-name-save" autocomplete="name">
+        </label>
+        <label id="save-pw-label" hidden>Password
+          <input id="editor-pass" type="password" autocomplete="current-password">
         </label>
         <button class="gold-btn" id="save-all" type="button">Save and publish</button>
         <p id="status" class="status"></p>
@@ -105,7 +86,7 @@
       <p class="footer-school">Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="editor-log.js?v=7"></script>
+  <script src="editor-log.js?v=8"></script>
   <script src="update.js?v=103"></script>
 </body>
 </html>

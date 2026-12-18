@@ -51,26 +51,9 @@
       <p id="last-change" class="preview-note"></p>
       <div id="date-list"></div>
       <p id="status" class="status"></p>
-      <section class="key-box" id="key-setup" hidden>
-        <h2>One time on this phone or computer</h2>
-        <p>Each person who will change the site does this once, on their own phone or computer. Use your own GitHub account and your own name. Do not use the CHS boosters account, and do not share someone else's letters.</p>
-        <p>A current officer adds you first. On GitHub, open the band repository, then Settings, then Collaborators, then Add people. They use the email on your GitHub account. You accept that invite. If you leave the committee, they remove you there. Your letters stop working. Everyone else can still save.</p>
-        <p>The date is ready. After the letters are saved on this phone, you will not see this again on it.</p>
-        <ol class="steps">
-          <li>Leave this page open. Click <b>Open the GitHub page</b>. It opens in a new tab.</li>
-          <li>Sign in or sign up with your own name and your own email. Do not use the CHS boosters account.</li>
-          <li>You should see a page called <b>New personal access token</b>. In the Note box, type your name. For Expiration, choose <b>No expiration</b>. If that choice is not there, pick the longest time.</li>
-          <li>Make sure the box named <b>public_repo</b> is checked. Leave the other boxes alone. If you do not see public_repo, you are on the wrong page. Come back and use the button on this site again.</li>
-          <li>Scroll to the bottom and click the green <b>Generate token</b> button. GitHub may ask you to confirm.</li>
-          <li>A line of letters appears, starting with <b>ghp_</b>. GitHub shows it only once. Copy it. Do not close that tab until it is pasted here.</li>
-          <li>Come back to this page. Paste the letters in the box below. Click <b>Save this date</b> again.</li>
-        </ol>
-        <p>These letters are not the website password. Do not email them, and do not put them on Facebook.</p>
-        <p><a class="gold-btn" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noopener">Open the GitHub page</a></p>
-        <label>Paste the letters here
-          <input id="token" type="password" autocomplete="off">
-        </label>
-      </section>
+      <label id="save-pw-label" hidden>Password
+        <input id="editor-pass" type="password" autocomplete="current-password">
+      </label>
     </section>
   </main>
   <footer>
@@ -80,7 +63,7 @@
       <p class="footer-school">Central High School, 2602 Edmond Street, Saint Joseph, MO 64501</p>
     </div>
   </footer>
-  <script src="editor-log.js?v=7"></script>
-  <script src="director.js?v=18"></script>
+  <script src="editor-log.js?v=8"></script>
+  <script src="director.js?v=19"></script>
 </body>
 </html>

@@ -158,5 +158,63 @@
     return { ok: true };
   }
 
-  window.EditorLog = { readBox: readBox, fillBox: fillBox, setName: setName, show: show, write: write, logText: logText, commit: commit };
+  var SAVE_URL = "https://chs-band-save.netlify.app/.netlify/functions/save";
+  var PWKEY = "chsband-edit-pw";
+  function setPassword(value) {
+    try { sessionStorage.setItem(PWKEY, String(value || "")); } catch (err) {}
+  }
+  function readPassword() {
+    try { return sessionStorage.getItem(PWKEY) || ""; } catch (err) { return ""; }
+  }
+  async function publish(password, message, files, meta) {
+    meta = meta || {};
+    try {
+      var res = await fetch(SAVE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          password: password || "",
+          message: message || "",
+          files: files || [],
+          who: meta.who || "",
+          kind: meta.kind || "",
+          expect: meta.expect || ""
+        })
+      });
+      var body = {};
+      try { body = await res.json(); } catch (err) { body = {}; }
+      if (res.ok && body.ok) return { ok: true };
+      return { ok: false, status: body.status || res.status, error: body.error || "" };
+    } catch (err) {
+      return { ok: false, status: 0, error: "network" };
+    }
+  }
+  async function saveFiles(password, token, message, files, meta) {
+    var saved = await publish(password, message, files, meta);
+    if (saved.ok) return saved;
+    if (saved.status === 401 || saved.status === 409 || saved.status === 413) return saved;
+    if (!token || (saved.status !== 0 && saved.status !== 404 && saved.status !== 502 && saved.status !== 503)) return saved;
+    meta = meta || {};
+    if (meta.who && meta.kind) {
+      var log = await logText(token, meta.kind, meta.who);
+      if (log && !files.some(function (file) { return file.path === "last-edit.json"; })) {
+        files.push({ path: "last-edit.json", content: log });
+      }
+    }
+    return commit(token, message, files);
+  }
+
+  window.EditorLog = {
+    readBox: readBox,
+    fillBox: fillBox,
+    setName: setName,
+    setPassword: setPassword,
+    readPassword: readPassword,
+    show: show,
+    write: write,
+    logText: logText,
+    commit: commit,
+    publish: publish,
+    saveFiles: saveFiles
+  };
 })();
