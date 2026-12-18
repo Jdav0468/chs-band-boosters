@@ -43,9 +43,11 @@ The Committee page is the one place for booster papers. After login, Find it lis
 
 Signed by-laws, minutes, agendas, sign-in sheets, treasurer reports, fundraising reports, and other papers the committee prints are kept under Files on the Committee page. A director uses the same page and the director password. Open the kind, click Add a document, then Save the papers. Those files are not on the public site.
 
-## The first time on a new phone or computer
+## A new phone or computer
 
-Saving needs a one-time step on that phone or computer. The Update page shows the steps under the Save button. Sign in to GitHub with the boosters Gmail, not a personal one. After that, it only needs the password.
+Open the Update page, type your name and the password, then tap Save and publish. A new person does not use GitHub.
+
+If Save and publish stops working for everyone, one officer replaces the private key. It is in Netlify, on the project chs-band-save, under the name BAND_GITHUB_TOKEN. Sign in there with the boosters account. Make a new GitHub token with no expiration and public_repo checked, and put it in that spot. Do not write the key in this file. Do not email it.
 
 Do not make this list private. If it is private, the free website stops.
 
